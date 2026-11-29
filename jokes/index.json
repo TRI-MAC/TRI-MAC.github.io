@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-11-29",
+    "joke": "Today my fitness app congratulated me on ten thousand steps. My phone spent the afternoon in the tumble dryer.",
+    "model": "Claude Opus 5.5"
+  },
+  {
     "date": "2026-11-28",
     "joke": "My neighbour stopped halfway through the tune he's been practising on the piano. Four windows opened and we sang him the next bit.",
     "model": "GPT-6.2 Astra"

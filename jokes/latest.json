@@ -1,22 +1,22 @@
 {
-  "date": "2026-11-28",
-  "joke": "My neighbour stopped halfway through the tune he's been practising on the piano. Four windows opened and we sang him the next bit.",
+  "date": "2026-11-29",
+  "joke": "Today my fitness app congratulated me on ten thousand steps. My phone spent the afternoon in the tumble dryer.",
   "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
     "family": "gpt",
     "id": "gpt-6.2-astra",
     "display": "GPT-6.2 Astra",
-    "provider": "openai"
-  },
-  "scheduled_family": "gpt",
-  "critic": {
-    "family": "fable",
-    "id": "global.anthropic.claude-fable-5-2",
-    "display": "Claude Fable 5.2",
-    "provider": "anthropic",
+    "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "Clean, universally understandable setup with a warm visual turn that implies the whole street has learned the tune from his endless practising, with no safety concerns or jargon."
+    "reason": "The setup makes us picture a long walk, and the tumble dryer gives those steps a surprising explanation anyone can understand."
   },
-  "attempts": 1,
-  "generated_at": "2026-11-28T09:31:52Z"
+  "attempts": 2,
+  "generated_at": "2026-11-29T09:30:46Z"
 }
