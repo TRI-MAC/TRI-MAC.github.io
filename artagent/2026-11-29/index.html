@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f6ecd6}
+#stage{position:absolute;width:1080px;height:1920px;transform-origin:top left;background:#f6ecd6;overflow:hidden}
+#sky{position:absolute;inset:0;width:1080px;height:1920px}
+#fx{position:absolute;inset:0;width:1080px;height:1920px}
+#date{position:absolute;right:40px;bottom:34px;font:22px/1 Futura,Helvetica,sans-serif;letter-spacing:4px;color:#1d2a5a;opacity:.4}
+#guinea-pig{position:absolute;left:1046px;top:1412px;width:16px;opacity:.5}
+</style></head><body>
+<div id="stage">
+<svg id="sky" viewBox="0 0 1080 1920">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd9c4"/><stop offset=".55" stop-color="#fbeed3"/><stop offset="1" stop-color="#bfeee6"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#g)"/>
+<circle cx="760" cy="520" r="250" fill="#ff5a36"/>
+<circle cx="760" cy="520" r="250" fill="none" stroke="#1d2a5a" stroke-width="6"/>
+<ellipse cx="760" cy="520" rx="400" ry="70" fill="none" stroke="#1f9e8a" stroke-width="26" transform="rotate(-18 760 520)"/>
+<rect x="0" y="1440" width="1080" height="480" fill="#6fd6c6"/>
+<line x1="0" y1="1440" x2="1080" y2="1440" stroke="#1d2a5a" stroke-width="6"/>
+</svg>
+<canvas id="fx" width="540" height="960"></canvas>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="date">2026·11·29</div>
+</div>
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1080*s)/2+'px';st.style.top=(innerHeight-1920*s)/2+'px'}
+addEventListener('resize',fit);fit();
+let seed=20261129;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pal=['#ff5a36','#2f6cf0','#ffc21f','#1f9e8a','#ff7fb0'];
+const N=5,gap=230,span=N*gap+200;
+const T=[];for(let i=0;i<N;i++)T.push({c1:pal[i%5],c2:pal[(i+2)%5],k:Math.floor(R()*3),s:.85+R()*.3});
+const c=document.getElementById('fx'),x=c.getContext('2d');
+const ink='#1d2a5a';
+function star(cx,cy,r){x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.38:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+function tort(t,px,py,ph){
+ x.save();x.translate(px,py);x.scale(t.s,t.s);
+ x.fillStyle='rgba(29,42,90,.18)';x.beginPath();x.ellipse(0,40,80,9,0,0,7);x.fill();
+ x.lineWidth=3;x.strokeStyle=ink;
+ for(let j=0;j<4;j++){const lx=[-48,-20,22,50][j],sw=Math.sin(ph+j*Math.PI)*8;
+  x.fillStyle='#9be3a6';x.beginPath();x.roundRect(lx-9+sw,10,18,30,6);x.fill();x.stroke()}
+ x.fillStyle='#9be3a6';x.beginPath();x.ellipse(82,0+Math.sin(ph*.5)*3,22,15,0,0,7);x.fill();x.stroke();
+ x.fillStyle=ink;x.beginPath();x.arc(92,-4,3,0,7);x.fill();
+ x.fillStyle=t.c1;x.beginPath();x.ellipse(0,10,70,58,0,Math.PI,0);x.closePath();x.fill();x.stroke();
+ x.save();x.beginPath();x.ellipse(0,10,70,58,0,Math.PI,0);x.closePath();x.clip();
+ x.fillStyle=t.c2;
+ if(t.k==0){for(let r=60;r>0;r-=20){x.beginPath();x.arc(0,10,r,Math.PI,0);x.fill();x.fillStyle=x.fillStyle==t.c2?t.c1:t.c2}}
+ else if(t.k==1){x.beginPath();x.arc(0,-14,22,0,7);x.fill();x.fillStyle='#fff6e4';star(-38,-6,10);star(36,-10,8)}
+ else{for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(i*22,10);x.lineTo(i*22+11,-50);x.lineTo(i*22+22,10);x.fill()}}
+ x.restore();x.beginPath();x.ellipse(0,10,70,58,0,Math.PI,0);x.stroke();
+ x.fillStyle='#fff6e4';x.fillRect(-72,6,144,8);x.strokeRect(-72,6,144,8);
+ x.restore()}
+function f(ms){
+ x.clearRect(0,0,540,960);
+ const sec=ms/1000;
+ for(let i=0;i<N;i++){
+  let p=((sec*9+i*gap)%span)-100;
+  const ph=sec*1.6+i;
+  tort(T[i],p,700-i%2*14+Math.abs(Math.sin(ph))*-2,ph)}
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script></body></html>
