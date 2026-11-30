@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "generator_provider": "openai",
+  "generator_model": "gpt-6.2-astra",
+  "critic_provider": "anthropic",
+  "critic_model": "global.anthropic.claude-opus-5-5",
+  "saw_assets": 4,
+  "critique": "The video is the strongest thing here: two salt-crusted bottle-green glass slabs lean on sunlit plaster, their hooked white feet and razor-edged shadows shifting position from still to still. It reads as a genuinely unfamiliar object grammar, and it delivers true high key, with the darks spent only on the shadows and the glass cores. The weakness is the presentation: the page clips this asset into a small quadrilateral and runs a diagonal of 24 saturated teal-and-coral split leaves across it, so the shelves' palette fights the video's single committed green, and the stack's density buries the cleanest, most surprising image in the piece instead of giving it the empty cream ground it deserves."
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>Counterleaf</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{display:grid;place-items:center;background:#f1efd9}main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;overflow:hidden;background:linear-gradient(108deg,#fffee9,#faf8df 63%,#f3f0d4)}
+svg,video{position:absolute;inset:0;width:100%;height:100%}video{object-fit:cover;clip-path:polygon(17% 26%,55% 15%,84% 72%,49% 86%);background:#a7cd91}
+.leaf{animation:unseat 12s cubic-bezier(.46,0,.54,1) infinite;animation-delay:var(--delay)}
+@keyframes unseat{0%,22%,100%{transform:translate(0,0)}54%,65%{transform:translate(var(--x),var(--y))}}
+time{position:absolute;right:6%;bottom:3.2%;font:500 clamp(8px,1vh,15px) monospace;letter-spacing:.13em;color:#797863}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+</style>
+</head>
+<body>
+<main aria-label="A stack of split leaves holds a moving image in its cleft. Opposite halves unlock in sequence.">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+<svg viewBox="0 0 1080 1920" aria-hidden="true"><defs>
+<pattern id="grain" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M1 3l3-1m2 7 1-.4" fill="none" stroke="#fff8d1" stroke-opacity=".35" stroke-width="1.3"/></pattern>
+</defs><g id="stack"></g></svg>
+<time datetime="2026-11-30">2026-11-30</time>
+</main>
+<script>
+const ns='http://www.w3.org/2000/svg',stack=document.querySelector('#stack');
+let seed=20261130;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function el(tag,attrs,parent){const n=document.createElementNS(ns,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.append(n);return n}
+function path(d,fill,p){return el('path',{d,fill},p)}
+// Each shelf is a cross-section of the same split billet. The cut migrates
+// across the grain while the two complementary cut faces slide apart.
+for(let i=0;i<24;i++){
+ const t=i/23, swell=Math.pow(Math.sin(Math.PI*t),.77),x=347+366*t,y=415+1180*t;
+ const g=el('g',{transform:`translate(${x} ${y}) rotate(-21)`},stack);
+ const w=185+184*swell, cut=35*Math.cos(t*6.28),gap=48+64*swell;
+ for(const s of [-1,1]){
+ const wrap=el('g',{transform:`translate(${cut+s*gap} 0) scale(${s} 1)`},g);
+ const n=el('g',{class:'leaf'},wrap);n.style.cssText=`--delay:${-i*.26-2}s;--x:${21+swell*27}px;--y:-6px`;
+ const end=w-gap-s*cut, nose=18+5*rand(),deep=16+4*rand();
+ const top=`M0 0 L${nose} -9 L${nose+3} -31 L${end-34} -56 L${end} -38 L${end-9} -13 L32 23 L21 42 L-7 49 Z`;
+ path(`M-7 49 L21 42 L32 23 L${end-9} -13 L${end} -38 L${end} ${-38+deep} L${end-9} ${-13+deep} L33 ${23+deep} L22 ${42+deep} L-7 ${49+deep}Z`,s<0?'#005b54':'#a03327',n);
+ path(top,s<0?`hsl(${160+rand()*5} 79% ${38+rand()*4}%)`:`hsl(${9+rand()*4} 95% ${59+rand()*4}%)`,n);
+ path(top,'url(#grain)',n);
+ path(`M-7 49 L21 42 L22 ${42+deep} L-7 ${49+deep}Z`,s<0?'#d3f67e':'#ffc18c',n);
+ path(`M${nose+3} -31 L${end-34} -56 L${end-31} -54 L${nose+4} -28Z`,s<0?'#a7e3af':'#ffb18e',n);
+ if(i===18&&s===1){const pig=el('g',{transform:`translate(${end-30} -11) scale(.68)`,opacity:'.58'},n);path('M0 4Q-2 -2 5 -5Q12 -9 18 -5Q21 -7 22 -3L26 1L24 4L18 5L17 7H14L13 5H6L5 7H2Z','#9e422c',pig);el('circle',{cx:21,cy:-1,r:1,fill:'#fff1bf'},pig)}
+ }
+}
+</script>
+</body>
+</html>
