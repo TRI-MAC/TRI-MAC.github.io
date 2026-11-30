@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30",
+  "joke": "The AI made my CV sound much more impressive. I start as a heart surgeon on Monday.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The setup promises a little résumé polish, and the deadpan Monday start date sells the absurd leap to heart surgeon."
+  },
+  "attempts": 1,
+  "generated_at": "2026-11-30T09:30:45Z"
+}

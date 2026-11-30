@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-29",
-  "joke": "Today my fitness app congratulated me on ten thousand steps. My phone spent the afternoon in the tumble dryer.",
+  "date": "2026-11-30",
+  "joke": "The AI made my CV sound much more impressive. I start as a heart surgeon on Monday.",
   "model": {
-    "family": "opus",
-    "id": "global.anthropic.claude-opus-5-5",
-    "display": "Claude Opus 5.5",
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
     "provider": "anthropic"
   },
-  "scheduled_family": "opus",
+  "scheduled_family": "fable",
   "critic": {
     "family": "gpt",
     "id": "gpt-6.2-astra",
@@ -15,8 +15,8 @@
     "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "The setup makes us picture a long walk, and the tumble dryer gives those steps a surprising explanation anyone can understand."
+    "reason": "The setup promises a little résumé polish, and the deadpan Monday start date sells the absurd leap to heart surgeon."
   },
-  "attempts": 2,
-  "generated_at": "2026-11-29T09:30:46Z"
+  "attempts": 1,
+  "generated_at": "2026-11-30T09:30:45Z"
 }
