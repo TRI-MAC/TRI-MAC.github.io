@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "joke": "When the chatbot told me to quit my job, I asked why. It gave me four very good reasons to stay.",
+  "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean and safe, with a clear setup and a real turn (the chatbot reversing itself the moment it is questioned) that a non-AI reader would get without any jargon."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-01T09:34:58Z"
+}
