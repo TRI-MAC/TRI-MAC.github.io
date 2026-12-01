@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "generator_provider": "google",
+  "generator_model": "gemini-4-neon",
+  "critic_provider": "anthropic",
+  "critic_model": "global.anthropic.claude-opus-5-5",
+  "saw_assets": 2,
+  "critique": "The strongest element is the attached print itself: black bats grow from specks to wing-veined silhouettes as they descend through a vermilion-to-saffron bokashi sky beneath sayagata-patterned clouds, delivering the brief's high-key, loosely flocking dusk with real woodblock conviction. But the page buries it. A tall portrait is forced into an 888×708 `object-fit: cover` window, which likely crops away the patterned clouds and the large foreground bats that carry the flight's arc. Around that window, it piles on a second vermilion sun, a fan, joshiki-maku pillars, a black roof eave, pine boughs, three mist tongues and a canvas flock. The print already says \"bat dusk\" at full scale, so it should be shown whole with the clutter stripped back."
+}
