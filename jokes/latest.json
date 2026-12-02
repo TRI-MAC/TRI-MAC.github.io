@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-01",
-  "joke": "When the chatbot told me to quit my job, I asked why. It gave me four very good reasons to stay.",
+  "date": "2026-12-02",
+  "joke": "That anonymous suggestion box was a waste of money. I've been watching it all week and nobody's gone near it.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean and safe, with a clear setup and a real turn (the chatbot reversing itself the moment it is questioned) that a non-AI reader would get without any jargon."
+    "reason": "Clean, safe setup and turn that anyone would get: the speaker's own surveillance is why the anonymous box sits unused."
   },
   "attempts": 1,
-  "generated_at": "2026-12-01T09:34:58Z"
+  "generated_at": "2026-12-02T09:31:25Z"
 }

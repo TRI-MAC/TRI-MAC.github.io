@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "joke": "That anonymous suggestion box was a waste of money. I've been watching it all week and nobody's gone near it.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, safe setup and turn that anyone would get: the speaker's own surveillance is why the anonymous box sits unused."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-02T09:31:25Z"
+}
