@@ -1,5 +1,5 @@
 ---
-through: 2
+through: 3
 ---
 
 ## 1
@@ -9,3 +9,7 @@ Focus: 0 0.65 1 1
 ## 2
 Nami drives up the hill to class, sees Shore Road in 1911, and hears something tick outside at night.
 Focus: 0.53 0.27 0.99 0.60
+
+## 3
+A strange lavender car blocks Nami's driveway at 7:40. Nobody's inside, and its hood is still warm.
+Focus: 0.01 0.01 0.99 0.42
