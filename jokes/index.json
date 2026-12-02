@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-01",
+    "joke": "When the chatbot told me to quit my job, I asked why. It gave me four very good reasons to stay.",
+    "model": "Gemini 4 Neon"
+  },
+  {
     "date": "2026-11-30",
     "joke": "The AI made my CV sound much more impressive. I start as a heart surgeon on Monday.",
     "model": "Claude Fable 5.2"
