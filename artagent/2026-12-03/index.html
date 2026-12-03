@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-03</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#a9431f}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;background:#c4532d;overflow:hidden}
+#background-video{position:absolute;left:560px;top:300px;width:450px;height:800px;object-fit:contain;background:#5a1f1a;opacity:1}
+svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.floor{animation:floor 16s ease-in-out infinite}
+.f2{animation-delay:-5s}.f3{animation-delay:-11s}
+@keyframes floor{0%,100%{opacity:.25}50%{opacity:.9}}
+#guinea-pig{position:absolute;left:304px;top:1603px;width:15px;height:auto;opacity:.55}
+#date{position:absolute;right:34px;bottom:30px;font:500 17px/1 Helvetica,Arial,sans-serif;letter-spacing:3px;color:#f0d9a6;opacity:.6}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+  <svg viewBox="0 0 1080 1920" id="s">
+    <g id="holes"></g>
+  </svg>
+  <img id="guinea-pig" src="guineapig.png" alt="">
+  <svg viewBox="0 0 1080 1920">
+    <g id="shadows"></g>
+    <g id="lids"></g>
+  </svg>
+  <div id="date">2026-12-03</div>
+</div>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+function fit(){
+  var w=innerWidth,h=innerHeight,s=Math.min(w/1080,h/1920);
+  stage.style.transform='translate('+((w-1080*s)/2)+'px,'+((h-1920*s)/2)+'px) scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+
+// date seed 2026-12-03
+var seed=20261203;
+function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+
+var NS='http://www.w3.org/2000/svg';
+function el(n,p,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+var gH=document.getElementById('holes'),gS=document.getElementById('shadows'),gL=document.getElementById('lids');
+
+// lids: hinge on left edge of each opening; x,y,w,h ; video=true means the opening holds the video
+var lids=[
+ {x:560,y:300,w:450,h:800,video:true,min:6,max:68},
+ {x:250,y:150,w:120,h:210,min:0,max:78},
+ {x:300,y:1290,w:190,h:330,min:0,max:78},
+ {x:800,y:1400,w:200,h:150,min:0,max:78}
+];
+lids.forEach(function(l,i){
+  l.ph=rnd();
+  if(!l.video){
+    el('rect',gH,{x:l.x,y:l.y,width:l.w,height:l.h,fill:'#5a1f1a'});
+    // lit floor of the recess
+    el('rect',gH,{x:l.x,y:l.y+26,width:l.w-22,height:l.h-26,fill:'#24408e','class':'floor f'+i});
+    // shadow thrown in by top and right rim
+    el('polygon',gH,{points:[l.x,l.y, l.x+l.w,l.y, l.x+l.w,l.y+l.h, l.x+l.w-22,l.y+l.h, l.x+l.w-22,l.y+26, l.x,l.y+26].join(' '),fill:'#3b1210'});
+  }
+  l.sh=el('polygon',gS,{fill:'#6e2412'});
+  l.lid=el('polygon',gL,{});
+  l.edge=el('polygon',gL,{fill:'#8f3516'});
+});
+
+function mix(a,b,t){return Math.round(a+(b-a)*t)}
+var PERIOD=26000;
+function frame(now){
+  for(var i=0;i<lids.length;i++){
+    var l=lids[i];
+    var u=((now/PERIOD)+l.ph)%1;
+    var e=0.5-0.5*Math.cos(u*Math.PI*2); e=e*e*(3-2*e);
+    var th=(l.min+(l.max-l.min)*e)*Math.PI/180;
+    var c=Math.cos(th)*l.w, hgt=Math.sin(th)*l.w;
+    // free edge in screen space: ground position lifted along up-right diagonal
+    var fx=l.x-c+hgt*0.22, fy=-hgt*0.42;
+    // shadow of free edge on ground (light from upper right)
+    var sx=l.x-c-hgt*0.85, sy=hgt*0.5;
+    l.sh.setAttribute('points',[l.x,l.y, l.x,l.y+l.h, sx,l.y+l.h+sy, sx,l.y+sy].join(' '));
+    l.lid.setAttribute('points',[l.x,l.y, l.x,l.y+l.h, fx,l.y+l.h+fy, fx,l.y+fy].join(' '));
+    var t=Math.sin(th);
+    l.lid.setAttribute('fill','rgb('+mix(240,222,t)+','+mix(217,168,t)+','+mix(166,96,t)+')');
+    // thickness of the slab along the free edge
+    var k=10;
+    l.edge.setAttribute('points',[fx,l.y+fy, fx,l.y+l.h+fy, fx-k*Math.sin(th)*0.9-1,l.y+l.h+fy+k*0.5, fx-k*Math.sin(th)*0.9-1,l.y+fy+k*0.5].join(' '));
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
