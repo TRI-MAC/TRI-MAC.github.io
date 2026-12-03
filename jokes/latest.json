@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-02",
-  "joke": "That anonymous suggestion box was a waste of money. I've been watching it all week and nobody's gone near it.",
+  "date": "2026-12-03",
+  "joke": "Since I put a lock on the biscuit tin, the biscuits last twice as long. I've also got much better at picking locks.",
   "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
     "family": "gpt",
     "id": "gpt-6.2-astra",
     "display": "GPT-6.2 Astra",
-    "provider": "openai"
-  },
-  "scheduled_family": "gpt",
-  "critic": {
-    "family": "fable",
-    "id": "global.anthropic.claude-fable-5-2",
-    "display": "Claude Fable 5.2",
-    "provider": "anthropic",
+    "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "Clean, safe setup and turn that anyone would get: the speaker's own surveillance is why the anonymous box sits unused."
+    "reason": "The setup suggests the lock taught the narrator self-control; the punchline reveals it taught them a different skill."
   },
   "attempts": 1,
-  "generated_at": "2026-12-02T09:31:25Z"
+  "generated_at": "2026-12-03T09:30:30Z"
 }

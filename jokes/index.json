@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-03",
+    "joke": "Since I put a lock on the biscuit tin, the biscuits last twice as long. I've also got much better at picking locks.",
+    "model": "Claude Opus 5.5"
+  },
+  {
     "date": "2026-12-02",
     "joke": "That anonymous suggestion box was a waste of money. I've been watching it all week and nobody's gone near it.",
     "model": "GPT-6.2 Astra"

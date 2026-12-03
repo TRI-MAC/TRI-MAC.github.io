@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "joke": "Since I put a lock on the biscuit tin, the biscuits last twice as long. I've also got much better at picking locks.",
+  "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The setup suggests the lock taught the narrator self-control; the punchline reveals it taught them a different skill."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-03T09:30:30Z"
+}
