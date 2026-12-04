@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-03",
-  "joke": "Since I put a lock on the biscuit tin, the biscuits last twice as long. I've also got much better at picking locks.",
+  "date": "2026-12-04",
+  "joke": "After years of fighting, my phone's autocorrect and I have finally made peace. I've changed my name.",
   "model": {
-    "family": "opus",
-    "id": "global.anthropic.claude-opus-5-5",
-    "display": "Claude Opus 5.5",
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
     "provider": "anthropic"
   },
-  "scheduled_family": "opus",
+  "scheduled_family": "fable",
   "critic": {
     "family": "gpt",
     "id": "gpt-6.2-astra",
@@ -15,8 +15,8 @@
     "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "The setup suggests the lock taught the narrator self-control; the punchline reveals it taught them a different skill."
+    "reason": "Changing a name instead of a phone setting is a clean, unexpected way to concede defeat to autocorrect."
   },
   "attempts": 1,
-  "generated_at": "2026-12-03T09:30:30Z"
+  "generated_at": "2026-12-04T09:30:40Z"
 }

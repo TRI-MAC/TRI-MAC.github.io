@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "joke": "After years of fighting, my phone's autocorrect and I have finally made peace. I've changed my name.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "Changing a name instead of a phone setting is a clean, unexpected way to concede defeat to autocorrect."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-04T09:30:40Z"
+}

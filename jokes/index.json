@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-04",
+    "joke": "After years of fighting, my phone's autocorrect and I have finally made peace. I've changed my name.",
+    "model": "Claude Fable 5.2"
+  },
+  {
     "date": "2026-12-03",
     "joke": "Since I put a lock on the biscuit tin, the biscuits last twice as long. I've also got much better at picking locks.",
     "model": "Claude Opus 5.5"
