@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="UTF-8">
+<title>2026-12-04</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #E9E5DB;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    overflow: hidden;
+    background: #F4F1EA;
+    box-shadow: 0 18px 60px rgba(42, 39, 34, 0.10);
+  }
+
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+
+  #floor-svg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+    pointer-events: none;
+  }
+
+  #skylight-wash {
+    position: absolute;
+    top: -120px;
+    left: -180px;
+    width: 960px;
+    height: 1440px;
+    pointer-events: none;
+    background: linear-gradient(
+      128deg,
+      rgba(255, 253, 247, 0) 0%,
+      rgba(255, 253, 247, 0.24) 42%,
+      rgba(255, 252, 244, 0.10) 64%,
+      rgba(255, 253, 247, 0) 100%
+    );
+    will-change: transform, opacity;
+    animation: skylightDrift 32s ease-in-out infinite;
+  }
+
+  @keyframes skylightDrift {
+    0%, 100% {
+      transform: translate3d(-40px, -20px, 0);
+      opacity: 0.72;
+    }
+    50% {
+      transform: translate3d(110px, 55px, 0);
+      opacity: 0.96;
+    }
+  }
+
+  #domino-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+    pointer-events: none;
+  }
+
+  #guinea-pig {
+    position: absolute;
+    right: 58px;
+    bottom: 54px;
+    width: 18px;
+    height: auto;
+    opacity: 0.62;
+    pointer-events: none;
+    transform: rotate(-4deg);
+  }
+
+  #date-stamp {
+    position: absolute;
+    left: 44px;
+    bottom: 38px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: rgba(40, 38, 34, 0.36);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+    <svg id="floor-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div id="skylight-wash"></div>
+    <canvas id="domino-canvas" width="540" height="960"></canvas>
+    <img id="guinea-pig" src="guineapig.png" alt="">
+    <div id="date-stamp">2026-12-04</div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // --- Deterministic PRNG seeded from 2026-12-04 ---
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const DATE_SEED = 20261204;
+  const rand = mulberry32(DATE_SEED);
+
+  // --- Responsive 1080x1920 stage centering (top-left origin) ---
+  const stageEl = document.getElementById('stage');
+  function layoutStage() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / 1080, vh / 1920);
+    const left = (vw - 1080 * scale) * 0.5;
+    const top = (vh - 1920 * scale) * 0.5;
+    stageEl.style.left = left.toFixed(2) + 'px';
+    stageEl.style.top = top.toFixed(2) + 'px';
+    stageEl.style.transform = `scale(${scale.toFixed(6)})`;
+  }
+  layoutStage();
+  window.addEventListener('resize', layoutStage);
+
+  // --- Projection & Lighting Constants (540x960 animated coordinate space) ---
+  const W_CANVAS = 540;
+  const H_CANVAS = 960;
+  const CX = 270;
+  const CY = 476;
+  const BETA = 36 * Math.PI / 180; // Camera elevation
+  const SIN_B = Math.sin(BETA);
+  const COS_B = Math.cos(BETA);
+
+  // Camera toward-viewer unit vector in (xr, yr, z) space
+  const CAM_Y = COS_B;
+  const CAM_Z = SIN_B;
+
+  // Directional gallery skylight from upper-left
+  const L_RAW = { x: -0.44, y: -0.34, z: 0.83 };
+  const L_LEN = Math.hypot(L_RAW.x, L_RAW.y, L_RAW.z);
+  const LIGHT = { x: L_RAW.x / L_LEN, y: L_RAW.y / L_LEN, z: L_RAW.z / L_LEN };
+
+  function project(x, y, z) {
+    return {
+      x: CX + x,
+      y: CY + y * SIN_B - z * COS_B
+    };
+  }
+
+  function pointDepth(x, y, z) {
+    return y * CAM_Y + z * CAM_Z;
+  }
+
+  // --- Static 1080x1920 Gallery Plaster Floor (drawn ONCE) ---
+  function drawStaticFloor() {
+    const bgCanvas = document.getElementById('bg-canvas');
+    const ctx = bgCanvas.getContext('2d');
+    const W = 1080;
+    const H = 1920;
+
+    // High-key sunlit alabaster plaster ground
+    const grad = ctx.createLinearGradient(0, 0, W * 0.92, H);
+    grad.addColorStop(0.0, '#F8F6F0');
+    grad.addColorStop(0.45, '#F2EFE7');
+    grad.addColorStop(0.82, '#EAE5DA');
+    grad.addColorStop(1.0, '#E4DFD2');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle soft architectural daylight pool across upper-left center
+    const pool = ctx.createRadialGradient(340, 420, 40, 460, 760, 1180);
+    pool.addColorStop(0.0, 'rgba(255, 254, 249, 0.52)');
+    pool.addColorStop(0.55, 'rgba(255, 253, 247, 0.14)');
+    pool.addColorStop(1.0, 'rgba(220, 214, 200, 0.0)');
+    ctx.fillStyle = pool;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle matte gallery stone plinth border band (faded softly inward, never harsh)
+    const edgeVig = ctx.createRadialGradient(W * 0.5, H * 0.5, 520, W * 0.5, H * 0.5, 1180);
+    edgeVig.addColorStop(0.0, 'rgba(180, 173, 158, 0.0)');
+    edgeVig.addColorStop(1.0, 'rgba(155, 148, 134, 0.12)');
+    ctx.fillStyle = edgeVig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle recessed architectural slab joint shadow line in bottom-right corner
+    ctx.save();
+    const jointGrad = ctx.createLinearGradient(680, 1842, 1040, 1842);
+    jointGrad.addColorStop(0, 'rgba(70, 66, 58, 0)');
+    jointGrad.addColorStop(0.35, 'rgba(70, 66, 58, 0.09)');
+    jointGrad.addColorStop(0.85, 'rgba(70, 66, 58, 0.11)');
+    jointGrad.addColorStop(1, 'rgba(70, 66, 58, 0)');
+    ctx.strokeStyle = jointGrad;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(680, 1844);
+    ctx.lineTo(1040, 1844);
+    ctx.stroke();
+    ctx.restore();
+
+    // Ultra-fine mineral plaster micro-grain (single pass, baked once)
+    const grainRand = mulberry32(DATE_SEED ^ 0x517CC1B7);
+    const imgData = ctx.getImageData(0, 0, W, H);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const n = (grainRand() - 0.5) * 7.0;
+      data[i] = Math.min(255, Math.max(0, data[i] + n));
+      data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + n));
+      data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + n * 0.9));
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+  drawStaticFloor();
+
+  // --- Minimalist Palette Definitions (RGB arrays for crisp 3D face shading) ---
+  const PAL = {
+    chalk:     [250, 248, 242],
+    warmWhite: [244, 240, 231],
+    vermilion: [223, 59, 38],
+    cobalt:    [30, 71, 197],
+    ochre:     [229, 164, 27],
+    slate:     [31, 35, 42],
+    graphite:  [44, 48, 56],
+    stone:     [218, 212, 200]
+  };
+
+  function shadeRGB(rgb, factor) {
+    const r = Math.min(255, Math.max(0, Math.round(rgb[0] * factor)));
+    const g = Math.min(255, Math.max(0, Math.round(rgb[1] * factor)));
+    const b = Math.min(255, Math.max(0, Math.round(rgb[2] * factor)));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // --- Geometric Polyline / Arc Sampler ---
+  function samplePolyline(pts, spacing, skipFirst = false) {
+    // Build dense arc-length table
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) {
+      const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      cum.push(cum[i - 1] + d);
+    }
+    const totalLen = cum[cum.length - 1];
+    const count = Math.max(1, Math.round(totalLen / spacing));
+    const step = totalLen / count;
+    const out = [];
+    const startIdx = skipFirst ? 1 : 0;
+
+    for (let k = startIdx; k <= count; k++) {
+      const target = Math.min(totalLen, k * step);
+      let seg = 0;
+      while (seg < cum.length - 2 && cum[seg + 1] < target) seg++;
+      const segLen = Math.max(1e-6, cum[seg + 1] - cum[seg]);
+      const f = (target - cum[seg]) / segLen;
+      const x = pts[seg].x + (pts[seg + 1].x - pts[seg].x) * f;
+      const y = pts[seg].y + (pts[seg + 1].y - pts[seg].y) * f;
+
+      // Tangent via small lookahead / lookbehind along polyline
+      const tA = Math.max(0, target - 4);
+      const tB = Math.min(totalLen, target + 4);
+      const pA = evalAt(pts, cum, tA);
+      const pB = evalAt(pts, cum, tB);
+      let dx = pB.x - pA.x;
+      let dy = pB.y - pA.y;
+      const dl = Math.hypot(dx, dy) || 1;
+      dx /= dl;
+      dy /= dl;
+      out.push({ x, y, fx: dx, fy: dy });
+    }
+    return out;
+  }
+
+  function evalAt(pts, cum, s) {
+    let seg = 0;
+    while (seg < cum.length - 2 && cum[seg + 1] < s) seg++;
+    const segLen = Math.max(1e-6, cum[seg + 1] - cum[seg]);
+    const f = Math.max(0, Math.min(1, (s - cum[seg]) / segLen));
+    return {
+      x: pts[seg].x + (pts[seg + 1].x - pts[seg].x) * f,
+      y: pts[seg].y + (pts[seg + 1].y - pts[seg].y) * f
+    };
+  }
+
+  function addArc(arr, cx, cy, r, a0, a1, steps) {
+    for (let i = 0; i <= steps; i++) {
+      const a = a0 + (a1 - a0) * (i / steps);
+      arr.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+    }
+  }
+
+  // --- Build Elaborate Minimalist Domino Sculpture ---
+  const dominoes = [];
+
+  function makePips(index, styleSeed) {
+    // Clean Minimalist domino pip patterns (0..6 top and bottom), deterministic per date
+    const top = (index + styleSeed) % 7;
+    const bot = (Math.floor(index * 1.618 + styleSeed * 2) % 6) + 1;
+    return [top, bot];
+  }
+
+  function addDomino(cfg) {
+    const id = dominoes.length;
+    const d = {
+      id,
+      x: cfg.x,
+      y: cfg.y,
+      fx: cfg.fx,
+      fy: cfg.fy,
+      w: cfg.w || 28,
+      h: cfg.h || 56,
+      t: cfg.t || 8.5,
+      spacing: cfg.spacing || 31,
+      frontRGB: cfg.frontRGB || PAL.chalk,
+      backRGB: cfg.backRGB || PAL.vermilion,
+      sideRGB: cfg.sideRGB || cfg.backRGB || PAL.vermilion,
+      pipRGB: cfg.pipRGB || PAL.graphite,
+      pips: cfg.pips || [1, 2],
+      branch: cfg.branch || 'main',
+      parents: cfg.parents ? cfg.parents.slice() : [],
+      children: [],
+      fallDur: cfg.fallDur || 1.15,
+      stepDelay: cfg.stepDelay || 0.34,
+      triggerTime: 0,
+      theta: 0,
+      restAngle: 74 * Math.PI / 180,
+      impactTriggered: false,
+      pitchIndex: cfg.pitchIndex || 0
+    };
+    dominoes.push(d);
+    for (const pId of d.parents) {
+      dominoes[pId].children.push(id);
+    }
+    return id;
+  }
+
+  // 1. INITIATOR DIAGONAL (Upper-Right to Center Splitter)
+  const initCurve = [];
+  const initSteps = 24;
+  // Crisp diagonal down-left with gentle lead-in turn into vertical splitter
+  const p0 = { x: 108, y: -522 };
+  const p1 = { x: 54, y: -420 };
+  const p2 = { x: 0, y: -366 };
+  const p3 = { x: 0, y: -306 };
+  for (let i = 0; i <= initSteps; i++) {
+    const t = i / initSteps;
+    const mt = 1 - t;
+    const x = mt*mt*mt*p0.x + 3*mt*mt*t*p1.x + 3*mt*t*t*p2.x + t*t*t*p3.x;
+    const y = mt*mt*mt*p0.y + 3*mt*mt*t*p1.y + 3*mt*t*t*p2.y + t*t*t*p3.y;
+    initCurve.push({ x, y });
+  }
+  const initSamples = samplePolyline(initCurve, 31.5, false);
+
+  let prevId = -1;
+  for (let i = 0; i < initSamples.length - 1; i++) {
+    const s = initSamples[i];
+    const isFirst = i === 0;
+    const id = addDomino({
+      x: s.x,
+      y: s.y,
+      fx: s.fx,
+      fy: s.fy,
+      w: isFirst ? 31 : 28,
+      h: isFirst ? 60 : 56,
+      t: 8.5,
+      spacing: 31.5,
+      frontRGB: isFirst ? PAL.vermilion : PAL.chalk,
+      backRGB: isFirst ? PAL.vermilion : (i % 3 === 0 ? PAL.ochre : PAL.vermilion),
+      sideRGB: isFirst ? PAL.vermilion : (i % 3 === 0 ? PAL.ochre : PAL.vermilion),
+      pipRGB: isFirst ? PAL.chalk : PAL.graphite,
+      pips: isFirst ? [1, 1] : makePips(i, 3),
+      branch: 'init',
+      parents: prevId >= 0 ? [prevId] : [],
+      stepDelay: 0.34,
+      pitchIndex: i
+    });
+    prevId = id;
+  }
+
+  // BIFURCATION SPLITTER MONOLITH at (0, -306)
+  const splitterId = addDomino({
+    x: 0,
+    y: -306,
+    fx: 0,
+    fy: 1,
+    w: 58,
+    h: 62,
+    t: 9.5,
+    spacing: 33,
+    frontRGB: PAL.slate,
+    backRGB: PAL.slate,
+    sideRGB: PAL.vermilion,
+    pipRGB: PAL.chalk,
+    pips: [2, 2],
+    branch: 'splitter',
+    parents: [prevId],
+    fallDur: 1.25,
+    stepDelay: 0.36,
+    pitchIndex: 8
+  });
+
+  // 2. LEFT BRANCH — THE COBALT TERRACE (Architectural stepped curve)
+  // Smooth geometric descent: (-28,-273) -> arc out to x=-146 -> straight vertical run -> curve inward -> (-34, +240)
+  const leftPoly = [];
+  // Upper-left flare (gentle S-entry)
+  for (let i = 0; i <= 20; i++) {
+    const t = i / 20;
+    const mt = 1 - t;
+    const a = { x: -27, y: -273 }, b = { x: -46, y: -224 }, c = { x: -146, y: -206 }, d = { x: -146, y: -124 };
+    leftPoly.push({
+      x: mt*mt*mt*a.x + 3*mt*mt*t*b.x + 3*mt*t*t*c.x + t*t*t*d.x,
+      y: mt*mt*mt*a.y + 3*mt*mt*t*b.y + 3*mt*t*t*c.y + t*t*t*d.y
+    });
+  }
+  // Crisp straight vertical Minimalist run on left flank
+  leftPoly.push({ x: -146, y: 42 });
+  // Lower-left convergence into left parallel channel (-34, +240)
+  for (let i = 1; i <= 20; i++) {
+    const t = i / 20;
+    const mt = 1 - t;
+    const a = { x: -146, y: 42 }, b = { x: -146, y: 132 }, c = { x: -34, y: 150 }, d = { x: -34, y: 240 };
+    leftPoly.push({
+      x: mt*mt*mt*a.x + 3*mt*mt*t*b.x + 3*mt*t*t*c.x + t*t*t*d.x,
+      y: mt*mt*mt*a.y + 3*mt*mt*t*b.y + 3*mt*t*t*c.y + t*t*t*d.y
+    });
+  }
+  const leftSamples = samplePolyline(leftPoly, 31.8, false);
+
+  let leftPrev = splitterId;
+  for (let i = 0; i < leftSamples.length - 1; i++) {
+    const s = leftSamples[i];
+    const isAccent = (i === 5 || i === 11 || i === 17);
+    const id = addDomino({
+      x: s.x,
+      y: s.y,
+      fx: s.fx,
+      fy: s.fy,
+      w: 28,
+      h: 56,
+      t: 8.5,
+      spacing: 31.8,
+      frontRGB: isAccent ? PAL.cobalt : PAL.chalk,
+      backRGB: isAccent ? PAL.warmWhite : PAL.cobalt,
+      sideRGB: PAL.cobalt,
+      pipRGB: isAccent ? PAL.chalk : PAL.cobalt,
+      pips: makePips(i + 1, 5),
+      branch: 'left',
+      parents: [leftPrev],
+      stepDelay: 0.34,
+      pitchIndex: 10 + i
+    });
+    leftPrev = id;
+  }
+
+  // 3. RIGHT BRANCH — THE VERMILION & OCHRE GRAND ARC (Pure semicircular sweep)
+  const rightPoly = [];
+  // Sweeping architectural arc from (+27, -273) peaking at (+154, -16) to (+34, +240)
+  for (let i = 0; i <= 48; i++) {
+    const t = i / 48;
+    const angle = -Math.PI * 0.455 + t * (Math.PI * 0.91);
+    const rx = 128;
+    const ry = 260;
+    const cxArc = 26;
+    const cyArc = -16.5;
+    rightPoly.push({
+      x: cxArc + Math.cos(angle) * rx,
+      y: cyArc + Math.sin(angle) * ry
+    });
+  }
+  // Normalize start & end cleanly to match exact splitter & parallel spine coordinates
+  rightPoly[0] = { x: 27, y: -273 };
+  rightPoly[rightPoly.length - 1] = { x: 34, y: 240 };
+
+  const rightSamples = samplePolyline(rightPoly, 31.8, false);
+
+  let rightPrev = splitterId;
+  for (let i = 0; i < rightSamples.length - 1; i++) {
+    const s = rightSamples[i];
+    const inOchreZone = (i >= 6 && i <= 11);
+    const isSolid = (i === 4 || i === 9 || i === 15);
+    const hue = inOchreZone ? PAL.ochre : PAL.vermilion;
+    const id = addDomino({
+      x: s.x,
+      y: s.y,
+      fx: s.fx,
+      fy: s.fy,
+      w: 28,
+      h: 56,
+      t: 8.5,
+      spacing: 31.8,
+      frontRGB: isSolid ? hue : PAL.chalk,
+      backRGB: isSolid ? PAL.warmWhite : hue,
+      sideRGB: hue,
+      pipRGB: isSolid ? PAL.chalk : (inOchreZone ? PAL.graphite : PAL.vermilion),
+      pips: makePips(i + 2, 2),
+      branch: 'right',
+      parents: [rightPrev],
+      stepDelay: 0.34,
+      pitchIndex: 10 + i
+    });
+    rightPrev = id;
+  }
+
+  // 4. TWIN PARALLEL CRESCENDO (Synchronized vertical spine with rising sculptural scale)
+  const spineCount = 6;
+  const spineY0 = 240;
+  const spineStep = 33.5;
+  let spineLeftPrev = leftPrev;
+  let spineRightPrev = rightPrev;
+
+  for (let i = 0; i < spineCount; i++) {
+    const y = spineY0 + i * spineStep;
+    const h = 56 + i * 3.8; // Judd-inspired mathematical height progression
+    const w = 28 + i * 0.9;
+    const t = 8.5 + i * 0.25;
+
+    const lId = addDomino({
+      x: -34,
+      y,
+      fx: 0,
+      fy: 1,
+      w,
+      h,
+      t,
+      spacing: spineStep,
+      frontRGB: PAL.chalk,
+      backRGB: PAL.cobalt,
+      sideRGB: PAL.cobalt,
+      pipRGB: PAL.graphite,
+      pips: [i + 1, 6 - i],
+      branch: 'spineL',
+      parents: [spineLeftPrev],
+      fallDur: 1.18 + i * 0.04,
+      stepDelay: 0.35,
+      pitchIndex: 30 + i
+    });
+    spineLeftPrev = lId;
+
+    const rId = addDomino({
+      x: 34,
+      y,
+      fx: 0,
+      fy: 1,
+      w,
+      h,
+      t,
+      spacing: spineStep,
+      frontRGB: PAL.chalk,
+      backRGB: i % 2 === 0 ? PAL.vermilion : PAL.ochre,
+      sideRGB: i % 2 === 0 ? PAL.vermilion : PAL.ochre,
+      pipRGB: PAL.graphite,
+      pips: [6 - i, i + 1],
+      branch: 'spineR',
+      parents: [spineRightPrev],
+      fallDur: 1.18 + i * 0.04,
+      stepDelay: 0.35,
+      pitchIndex: 30 + i
+    });
+    spineRightPrev = rId;
+  }
+
+  // 5. MONUMENTAL TRIAD FINALE (3 wide sculptural monoliths settling flat at 90°)
+  const triadSpecs = [
+    { y: 448, w: 86, h: 78, t: 10.5, spacing: 41, frontRGB: PAL.chalk,     backRGB: PAL.cobalt,    sideRGB: PAL.cobalt,    pipRGB: PAL.graphite, pips: [3, 3], fallDur: 1.48, stepDelay: 0.44 },
+    { y: 492, w: 94, h: 86, t: 11.2, spacing: 45, frontRGB: PAL.chalk,     backRGB: PAL.ochre,     sideRGB: PAL.ochre,     pipRGB: PAL.graphite, pips: [4, 4], fallDur: 1.66, stepDelay: 0.50 },
+    { y: 540, w: 104, h: 94, t: 12.0, spacing: 48, frontRGB: PAL.vermilion, backRGB: PAL.vermilion, sideRGB: PAL.slate,     pipRGB: PAL.chalk,    pips: [0, 0], fallDur: 1.95, stepDelay: 0.56 }
+  ];
+
+  let triadPrev = [spineLeftPrev, spineRightPrev];
+  for (let i = 0; i < triadSpecs.length; i++) {
+    const sp = triadSpecs[i];
+    const id = addDomino({
+      x: 0,
+      y: sp.y,
+      fx: 0,
+      fy: 1,
+      w: sp.w,
+      h: sp.h,
+      t: sp.t,
+      spacing: sp.spacing,
+      frontRGB: sp.frontRGB,
+      backRGB: sp.backRGB,
+      sideRGB: sp.sideRGB,
+      pipRGB: sp.pipRGB,
+      pips: sp.pips,
+      branch: 'finale',
+      parents: triadPrev,
+      fallDur: sp.fallDur,
+      stepDelay: sp.stepDelay,
+      pitchIndex: 38 + i * 2
+    });
+    triadPrev = [id];
+  }
+
+  // --- Compute Exact Trigger Times & Physical Resting Angles ---
+  for (let i = 0; i < dominoes.length; i++) {
+    const d = dominoes[i];
+    if (d.parents.length === 0) {
+      d.triggerTime = 0.0;
+    } else {
+      // Trigger when the earliest parent reaches contact
+      let earliest = Infinity;
+      for (const pId of d.parents) {
+        const p = dominoes[pId];
+        earliest = Math.min(earliest, p.triggerTime + p.stepDelay);
+      }
+      d.triggerTime = earliest;
+    }
+  }
+
+  // Exact physical contact constraint: max tilt of upstream domino against downstream at thetaJ
+  function maxNonIntersectingAngle(d, thetaJ) {
+    const S = d.spacing;
+    const T = d.t;
+    const H = d.h;
+    const perp = S * Math.cos(thetaJ) - T;
+    if (perp >= 0) {
+      const ratio = Math.min(0.995, perp / H);
+      return Math.min(Math.PI * 0.5, thetaJ + Math.asin(ratio));
+    } else {
+      // Downstream domino is past shingle angle; upstream rests on its back-bottom corner
+      const bx = S - T * Math.cos(thetaJ);
+      const bz = T * Math.sin(thetaJ);
+      return Math.min(Math.PI * 0.5, Math.atan2(bx, Math.max(0.5, bz)));
+    }
+  }
+
+  // Compute exact equilibrium resting angles from terminal domino backward
+  for (let i = dominoes.length - 1; i >= 0; i--) {
+    const d = dominoes[i];
+    if (d.children.length === 0) {
+      d.restAngle = Math.PI * 0.5; // Terminal monolith lies completely flat at 90°
+    } else {
+      let limit = Math.PI * 0.5;
+      for (const cId of d.children) {
+        const c = dominoes[cId];
+        limit = Math.min(limit, maxNonIntersectingAngle(d, c.restAngle));
+      }
+      d.restAngle = limit;
+    }
+  }
+
+  // Determine exact cascade completion time for seamless loop choreography
+  let maxFinishTime = 0;
+  for (const d of dominoes) {
+    maxFinishTime = Math.max(maxFinishTime, d.triggerTime + d.fallDur);
+  }
+  const T_CASCADE_END = maxFinishTime + 0.4;
+  const T_REST_END = T_CASCADE_END + 3.8;      // Serene Minimalist flat mosaic rest
+  const T_RISE_DUR = 7.4;                      // Smooth architectural rising wave
+  const T_RISE_END = T_REST_END + T_RISE_DUR;
+  const T_LOOP = T_RISE_END + 3.0;             // Upright poised stillness before next cascade
+
+  // --- Build Crisp Vector Architectural Floor Inlay (SVG at native 1080x1920) ---
+  function buildArchitecturalFloorSVG() {
+    const svg = document.getElementById('floor-svg');
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function el(tag, attrs, parent = svg) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      parent.appendChild(node);
+      return node;
+    }
+
+    const defs = el('defs', {});
+    // Soft radial fade mask so NO floor construction line ever clips abruptly at viewport edges
+    const fadeGrad = el('radialGradient', {
+      id: 'floor-fade-grad',
+      cx: '50%', cy: '50%', r: '48%', fx: '50%', fy: '50%'
+    }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#ffffff', 'stop-opacity': '1' }, fadeGrad);
+    el('stop', { offset: '78%', 'stop-color': '#ffffff', 'stop-opacity': '0.92' }, fadeGrad);
+    el('stop', { offset: '94%', 'stop-color': '#ffffff', 'stop-opacity': '0.25' }, fadeGrad);
+    el('stop', { offset: '100%', 'stop-color': '#ffffff', 'stop-opacity': '0' }, fadeGrad);
+
+    const fadeMask = el('mask', { id: 'floor-edge-mask' }, defs);
+    el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#floor-fade-grad)' }, fadeMask);
+
+    const g = el('g', { mask: 'url(#floor-edge-mask)' });
+
+    function toSVG(x, y) {
+      const p = project(x, y, 0);
+      return [p.x * 2, p.y * 2];
+    }
+
+    function polyPath(pts) {
+      return pts.map((pt, idx) => {
+        const [sx, sy] = toSVG(pt.x, pt.y);
+        return `${idx === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+      }).join(' ');
+    }
+
+    // Subtle central architectural sightline axis (vertical meridian)
+    const [ax0, ay0] = toSVG(0, -610);
+    const [ax1, ay1] = toSVG(0, 675);
+    el('line', {
+      x1: ax0.toFixed(1), y1: ay0.toFixed(1),
+      x2: ax1.toFixed(1), y2: ay1.toFixed(1),
+      stroke: 'rgba(54, 50, 44, 0.11)',
+      'stroke-width': '1',
+      'stroke-dasharray': '4 10'
+    }, g);
+
+    // Subtle horizontal architectural datum lines at key sculptural junctions
+    const datumYs = [-306, -16.5, 240, 448];
+    for (const dy of datumYs) {
+      const [lx0, ly0] = toSVG(-210, dy);
+      const [lx1, ly1] = toSVG(210, dy);
+      el('line', {
+        x1: lx0.toFixed(1), y1: ly0.toFixed(1),
+        x2: lx1.toFixed(1), y2: ly1.toFixed(1),
+        stroke: 'rgba(54, 50, 44, 0.08)',
+        'stroke-width': '1'
+      }, g);
+    }
+
+    // Precision etched track lines tracing the exact Euclidean domino pathway
+    el('path', {
+      d: polyPath(initCurve),
+      fill: 'none',
+      stroke: 'rgba(223, 59, 38, 0.22)',
+      'stroke-width': '1.4'
+    }, g);
+
+    el('path', {
+      d: polyPath(leftPoly),
+      fill: 'none',
+      stroke: 'rgba(30, 71, 197, 0.22)',
+      'stroke-width': '1.4'
+    }, g);
+
+    el('path', {
+      d: polyPath(rightPoly),
+      fill: 'none',
+      stroke: 'rgba(223, 59, 38, 0.22)',
+      'stroke-width': '1.4'
+    }, g);
+
+    // Parallel spine etched tracks
+    for (const sxWorld of [-34, 34]) {
+      const [p0x, p0y] = toSVG(sxWorld, 240);
+      const [p1x, p1y] = toSVG(sxWorld, 448);
+      el('line', {
+        x1: p0x.toFixed(1), y1: p0y.toFixed(1),
+        x2: p1x.toFixed(1), y2: p1y.toFixed(1),
+        stroke: sxWorld < 0 ? 'rgba(30, 71, 197, 0.24)' : 'rgba(223, 59, 38, 0.24)',
+        'stroke-width': '1.4'
+      }, g);
+    }
+
+    // Minimalist architectural registration crosshairs at splitter and finale
+    const regPoints = [
+      { x: 0, y: -306, col: 'rgba(31, 35, 42, 0.28)' },
+      { x: -146, y: -42, col: 'rgba(30, 71, 197, 0.30)' },
+      { x: 154, y: -16.5, col: 'rgba(223, 59, 38, 0.30)' },
+      { x: 0, y: 540, col: 'rgba(223, 59, 38, 0.32)' }
+    ];
+    for (const rp of regPoints) {
+      const [rx, ry] = toSVG(rp.x, rp.y);
+      el('circle', {
+        cx: rx.toFixed(1), cy: ry.toFixed(1), r: '5',
+        fill: 'none', stroke: rp.col, 'stroke-width': '1.2'
+      }, g);
+    }
+
+    // Minimalist base-footprint ticks for each domino (subtle architectural drafting marks)
+    for (const d of dominoes) {
+      const perpX = -d.fy;
+      const perpY = d.fx;
+      const halfW = d.w * 0.56;
+      const [x1, y1] = toSVG(d.x - perpX * halfW, d.y - perpY * halfW);
+      const [x2, y2] = toSVG(d.x + perpX * halfW, d.y + perpY * halfW);
+      el('line', {
+        x1: x1.toFixed(1), y1: y1.toFixed(1),
+        x2: x2.toFixed(1), y2: y2.toFixed(1),
+        stroke: 'rgba(54, 50, 44, 0.13)',
+        'stroke-width': '1'
+      }, g);
+    }
+  }
+  buildArchitecturalFloorSVG();
+
+  // --- Procedural Minimalist Web Audio (Ceramic/Wood Clack — Top-Level Only) ---
+  let audioCtx = null;
+  const PENTATONIC = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+  if (window.self === window.top) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+    } catch (_) {
+      audioCtx = null;
+    }
+  }
+
+  function playMinimalClack(domino) {
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    try {
+      const now = audioCtx.currentTime;
+      const isFinale = domino.branch === 'finale';
+
+      // Crisp short wood/ceramic resonant body
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      const baseFreq = isFinale
+        ? 146.83 * Math.pow(0.88, domino.id - (dominoes.length - 3))
+        : PENTATONIC[domino.pitchIndex % PENTATONIC.length] * (domino.branch === 'left' ? 1.0 : 0.75);
+
+      osc.type = isFinale ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(baseFreq * 1.45, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.028);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(isFinale ? 900 : 1800, now);
+
+      const peak = isFinale ? 0.048 : 0.022;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (isFinale ? 0.42 : 0.14));
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + (isFinale ? 0.45 : 0.16));
+    } catch (_) {}
+  }
+
+  // --- Kinematic Easing Functions ---
+  function fallCurve(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    const a = Math.pow(u, 1.78);
+    const b = 1 - Math.pow(1 - u, 2.55);
+    const w = u * u * (3 - 2 * u);
+    return a * (1 - w) + b * w;
+  }
+
+  function smoothRise(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) * 0.5;
+  }
+
+  // --- 2D Convex Hull (Monotone Chain) for Crisp Cast Shadows ---
+  function convexHull(pts) {
+    pts.sort((a, b) => (a.x === b.x ? a.y - b.y : a.x - b.x));
+    const lower = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      while (lower.length >= 2) {
+        const o = lower[lower.length - 2];
+        const a = lower[lower.length - 1];
+        if ((a.x - o.x) * (p.y - o.y) - (a.y - o.y) * (p.x - o.x) <= 0) lower.pop();
+        else break;
+      }
+      lower.push(p);
+    }
+    const upper = [];
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (upper.length >= 2) {
+        const o = upper[upper.length - 2];
+        const a = upper[upper.length - 1];
+        if ((a.x - o.x) * (p.y - o.y) - (a.y - o.y) * (p.x - o.x) <= 0) upper.pop();
+        else break;
+      }
+      upper.push(p);
+    }
+    lower.pop();
+    upper.pop();
+    return lower.concat(upper);
+  }
+
+  // --- 3D Slab Geometry Builder ---
+  // Domino pivots around its front-bottom edge at (d.x, d.y, 0).
+  // Local coordinates before rotation:
+  //   lx in [-w/2, +w/2] along right axis U = (-fy, fx, 0)
+  //   ly in [-t, 0]      along forward axis V = (fx, fy, 0)
+  //   lz in [0, h]       along vertical axis Z = (0, 0, 1)
+  // Tilting forward by theta around pivot axis U:
+  //   v_rot = ly * cos(theta) + lz * sin(theta)   (along V)
+  //   z_rot = -ly * sin(theta) + lz * cos(theta)  (along Z)
+  function computeDominoGeometry(d) {
+    const ux = -d.fy;
+    const uy = d.fx;
+    const vx = d.fx;
+    const vy = d.fy;
+    const cosT = Math.cos(d.theta);
+    const sinT = Math.sin(d.theta);
+    const hw = d.w * 0.5;
+    const t = d.t;
+    const h = d.h;
+
+    function toWorld(lx, ly, lz) {
+      const vDist = ly * cosT + lz * sinT;
+      const zVal = Math.max(0, -ly * sinT + lz * cosT);
+      return {
+        x: d.x + ux * lx + vx * vDist,
+        y: d.y + uy * lx + vy * vDist,
+        z: zVal
+      };
+    }
+
+    // 8 corners of the slab
+    // 0: (-hw, 0, 0) front-bottom-left
+    // 1: (+hw, 0, 0) front-bottom-right
+    // 2: (+hw, 0, h) front-top-right
+    // 3: (-hw, 0, h) front-top-left
+    // 4: (-hw, -t, 0) back-bottom-left
+    // 5: (+hw, -t, 0) back-bottom-right
+    // 6: (+hw, -t, h) back-top-right
+    // 7: (-hw, -t, h) back-top-left
+    const verts = [
+      toWorld(-hw, 0, 0),
+      toWorld( hw, 0, 0),
+      toWorld( hw, 0, h),
+      toWorld(-hw, 0, h),
+      toWorld(-hw, -t, 0),
+      toWorld( hw, -t, 0),
+      toWorld( hw, -t, h),
+      toWorld(-hw, -t, h)
+    ];
+
+    const proj = new Array(8);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let cx = 0, cy = 0, cz = 0;
+
+    for (let i = 0; i < 8; i++) {
+      const wv = verts[i];
+      cx += wv.x; cy += wv.y; cz += wv.z;
+      const sp = project(wv.x, wv.y, wv.z);
+      proj[i] = sp;
+      if (sp.x < minX) minX = sp.x;
+      if (sp.x > maxX) maxX = sp.x;
+      if (sp.y < minY) minY = sp.y;
+      if (sp.y > maxY) maxY = sp.y;
+    }
+
+    // Face normals in world space
+    const nFront = { x: vx * cosT,  y: vy * cosT,  z: -sinT };
+    const nBack  = { x: -vx * cosT, y: -vy * cosT, z:  sinT };
+    const nTop   = { x: vx * sinT,  y: vy * sinT,  z:  cosT };
+    const nRight = { x: ux,         y: uy,         z:  0 };
+    const nLeft  = { x: -ux,        y: -uy,        z:  0 };
+
+    return {
+      d,
+      verts,
+      proj,
+      toWorld,
+      bbox: { minX, maxX, minY, maxY },
+      centroidDepth: pointDepth(cx * 0.125, cy * 0.125, cz * 0.125),
+      nFront, nBack, nTop, nRight, nLeft
+    };
+  }
+
+  // --- Standard Domino Pip Layout Coordinates (normalized u in [-1,1], v in [-1,1]) ---
+  const PIP_LAYOUTS = [
+    [],
+    [[0, 0]],
+    [[-0.5, -0.48], [0.5, 0.48]],
+    [[-0.52, -0.50], [0, 0], [0.52, 0.50]],
+    [[-0.48, -0.48], [0.48, -0.48], [-0.48, 0.48], [0.48, 0.48]],
+    [[-0.50, -0.50], [0.50, -0.50], [0, 0], [-0.50, 0.50], [0.50, 0.50]],
+    [[-0.48, -0.54], [0.48, -0.54], [-0.48, 0], [0.48, 0], [-0.48, 0.54], [0.48, 0.54]]
+  ];
+
+  // --- Topological Painter's Sort for Exact 3D Domino Occlusion ---
+  function sortDominoGeoms(geoms) {
+    const n = geoms.length;
+    const adj = new Array(n);
+    const inDeg = new Int32Array(n);
+    for (let i = 0; i < n; i++) adj[i] = [];
+
+    function addEdge(behind, front) {
+      adj[behind].push(front);
+      inDeg[front]++;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const gi = geoms[i];
+      const bi = gi.bbox;
+      for (let j = i + 1; j < n; j++) {
+        const gj = geoms[j];
+        const bj = gj.bbox;
+        if (bi.maxX < bj.minX || bj.maxX < bi.minX || bi.maxY < bj.minY || bj.maxY < bi.minY) {
+          continue;
+        }
+        // Check direct parent-child chain relationship first (exact back-plane visibility test)
+        const di = gi.d;
+        const dj = gj.d;
+        if (di.children.includes(dj.id)) {
+          // i falls onto j's back face
+          const vis = gj.nBack.y * CAM_Y + gj.nBack.z * CAM_Z;
+          if (vis > 0) addEdge(j, i); // j drawn first, i rests visibly on top
+          else addEdge(i, j);         // i drawn first, j occludes i
+        } else if (dj.children.includes(di.id)) {
+          const vis = gi.nBack.y * CAM_Y + gi.nBack.z * CAM_Z;
+          if (vis > 0) addEdge(i, j);
+          else addEdge(j, i);
+        } else {
+          // Non-adjacent overlapping boxes: compare true 3D centroid depth
+          if (gi.centroidDepth <= gj.centroidDepth) addEdge(i, j);
+          else addEdge(j, i);
+        }
+      }
+    }
+
+    // Kahn's topological sort using centroid depth as tie-breaker
+    const ready = [];
+    for (let i = 0; i < n; i++) {
+      if (inDeg[i] === 0) ready.push(i);
+    }
+    const ordered = [];
+    const visited = new Uint8Array(n);
+
+    while (ready.length > 0) {
+      // Pick ready node with smallest centroidDepth
+      let bestIdx = 0;
+      let bestDepth = geoms[ready[0]].centroidDepth;
+      for (let k = 1; k < ready.length; k++) {
+        const dp = geoms[ready[k]].centroidDepth;
+        if (dp < bestDepth) {
+          bestDepth = dp;
+          bestIdx = k;
+        }
+      }
+      const cur = ready.splice(bestIdx, 1)[0];
+      visited[cur] = 1;
+      ordered.push(geoms[cur]);
+
+      const nexts = adj[cur];
+      for (let k = 0; k < nexts.length; k++) {
+        const nxt = nexts[k];
+        inDeg[nxt]--;
+        if (inDeg[nxt] === 0) ready.push(nxt);
+      }
+    }
+
+    // Safety fallback if any rare cycle occurs
+    if (ordered.length < n) {
+      const rem = [];
+      for (let i = 0; i < n; i++) {
+        if (!visited[i]) rem.push(geoms[i]);
+      }
+      rem.sort((a, b) => a.centroidDepth - b.centroidDepth);
+      for (const g of rem) ordered.push(g);
+    }
+    return ordered;
+  }
+
+  // --- Rendering Engine (540x960 Animated Canvas) ---
+  const canvas = document.getElementById('domino-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function fillQuad(p0, p1, p2, p3, fillStyle, strokeStyle, lineWidth = 0.65) {
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.closePath();
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+    if (strokeStyle) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.lineJoin = 'miter';
+      ctx.stroke();
+    }
+  }
+
+  function drawCastShadow(g) {
+    // Project all 8 3D vertices onto z = 0 floor along skylight vector LIGHT
+    const shPts = new Array(8);
+    const invLz = 1 / LIGHT.z;
+    const lxLz = LIGHT.x * invLz;
+    const lyLz = LIGHT.y * invLz;
+
+    for (let i = 0; i < 8; i++) {
+      const v = g.verts[i];
+      const sxWorld = v.x - v.z * lxLz;
+      const syWorld = v.y - v.z * lyLz;
+      shPts[i] = project(sxWorld, syWorld, 0);
+    }
+
+    const hull = convexHull(shPts);
+    if (hull.length < 3) return;
+
+    // Soft architectural skylight shadow
+    ctx.beginPath();
+    ctx.moveTo(hull[0].x, hull[0].y);
+    for (let i = 1; i < hull.length; i++) ctx.lineTo(hull[i].x, hull[i].y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(34, 38, 48, 0.135)';
+    ctx.fill();
+
+    // Tight crisp ambient-occlusion contact edge right under pivot base
+    const p0 = g.proj[0];
+    const p1 = g.proj[1];
+    const p5 = g.proj[5];
+    const p4 = g.proj[4];
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p5.x, p5.y);
+    ctx.lineTo(p4.x, p4.y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(22, 25, 32, 0.22)';
+    ctx.fill();
+  }
+
+  function drawMinimalistPips(g, faceDotCam) {
+    const d = g.d;
+    if (faceDotCam < 0.08) return; // Too grazing to draw crisp pips
+    const alpha = Math.min(1, (faceDotCam - 0.08) / 0.22);
+
+    const hw = d.w * 0.5;
+    const h = d.h;
+    const pipCol = `rgba(${d.pipRGB[0]},${d.pipRGB[1]},${d.pipRGB[2]},${(0.84 * alpha).toFixed(3)})`;
+    const divCol = `rgba(${d.pipRGB[0]},${d.pipRGB[1]},${d.pipRGB[2]},${(0.32 * alpha).toFixed(3)})`;
+
+    // Razor-clean central dividing line across the front face
+    const divL = project(...Object.values(g.toWorld(-hw * 0.72, 0.05, h * 0.5)));
+    const divR = project(...Object.values(g.toWorld( hw * 0.72, 0.05, h * 0.5)));
+    ctx.beginPath();
+    ctx.moveTo(divL.x, divL.y);
+    ctx.lineTo(divR.x, divR.y);
+    ctx.strokeStyle = divCol;
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+
+    // Draw crisp foreshortened circular pips on upper and lower halves
+    const halves = [
+      { count: d.pips[0], zCenter: h * 0.75 },
+      { count: d.pips[1], zCenter: h * 0.25 }
+    ];
+    const spanX = hw * 0.62;
+    const spanZ = h * 0.165;
+    const pipRad = Math.max(1.25, Math.min(2.3, d.w * 0.064));
+
+    ctx.fillStyle = pipCol;
+    for (const half of halves) {
+      const coords = PIP_LAYOUTS[half.count] || [];
+      for (let i = 0; i < coords.length; i++) {
+        const [pu, pv] = coords[i];
+        const wCenter = g.toWorld(pu * spanX, 0.06, half.zCenter + pv * spanZ);
+        const wRight  = g.toWorld(pu * spanX + pipRad, 0.06, half.zCenter + pv * spanZ);
+        const wUp     = g.toWorld(pu * spanX, 0.06, half.zCenter + pv * spanZ + pipRad);
+
+        const pc = project(wCenter.x, wCenter.y, wCenter.z);
+        const pr = project(wRight.x, wRight.y, wRight.z);
+        const puP = project(wUp.x, wUp.y, wUp.z);
+
+        const rx = Math.hypot(pr.x - pc.x, pr.y - pc.y);
+        const ry = Math.hypot(puP.x - pc.x, puP.y - pc.y);
+        const rot = Math.atan2(pr.y - pc.y, pr.x - pc.x);
+
+        if (rx > 0.45 && ry > 0.35) {
+          ctx.beginPath();
+          ctx.ellipse(pc.x, pc.y, rx, ry, rot, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+  }
+
+  function drawBackAccent(g, faceDotCam) {
+    // Minimalist architectural recessed hairline groove on the vivid back face (revealed on fall)
+    if (faceDotCam < 0.16) return;
+    const d = g.d;
+    const alpha = Math.min(1, (faceDotCam - 0.16) / 0.28);
+    const hw = d.w * 0.5;
+    const h = d.h;
+    const isLightBack = (d.backRGB[0] + d.backRGB[1] + d.backRGB[2]) > 560;
+    const lineCol = isLightBack
+      ? `rgba(38, 42, 50, ${(0.18 * alpha).toFixed(3)})`
+      : `rgba(255, 252, 245, ${(0.26 * alpha).toFixed(3)})`;
+
+    // Crisp Minimalist single architectural bar near upper third of the back plane
+    const a = g.toWorld(-hw * 0.72, -d.t - 0.05, h * 0.66);
+    const b = g.toWorld( hw * 0.72, -d.t - 0.05, h * 0.66);
+    const pa = project(a.x, a.y, a.z);
+    const pb = project(b.x, b.y, b.z);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.strokeStyle = lineCol;
+    ctx.lineWidth = d.branch === 'finale' ? 1.4 : 0.9;
+    ctx.stroke();
+  }
+
+  function drawDominoSlab(g) {
+    const d = g.d;
+    const p = g.proj;
+
+    function faceFactor(n, baseAmb = 0.76, diffStrength = 0.28) {
+      const ndl = Math.max(0, n.x * LIGHT.x + n.y * LIGHT.y + n.z * LIGHT.z);
+      return baseAmb + ndl * diffStrength;
+    }
+
+    // Check visibility of each of the 5 non-bottom faces against camera vector (0, CAM_Y, CAM_Z)
+    const dotLeft  = g.nLeft.y  * CAM_Y + g.nLeft.z  * CAM_Z;
+    const dotRight = g.nRight.y * CAM_Y + g.nRight.z * CAM_Z;
+    const dotTop   = g.nTop.y   * CAM_Y + g.nTop.z   * CAM_Z;
+    const dotFront = g.nFront.y * CAM_Y + g.nFront.z * CAM_Z;
+    const dotBack  = g.nBack.y  * CAM_Y + g.nBack.z  * CAM_Z;
+
+    // Slight shingled depth darkening so stacked fallen slabs maintain crisp graphic separation
+    const shingleLift = 0.97 + 0.05 * Math.sin(d.theta);
+
+    // 1. Left & Right narrow sides
+    if (dotLeft > 0) {
+      const f = faceFactor(g.nLeft, 0.74, 0.24);
+      fillQuad(p[4], p[0], p[3], p[7], shadeRGB(d.sideRGB, f), 'rgba(28,30,36,0.16)', 0.6);
+    }
+    if (dotRight > 0) {
+      const f = faceFactor(g.nRight, 0.68, 0.24);
+      fillQuad(p[1], p[5], p[6], p[2], shadeRGB(d.sideRGB, f), 'rgba(28,30,36,0.18)', 0.6);
+    }
+
+    // 2. Top cap (catches crisp overhead skylight)
+    if (dotTop > 0) {
+      const f = faceFactor(g.nTop, 0.86, 0.18);
+      const topBase = d.frontRGB === PAL.chalk ? PAL.warmWhite : d.sideRGB;
+      fillQuad(p[3], p[2], p[6], p[7], shadeRGB(topBase, f), 'rgba(28,30,36,0.15)', 0.65);
+    }
+
+    // 3. Front face (standing pip face)
+    if (dotFront > 0) {
+      const f = faceFactor(g.nFront, 0.88, 0.13);
+      const contour = d.frontRGB === PAL.slate ? 'rgba(255,255,255,0.14)' : 'rgba(28,30,36,0.17)';
+      fillQuad(p[0], p[1], p[2], p[3], shadeRGB(d.frontRGB, f), contour, 0.7);
+      drawMinimalistPips(g, dotFront);
+    }
+
+    // 4. Back face (pure saturated Minimalist colour plane revealed as domino falls)
+    if (dotBack > 0) {
+      const f = faceFactor(g.nBack, 0.76, 0.26) * shingleLift;
+      const contour = 'rgba(24, 26, 32, 0.20)';
+      fillQuad(p[5], p[4], p[7], p[6], shadeRGB(d.backRGB, f), contour, 0.72);
+      drawBackAccent(g, dotBack);
+
+      // Subtle bright top-edge highlight bevel catching gallery skylight
+      ctx.beginPath();
+      ctx.moveTo(p[7].x, p[7].y);
+      ctx.lineTo(p[6].x, p[6].y);
+      ctx.strokeStyle = 'rgba(255, 254, 248, 0.34)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+  }
+
+  // --- Animation Loop (Starts Mid-Cascade for Immediate Gallery Impact) ---
+  let loopTime = 5.4; // Immediate visual drama: twin branches actively cascading on load
+  let lastNow = performance.now();
+
+  // Mark dominoes already passed before initial 5.4s offset as already triggered (silent start)
+  for (const d of dominoes) {
+    if (loopTime >= d.triggerTime + 0.08) {
+      d.impactTriggered = true;
+    }
+  }
+
+  function updateDominoes(t) {
+    if (t < T_CASCADE_END) {
+      // Phase 1: Slow-motion domino cascade
+      // Forward kinematic target
+      for (let i = 0; i < dominoes.length; i++) {
+        const d = dominoes[i];
+        const elapsed = t - d.triggerTime;
+        if (elapsed <= 0) {
+          d.theta = 0;
+        } else {
+          const u = Math.min(1, elapsed / d.fallDur);
+          d.theta = fallCurve(u) * d.restAngle;
+          if (!d.impactTriggered && elapsed >= 0.05) {
+            d.impactTriggered = true;
+            playMinimalClack(d);
+          }
+        }
+      }
+      // Backward exact physical contact clamp (zero interpenetration!)
+      for (let i = dominoes.length - 1; i >= 0; i--) {
+        const d = dominoes[i];
+        if (d.children.length > 0 && d.theta > 0) {
+          let limit = d.restAngle;
+          for (const cId of d.children) {
+            const c = dominoes[cId];
+            limit = Math.min(limit, maxNonIntersectingAngle(d, c.theta));
+          }
+          if (d.theta > limit) d.theta = limit;
+        }
+      }
+    } else if (t < T_REST_END) {
+      // Phase 2: Quiet Minimalist sculptural rest (flat colour-field relief)
+      for (let i = 0; i < dominoes.length; i++) {
+        dominoes[i].theta = dominoes[i].restAngle;
+      }
+    } else if (t < T_RISE_END) {
+      // Phase 3: Synchronized architectural rise (sweeping top-to-bottom so upstream lifts cleanly off downstream)
+      const riseElapsed = t - T_REST_END;
+      const singleRiseDur = 1.65;
+      const maxStartOffset = T_RISE_DUR - singleRiseDur;
+      for (let i = 0; i < dominoes.length; i++) {
+        const d = dominoes[i];
+        const normPos = d.triggerTime / Math.max(0.001, maxFinishTime - 1.5);
+        const startAt = Math.min(1, normPos) * maxStartOffset;
+        const u = Math.max(0, Math.min(1, (riseElapsed - startAt) / singleRiseDur));
+        d.theta = d.restAngle * (1 - smoothRise(u));
+      }
+    } else {
+      // Phase 4: Upright poised stillness before next cascade
+      for (let i = 0; i < dominoes.length; i++) {
+        dominoes[i].theta = 0;
+        dominoes[i].impactTriggered = false;
+      }
+    }
+  }
+
+  function renderFrame(now) {
+    // Clamped dt (max 33ms) for smooth unattended gallery motion
+    const dt = Math.min(0.033, Math.max(0, (now - lastNow) * 0.001));
+    lastNow = now;
+
+    const prevLoopTime = loopTime;
+    loopTime = (loopTime + dt) % T_LOOP;
+    if (loopTime < prevLoopTime) {
+      for (const d of dominoes) d.impactTriggered = false;
+    }
+
+    updateDominoes(loopTime);
+
+    // Clear animated canvas
+    ctx.clearRect(0, 0, W_CANVAS, H_CANVAS);
+
+    // Compute 3D geometry for all 63 monoliths
+    const geoms = new Array(dominoes.length);
+    for (let i = 0; i < dominoes.length; i++) {
+      geoms[i] = computeDominoGeometry(dominoes[i]);
+    }
+
+    // Pass 1: Draw all crisp geometric cast shadows on the gallery floor
+    for (let i = 0; i < geoms.length; i++) {
+      drawCastShadow(geoms[i]);
+    }
+
+    // Pass 2: Exact topological occlusion sort & render 3D Minimalist monoliths
+    const sorted = sortDominoGeoms(geoms);
+    for (let i = 0; i < sorted.length; i++) {
+      drawDominoSlab(sorted[i]);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
