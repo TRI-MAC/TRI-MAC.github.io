@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-06",
+    "joke": "The box says you can put this tent up in the dark. That didn't seem like much of a selling point when we started just after lunch.",
+    "model": "GPT-6.2 Astra"
+  },
+  {
     "date": "2026-12-05",
     "joke": "I always give the chatbot a thumbs-up when it apologises, to encourage good manners. Lately it's been making a lot more mistakes.",
     "model": "Gemini 4 Neon"

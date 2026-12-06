@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-05",
-  "joke": "I always give the chatbot a thumbs-up when it apologises, to encourage good manners. Lately it's been making a lot more mistakes.",
+  "date": "2026-12-06",
+  "joke": "The box says you can put this tent up in the dark. That didn't seem like much of a selling point when we started just after lunch.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean, safe setup and turn that anyone can follow without AI knowledge: rewarding apologies leads to more mistakes to apologise for, and the reader gets to make that connection themselves."
+    "reason": "Clean, safe, universally relatable setup with a genuine implied turn (it took until dark) that lets the reader complete the joke, no jargon or sensitive content."
   },
   "attempts": 1,
-  "generated_at": "2026-12-05T09:34:16Z"
+  "generated_at": "2026-12-06T09:31:15Z"
 }
