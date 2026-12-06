@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-06",
+  "generator_provider": "openai",
+  "generator_model": "gpt-6.2-astra",
+  "critic_provider": "anthropic",
+  "critic_model": "global.anthropic.claude-opus-5-5",
+  "saw_assets": 5,
+  "critique": "The video's bleached salt flat is genuinely high-key, and the teal-inlaid shells topped with ceramic lid handles turn three real tortoises into walking tureens, a funny, surprising reading of \"carrying a piece of the artwork.\" But the photoreal footage carries none of the mid-century style the brief asks for, and laying the flat mustard-persimmon SVG tortoises on a diagonal across its masked bottom edge gives two competing processions instead of one spare line, so the piece should commit to the flat atomic-age tortoises or the footage, not both."
+}
