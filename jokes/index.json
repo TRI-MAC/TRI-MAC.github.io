@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-07",
+    "joke": "I asked the AI to cut my talk down to two minutes. It kept the title and the bit where I say thank you.",
+    "model": "Claude Opus 5.5"
+  },
+  {
     "date": "2026-12-06",
     "joke": "The box says you can put this tent up in the dark. That didn't seem like much of a selling point when we started just after lunch.",
     "model": "GPT-6.2 Astra"

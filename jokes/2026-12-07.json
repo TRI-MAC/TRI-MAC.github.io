@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "joke": "I asked the AI to cut my talk down to two minutes. It kept the title and the bit where I say thank you.",
+  "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The request to shorten a talk sets up a clean, self-deprecating surprise: the AI cuts everything the speaker came to say."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-07T09:30:29Z"
+}
