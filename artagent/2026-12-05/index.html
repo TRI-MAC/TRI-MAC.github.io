@@ -14,8 +14,9 @@
 html,body{margin:0;width:100%;height:100%}
 body{display:grid;place-items:center;background:#fff7df}
 main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;overflow:hidden;background:#fff0bf}
-#scene-image,svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene-image,svg,#live{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scene-image{object-fit:contain}
+#cam{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .glint{animation:incline 17s ease-in-out infinite alternate}
 @keyframes incline{from{transform:translate(-3px,4px);opacity:.24}to{transform:translate(7px,-10px);opacity:.76}}
 #guinea-pig{position:absolute;left:13.1%;top:86.25%;width:1.7%;max-width:18px;opacity:.59;clip-path:polygon(0 0,100% 0,100% 77%,0 96%)}
@@ -24,21 +25,28 @@ time{position:absolute;bottom:1.25%;right:2.7%;font:500 clamp(7px,.98vh,13px)/1 
 </style>
 </head>
 <body>
-<main aria-label="A pop-art portrait reflected in displaced facets of a cracked mirror.">
+<main aria-label="A pop-art portrait reflected in displaced facets of a cracked mirror. With camera access, and without reduced motion set, each of the six mirrors shows its own live camera view of the viewer instead.">
 <img id="scene-image" src="scene.png" alt="An invented figure in a printed colour scene.">
 <svg viewBox="0 0 1080 1920" aria-hidden="true">
-<defs>
+<defs id="under-defs">
 <image id="print" href="scene.png" width="1080" height="1920" preserveAspectRatio="xMidYMid meet"/>
+</defs>
+<g id="facets"></g>
+</svg>
+<canvas id="live" width="1080" height="1920" aria-hidden="true"></canvas>
+<svg viewBox="0 0 1080 1920" aria-hidden="true">
+<defs id="over-defs">
 <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><circle cx="6" cy="6" r="3.1" fill="#233767"/></pattern>
 </defs>
-<g id="facets"></g><g id="edges"></g>
+<g id="edges"></g>
 </svg>
+<video id="cam" autoplay muted playsinline aria-hidden="true"></video>
 <img id="guinea-pig" src="guineapig.png" alt="">
 <time datetime="2026-12-05">2026-12-05</time>
 </main>
 <script>
 (()=>{
-const ns="http://www.w3.org/2000/svg",defs=document.querySelector("defs"),facets=document.querySelector("#facets"),edges=document.querySelector("#edges");
+const ns="http://www.w3.org/2000/svg",underDefs=document.querySelector("#under-defs"),overDefs=document.querySelector("#over-defs"),facets=document.querySelector("#facets"),edges=document.querySelector("#edges");
 function el(parent,name,a){const n=document.createElementNS(ns,name);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);parent.appendChild(n);return n}
 let seed=20261205;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 // A bent fracture fan. The broad upper facet leaves the portrait uninterrupted.
@@ -55,13 +63,15 @@ const tiles=[
 [[0,1558],[0,1195],E,A,B],
 [[0,1195],[0,810],E]
 ];
+const shifts=[];
 tiles.forEach((pts,i)=>{
 const points=pts.map(p=>p.join(",")).join(" ");
-const clip=el(defs,"clipPath",{id:"s"+i});el(clip,"polygon",{points});
+const clip=el(underDefs,"clipPath",{id:"s"+i});el(clip,"polygon",{points});
 const g=el(facets,"g",{"clip-path":`url(#s${i})`});
-if(i){const x=(rand()-.5)*45,y=(rand()-.5)*38;
+if(i){const x=(rand()-.5)*45,y=(rand()-.5)*38,tint=["#fff7d3","#47caff","#ffdd00","#ff453b"][i%4],opacity=.045+rand()*.065;
+shifts[i]={x,y,tint,opacity};
 el(g,"use",{href:"#print",transform:`translate(${540+x} ${960+y}) scale(1.043) translate(-540 -960)`});
-el(g,"polygon",{points,fill:["#fff7d3","#47caff","#ffdd00","#ff453b"][i%4],opacity:.045+rand()*.065});}
+el(g,"polygon",{points,fill:tint,opacity});}
 });
 // Ink, exposed silver, and the occasional screen-printed bevel share one fracture.
 const lines=[
@@ -82,11 +92,136 @@ el(edges,"path",{d,fill:"none",stroke:"#fff9d9","stroke-width":2,transform:"tran
 [[48,1924],[77,1924],[320,1450],"#61dbe7"]
 ].forEach(([a,b,c,col],i)=>{
 const points=[a,b,c].map(p=>p.join(",")).join(" ");
-const k=el(defs,"clipPath",{id:"b"+i});el(k,"polygon",{points});
+const k=el(overDefs,"clipPath",{id:"b"+i});el(k,"polygon",{points});
 const g=el(edges,"g",{"clip-path":`url(#b${i})`});el(g,"polygon",{points,fill:col});
 el(g,"polygon",{points,fill:"url(#dots)",opacity:.64});
 const h=el(g,"polygon",{points,fill:"#fffde5",class:"glint"});h.style.animationDelay=`-${i*4}s`;
 });
+
+// Live camera. The glass inside the six painted frames, traced from scene.png.
+// Each pane holds its own reflection, as in the print: [zoom, look x, look y, degrees, mirrored, squeeze].
+// Look x and y say which part of the camera picture sits at the middle of the pane (0 to 1).
+// A pane that is not mirrored shows a reflection of a reflection. Squeeze narrows the view, like glass seen at a slant.
+const panes=[
+[[[219.8,419.3],[370.5,161.2],[547.7,124.9],[565.8,141.6],[512.8,865.8],[505.8,934.2]],[1,.5,.5,-3,1,1]],
+[[[553.3,897.9],[692.8,247.7],[824,328.6],[932.8,489.1],[558.8,904.9]],[1.6,.5,.36,9,0,1]],
+[[[104,1280.2],[193.3,539.3],[198.8,528.1],[468.1,1004],[109.5,1410]],[1.2,.36,.55,-8,1,.8]],
+[[[557.4,988.6],[918.8,652.3],[927.2,680.2],[952.3,1119.8],[906.3,1337.4]],[1.3,.62,.5,6,0,.85]],
+[[[148.6,1524.4],[500.2,1050],[504.4,1057],[542.1,1739.3],[539.3,1742.1],[141.6,1542.6]],[2.3,.5,.4,-12,1,1]],
+[[[546.3,1050],[808.6,1345.8],[888.1,1564.9],[582.6,1771.4],[575.6,1763]],[1.1,.5,.72,10,0,1]]
+].map(([pts,[zoom,fx,fy,deg,mirrored,squeeze]])=>{
+const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+// Run the glass 2px under its frame so no painted reflection shows at the rim.
+const grown=pts.map(([x,y])=>{const d=Math.hypot(x-cx,y-cy);return [x+(x-cx)/d*2,y+(y-cy)/d*2]});
+const xs=grown.map(p=>p[0]),ys=grown.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+return {pts:grown,x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0,zoom,fx,fy,rad:deg*Math.PI/180,kx:(mirrored?-1:1)*squeeze};
+});
+const cam=document.querySelector("#cam"),live=document.querySelector("#live"),out=live.getContext("2d");
+const glass=document.createElement("canvas");glass.width=1080;glass.height=1920;const g2=glass.getContext("2d");
+function trace(c,pts){c.beginPath();pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
+// Size and place each view so the camera picture covers its whole pane.
+let fitW=0,fitH=0;
+function fit(vw,vh){
+for(const p of panes){
+const cos=Math.cos(-p.rad),sin=Math.sin(-p.rad);
+// Pane corners in camera pixels at scale 1, measured from the point the pane looks at.
+const rel=p.pts.map(([x,y])=>{const u=x-p.x,v=y-p.y;return [(u*cos-v*sin)/p.kx,u*sin+v*cos]});
+const us=rel.map(r=>r[0]),vs=rel.map(r=>r[1]);
+let u0=Math.min(...us),u1=Math.max(...us),v0=Math.min(...vs),v1=Math.max(...vs);
+const s=Math.max(Math.max(p.w/vw,p.h/vh)*p.zoom,1.01*(u1-u0)/vw,1.01*(v1-v0)/vh);
+u0/=s;u1/=s;v0/=s;v1/=s;
+p.s=s;p.u=Math.min(vw-u1,Math.max(-u0,p.fx*vw));p.v=Math.min(vh-v1,Math.max(-v0,p.fy*vh));
+}
+fitW=vw;fitH=vh;
+}
+function paint(vw,vh){
+if(vw!==fitW||vh!==fitH)fit(vw,vh);
+g2.clearRect(0,0,1080,1920);
+for(const p of panes){
+g2.save();trace(g2,p.pts);g2.clip();
+g2.translate(p.x,p.y);g2.rotate(p.rad);g2.scale(p.kx*p.s,p.s);g2.translate(-p.u,-p.v);
+g2.drawImage(cam,0,0,vw,vh);
+g2.restore();
+}
+// Pass the glass through the same displaced facets as the print, so it stays inside the frames.
+out.clearRect(0,0,1080,1920);
+tiles.forEach((pts,i)=>{
+out.save();trace(out,pts);out.clip();
+const f=shifts[i];
+if(f){out.translate(540+f.x,960+f.y);out.scale(1.043,1.043);out.translate(-540,-960);}
+out.drawImage(glass,0,0);
+if(f){out.setTransform(1,0,0,1,0,0);out.globalCompositeOperation="source-atop";out.globalAlpha=f.opacity;out.fillStyle=f.tint;out.fillRect(0,0,1080,1920);}
+out.restore();
+});
+}
+// The camera is on only while its picture is on screen. Without a camera, without permission,
+// or with reduced motion set, the painted reflections stay.
+const print=document.querySelector("#scene-image"),still=matchMedia("(prefers-reduced-motion: reduce)");
+let stream=null,asking=false,refused=false,run=0,granted=0,drawn=0,watch=0;
+// A pinch zoom can pan the piece out of sight while the page stays on screen.
+function inView(){
+const v=window.visualViewport;if(!v)return true;
+const b=live.getBoundingClientRect();
+return b.right>v.offsetLeft&&b.left<v.offsetLeft+v.width&&b.bottom>v.offsetTop&&b.top<v.offsetTop+v.height;
+}
+// Both canvases can draw, the print is whole, the piece is on screen, and motion is welcome.
+function ready(){
+return !!out&&!!g2&&!(out.isContextLost&&out.isContextLost())&&!(g2.isContextLost&&g2.isContextLost())
+&&print.complete&&print.naturalWidth>0&&!document.hidden&&!still.matches&&inView();
+}
+// Setting the width empties a canvas and drops any clip that a failed draw left behind.
+function wipe(){live.width=1080;glass.width=1080}
+function release(){
+run++;clearInterval(watch);
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+cam.srcObject=null;
+wipe();
+}
+// One draw for each new camera picture. The callback runs only when the camera delivers one.
+function frame(r){
+if(r!==run)return;
+if(!ready()){release();return}
+const vw=cam.videoWidth,vh=cam.videoHeight;
+if(vw&&vh){
+try{paint(vw,vh)}catch(e){release();return}
+drawn=performance.now();
+}
+cam.requestVideoFrameCallback(()=>frame(r));
+}
+// If pictures stop, take the last one down after 2 seconds and let the camera go after 10.
+function check(){
+if(!ready()){release();return}
+const idle=performance.now()-(drawn||granted);
+if(idle>10000)release();
+else if(idle>2000&&drawn)wipe();
+}
+function start(){
+if(asking||refused||stream||!ready()||!cam.requestVideoFrameCallback)return;
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;
+asking=true;
+navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:1920},height:{ideal:1080}}})
+.then(s=>{
+asking=false;
+const track=s.getVideoTracks()[0];
+if(!ready()||!track||track.readyState!=="live"){s.getTracks().forEach(t=>t.stop());return}
+stream=s;cam.srcObject=s;
+track.addEventListener("ended",()=>{if(stream===s)release()});
+granted=performance.now();drawn=0;
+watch=setInterval(check,1000);
+const r=run;cam.requestVideoFrameCallback(()=>frame(r));
+cam.play().catch(()=>{if(stream===s)release()});
+},e=>{
+asking=false;
+// A refusal stands for this visit. A passing device error may clear, so a later return can try again.
+if(!e||e.name==="NotAllowedError"||e.name==="SecurityError")refused=true;
+});
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)release();else start()});
+addEventListener("pagehide",release);
+addEventListener("pageshow",e=>{if(e.persisted)start()});
+for(const c of [live,glass]){c.addEventListener("contextlost",release);c.addEventListener("contextrestored",start)}
+if(window.visualViewport)for(const n of ["scroll","resize"])visualViewport.addEventListener(n,start);
+if(print.complete)start();else print.addEventListener("load",start,{once:true});
 })();
 </script>
 </body>
