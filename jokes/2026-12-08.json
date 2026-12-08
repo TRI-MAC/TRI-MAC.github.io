@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "joke": "The AI wrote a lovely apology for me to send my brother. He sent back one just as lovely. We're still not speaking.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The last line turns two lovely apologies into evidence that neither of them has actually said a word to the other."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-08T09:30:32Z"
+}
