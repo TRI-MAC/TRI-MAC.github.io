@@ -1,5 +1,5 @@
 ---
-through: 3
+through: 4
 ---
 
 ## 1
@@ -13,3 +13,7 @@ Focus: 0.53 0.27 0.99 0.60
 ## 3
 A strange lavender car blocks Nami's driveway at 7:40. Nobody's inside, and its hood is still warm.
 Focus: 0.01 0.01 0.99 0.42
+
+## 4
+Nami climbs into the strange car; it has no keyhole, but it starts by itself and signals a right turn.
+Focus: 0.00 0.64 1.00 1.00
