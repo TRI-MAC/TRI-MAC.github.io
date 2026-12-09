@@ -180,7 +180,7 @@
     <canvas id="stone-bg" width="1080" height="1920"></canvas>
 
     <div id="scene-wrap">
-      <img id="scene-image" src="scene.png" alt="">
+      <img id="scene-image" src="scene.webp" alt="">
     </div>
 
     <canvas id="loom-canvas" width="540" height="960"></canvas>
@@ -534,7 +534,7 @@
     '100010314000323000413010001',
     '010100031000030000130001010',
     '002001003000000000300100200',
-    // Row 17..20: Horizon Bridge Bands (dissolving into scene.png top third!)
+    // Row 17..20: Horizon Bridge Bands (dissolving into scene.webp top third!)
     '024200120124202421021002420',
     '102012401002010200104210201',
     '010120010000101000010021010',
@@ -565,7 +565,7 @@
     '4': '#e68c56'
   };
 
-  /* Spatial Visibility Mask so threads NEVER crowd or obstruct the figure/face in scene.png,
+  /* Spatial Visibility Mask so threads NEVER crowd or obstruct the figure/face in scene.webp,
      and NEVER clip hard at any canvas boundary!
      - Full woven sky above y = 300 (600px on 1080x1920)
      - Overlapping irregular warp/weft fringe across y = 280..420 (560..840px) hiding image top seam
@@ -581,13 +581,13 @@
     if (y > CH - 42) edgeFade *= Math.max(0, (CH - 10 - y) / 32);
     if (edgeFade <= 0.001) return 0;
 
-    // Staggered organic fringe length per column so the transition into scene.png is painterly, never rectangular
+    // Staggered organic fringe length per column so the transition into scene.webp is painterly, never rectangular
     const colWave = Math.sin(colIdx * 1.7 + 0.8) * 34 + Math.cos(colIdx * 0.65) * 24;
 
     // Distance from horizontal centre (270 in 540px space)
     const distFromCenter = Math.abs(x - CW * 0.5);
 
-    // Central sanctuary oval protecting the figure & face in scene.png (y > 320, center x)
+    // Central sanctuary oval protecting the figure & face in scene.webp (y > 320, center x)
     // Near centre (distFromCenter < 165), threads taper off cleanly between y = 305..385
     const centerWeight = Math.max(0, 1 - Math.pow(distFromCenter / 205, 1.85));
     const maxCenterY = 328 + colWave * 0.7;

@@ -26,10 +26,10 @@ time{position:absolute;bottom:1.25%;right:2.7%;font:500 clamp(7px,.98vh,13px)/1 
 </head>
 <body>
 <main aria-label="A pop-art portrait reflected in displaced facets of a cracked mirror. With camera access, and without reduced motion set, each of the six mirrors shows its own live camera view of the viewer instead.">
-<img id="scene-image" src="scene.png" alt="An invented figure in a printed colour scene.">
+<img id="scene-image" src="scene.webp" alt="An invented figure in a printed colour scene.">
 <svg viewBox="0 0 1080 1920" aria-hidden="true">
 <defs id="under-defs">
-<image id="print" href="scene.png" width="1080" height="1920" preserveAspectRatio="xMidYMid meet"/>
+<image id="print" href="scene.webp" width="1080" height="1920" preserveAspectRatio="xMidYMid meet"/>
 </defs>
 <g id="facets"></g>
 </svg>
@@ -98,7 +98,7 @@ el(g,"polygon",{points,fill:"url(#dots)",opacity:.64});
 const h=el(g,"polygon",{points,fill:"#fffde5",class:"glint"});h.style.animationDelay=`-${i*4}s`;
 });
 
-// Live camera. The glass inside the six painted frames, traced from scene.png.
+// Live camera. The glass inside the six painted frames, traced from scene.webp.
 // Each pane holds its own reflection, as in the print: [zoom, look x, look y, degrees, mirrored, squeeze].
 // Look x and y say which part of the camera picture sits at the middle of the pane (0 to 1).
 // A pane that is not mirrored shows a reflection of a reflection. Squeeze narrows the view, like glass seen at a slant.
