@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>2026-12-08</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f6d9e4}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:linear-gradient(#fbe3ec,#f7c9d8 60%,#bfe8e6)}
+#scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band{position:absolute;left:-200px;width:1480px;height:46px;border-radius:23px;opacity:.55}
+#b1{top:1480px;background:linear-gradient(90deg,transparent,#ff9fc4 30%,#9fe8e2 70%,transparent);animation:sl 38s ease-in-out infinite}
+#b2{top:1610px;height:30px;background:linear-gradient(90deg,transparent,#ffd59a 35%,#ff9fc4 65%,transparent);animation:sl 52s ease-in-out infinite reverse}
+@keyframes sl{0%,100%{transform:translateX(-160px)}50%{transform:translateX(160px)}}
+#dt{position:absolute;right:34px;bottom:26px;font:22px monospace;color:#7b4d77;opacity:.45;letter-spacing:4px}
+#gp{position:absolute;left:22px;bottom:30px;width:18px;opacity:.4}
+</style></head><body>
+<div id="stage">
+<img id="scene-image" src="scene.png" alt="">
+<div class="band" id="b1"></div><div class="band" id="b2"></div>
+<svg id="gp" viewBox="0 0 20 12"><ellipse cx="10" cy="7" rx="8" ry="4.5" fill="#c99aa8"/><circle cx="16" cy="5.5" r="2.6" fill="#c99aa8"/><circle cx="16.8" cy="5" r=".5" fill="#6b3f55"/><ellipse cx="14.5" cy="3.4" rx="1" ry=".7" fill="#e7bcc8"/></svg>
+<div id="dt">2026·12·08</div>
+</div>
+<script>
+const s=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);s.style.transform=`translate(${(innerWidth-1080*k)/2}px,${(innerHeight-1920*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+</script>
+</body></html>
