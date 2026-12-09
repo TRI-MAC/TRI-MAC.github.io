@@ -43,10 +43,10 @@ const sp=document.getElementById('spill').getContext('2d');
 const S=90;// half-res tile
 // Escher-ish interlocking: square tiles with edge bulges (tab in/out)
 function tilePath(x,y,s,b){c.beginPath();c.moveTo(x,y);
-c.lineTo(x+s*.35,y);c.arc(x+s*.5,y,s*.15*b,Math.PI,0,false);c.lineTo(x+s,y);
-c.lineTo(x+s,y+s*.35);c.arc(x+s,y+s*.5,s*.15*b,-Math.PI/2,Math.PI/2,false);c.lineTo(x+s,y+s);
-c.lineTo(x+s*.65,y+s);c.arc(x+s*.5,y+s,s*.15*b,0,Math.PI,false);c.lineTo(x,y+s);
-c.lineTo(x,y+s*.65);c.arc(x,y+s*.5,s*.15*b,Math.PI/2,-Math.PI/2,false);c.closePath()}
+c.lineTo(x+s*.35,y);c.arc(x+s*.5,y,s*.15*Math.abs(b),Math.PI,0,b<0);c.lineTo(x+s,y);
+c.lineTo(x+s,y+s*.35);c.arc(x+s,y+s*.5,s*.15*Math.abs(b),-Math.PI/2,Math.PI/2,b<0);c.lineTo(x+s,y+s);
+c.lineTo(x+s*.65,y+s);c.arc(x+s*.5,y+s,s*.15*Math.abs(b),0,Math.PI,b<0);c.lineTo(x,y+s);
+c.lineTo(x,y+s*.65);c.arc(x,y+s*.5,s*.15*Math.abs(b),Math.PI/2,-Math.PI/2,b<0);c.closePath()}
 function draw(t){
 c.fillStyle='#f3ead6';c.fillRect(0,0,540,960);
 const b=Math.sin(t*.00025+ph);
