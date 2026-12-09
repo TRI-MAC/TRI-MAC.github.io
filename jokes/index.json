@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-09",
+    "joke": "My chess app adjusts to my skill level so every game stays close. Yesterday it tried to give me its queen three moves in a row.",
+    "model": "Gemini 4 Neon"
+  },
+  {
     "date": "2026-12-08",
     "joke": "The AI wrote a lovely apology for me to send my brother. He sent back one just as lovely. We're still not speaking.",
     "model": "Claude Fable 5.2"
