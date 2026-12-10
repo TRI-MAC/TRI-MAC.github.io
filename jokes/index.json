@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-10",
+    "joke": "I never buy anything that isn't on my shopping list. The trick is to take the pen with you.",
+    "model": "GPT-6.2 Astra"
+  },
+  {
     "date": "2026-12-09",
     "joke": "My chess app adjusts to my skill level so every game stays close. Yesterday it tried to give me its queen three moves in a row.",
     "model": "Gemini 4 Neon"

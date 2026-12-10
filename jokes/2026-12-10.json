@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "joke": "I never buy anything that isn't on my shopping list. The trick is to take the pen with you.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, safe, universally accessible joke with a tidy setup and a genuine turn that reframes the boast as a cheat, needing no technical knowledge to land."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-10T09:31:41Z"
+}

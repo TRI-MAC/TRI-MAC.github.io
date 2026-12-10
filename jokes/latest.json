@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-09",
-  "joke": "My chess app adjusts to my skill level so every game stays close. Yesterday it tried to give me its queen three moves in a row.",
+  "date": "2026-12-10",
+  "joke": "I never buy anything that isn't on my shopping list. The trick is to take the pen with you.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean, safe, self-deprecating joke with a clear setup and turn (the app is desperately throwing its queen and the player keeps missing it) that anyone who knows a queen is valuable would get."
+    "reason": "Clean, safe, universally accessible joke with a tidy setup and a genuine turn that reframes the boast as a cheat, needing no technical knowledge to land."
   },
   "attempts": 1,
-  "generated_at": "2026-12-09T09:33:04Z"
+  "generated_at": "2026-12-10T09:31:41Z"
 }
