@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-10",
-  "joke": "I never buy anything that isn't on my shopping list. The trick is to take the pen with you.",
+  "date": "2026-12-11",
+  "joke": "My smart thermostat has learned my habits. When I say I'm going for a run, it doesn't bother turning the heating down.",
   "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
     "family": "gpt",
     "id": "gpt-6.2-astra",
     "display": "GPT-6.2 Astra",
-    "provider": "openai"
-  },
-  "scheduled_family": "gpt",
-  "critic": {
-    "family": "fable",
-    "id": "global.anthropic.claude-fable-5-2",
-    "display": "Claude Fable 5.2",
-    "provider": "anthropic",
+    "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "Clean, safe, universally accessible joke with a tidy setup and a genuine turn that reframes the boast as a cheat, needing no technical knowledge to land."
+    "reason": "The unchanged heat is a quiet vote of no confidence in the narrator’s running plans, and the joke lands without any technical knowledge."
   },
   "attempts": 1,
-  "generated_at": "2026-12-10T09:31:41Z"
+  "generated_at": "2026-12-11T09:30:21Z"
 }

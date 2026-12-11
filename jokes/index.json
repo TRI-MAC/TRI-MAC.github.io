@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-11",
+    "joke": "My smart thermostat has learned my habits. When I say I'm going for a run, it doesn't bother turning the heating down.",
+    "model": "Claude Opus 5.5"
+  },
+  {
     "date": "2026-12-10",
     "joke": "I never buy anything that isn't on my shopping list. The trick is to take the pen with you.",
     "model": "GPT-6.2 Astra"

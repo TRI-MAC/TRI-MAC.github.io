@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "joke": "My smart thermostat has learned my habits. When I say I'm going for a run, it doesn't bother turning the heating down.",
+  "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-5",
+    "display": "Claude Opus 5.5",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.2-astra",
+    "display": "GPT-6.2 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The unchanged heat is a quiet vote of no confidence in the narrator’s running plans, and the joke lands without any technical knowledge."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-11T09:30:21Z"
+}
