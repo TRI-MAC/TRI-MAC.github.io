@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "joke": "The bank says my new password can't be one I've used before. So this weekend we're getting a third dog.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 5,
+    "reason": "The third dog is a wonderfully absurd solution to an everyday problem, and the joke trusts the reader to figure out the first two passwords."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-12T09:30:30Z"
+}

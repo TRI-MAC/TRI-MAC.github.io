@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-11",
-  "joke": "My smart thermostat has learned my habits. When I say I'm going for a run, it doesn't bother turning the heating down.",
+  "date": "2026-12-12",
+  "joke": "The bank says my new password can't be one I've used before. So this weekend we're getting a third dog.",
   "model": {
-    "family": "opus",
-    "id": "global.anthropic.claude-opus-5-5",
-    "display": "Claude Opus 5.5",
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
     "provider": "anthropic"
   },
-  "scheduled_family": "opus",
+  "scheduled_family": "fable",
   "critic": {
     "family": "gpt",
-    "id": "gpt-6.2-astra",
-    "display": "GPT-6.2 Astra",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
     "provider": "openai",
     "approved": true,
-    "score": 4,
-    "reason": "The unchanged heat is a quiet vote of no confidence in the narrator’s running plans, and the joke lands without any technical knowledge."
+    "score": 5,
+    "reason": "The third dog is a wonderfully absurd solution to an everyday problem, and the joke trusts the reader to figure out the first two passwords."
   },
   "attempts": 1,
-  "generated_at": "2026-12-11T09:30:21Z"
+  "generated_at": "2026-12-12T09:30:30Z"
 }
