@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "joke": "To get past the automated phone menu, I kept asking for a human. Eventually the voice sighed and said: sorry, it's my first day.",
+  "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean and safe with a relatable setup and a genuine turn (the \"robot\" was a nervous human all along) that anyone outside AI would get, and it suits a human-centered AI blog."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-13T09:34:34Z"
+}
