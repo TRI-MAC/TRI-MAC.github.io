@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f6e9c8}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;background:#f6e9c8;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#date{position:absolute;right:40px;bottom:30px;font:22px monospace;color:#1d2a5a;opacity:.45;letter-spacing:3px}
+#guinea-pig{position:absolute;left:236px;top:1890px;width:16px;opacity:.5}
+</style></head><body>
+<div id="stage"><canvas id="c" width="540" height="960"></canvas>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="date">2026-12-14</div></div>
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1080*s)/2+'px';st.style.top=(innerHeight-1920*s)/2+'px';}
+addEventListener('resize',fit);fit();
+let seed=20261214;function R(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const W=540,H=960,SX=120,SW=300,FH=240,FR=200;
+const stars=[];for(let i=0;i<14;i++)stars.push([R(),R(),2+R()*3]);
+const hueA=Math.floor(R()*3);
+const pals=[["#ff4f3a","#1fa37a","#2d5bd7"],["#ff6a2b","#2aa6c9","#e23b8a"],["#f5402e","#21a366","#3a4fd0"]][hueA];
+function star(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.35:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.fill()}
+function frame(n,y){
+ const p=((n%12)+12)%12/12; // evolution 0..1, loops every 12 frames
+ const fx=SX+20,fy=y+20,fw=SW-40,fh=FR;
+ x.save();x.beginPath();x.rect(fx,fy,fw,fh);x.clip();
+ x.fillStyle="#ffd84a";x.fillRect(fx,fy,fw,fh);
+ x.fillStyle="#9fe3df";x.fillRect(fx,fy,fw,fh*.55);
+ // planet
+ x.fillStyle=pals[2];x.beginPath();x.arc(fx+fw*.78,fy+fh*.28,34,0,7);x.fill();
+ x.strokeStyle=pals[0];x.lineWidth=7;x.beginPath();x.ellipse(fx+fw*.78,fy+fh*.28,56,12,-.3,0,7);x.stroke();
+ for(const s of stars)star(fx+s[0]*fw*.6,fy+s[1]*fh*.45,s[2]*(1+Math.sin(p*6.28+s[0]*9)*.3),"#fff");
+ // ground
+ x.fillStyle=pals[1];x.beginPath();x.moveTo(fx,fy+fh);x.lineTo(fx,fy+fh*.82);x.lineTo(fx+fw*.4,fy+fh*.74);x.lineTo(fx+fw,fy+fh*.86);x.lineTo(fx+fw,fy+fh);x.fill();
+ // rocket rises with p
+ const ry=fy+fh*.62-p*fh*1.1, rx=fx+fw*.32;
+ x.fillStyle="#ff9b2b";x.beginPath();x.moveTo(rx-12,ry+38);x.lineTo(rx,ry+60+p*40);x.lineTo(rx+12,ry+38);x.fill();
+ x.fillStyle="#fff6e6";x.beginPath();x.moveTo(rx,ry-36);x.quadraticCurveTo(rx+18,ry,rx+14,ry+38);x.lineTo(rx-14,ry+38);x.quadraticCurveTo(rx-18,ry,rx,ry-36);x.fill();
+ x.strokeStyle="#1d2a5a";x.lineWidth=3;x.stroke();
+ x.fillStyle=pals[0];x.beginPath();x.moveTo(rx-14,ry+20);x.lineTo(rx-26,ry+42);x.lineTo(rx-12,ry+38);x.fill();x.beginPath();x.moveTo(rx+14,ry+20);x.lineTo(rx+26,ry+42);x.lineTo(rx+12,ry+38);x.fill();
+ x.fillStyle=pals[2];x.beginPath();x.arc(rx,ry,6,0,7);x.fill();
+ x.restore();
+ x.fillStyle="#f6e9c8";x.font="bold 14px monospace";x.fillText(String(((n%12)+12)%12+1).padStart(2,"0"),SX+SW-36,y+FH-6);
+}
+function draw(t){
+ x.fillStyle="#f6e9c8";x.fillRect(0,0,W,H);
+ x.fillStyle="#1d2a5a";x.fillRect(SX,0,SW,H);
+ const off=(t*0.02)%FH, base=Math.floor(t*0.02/FH);
+ for(let i=-1;i<6;i++){const y=i*FH-off+ (0);const n=base+i;
+  frame(n,y);
+  x.fillStyle="#f6e9c8";for(let k=0;k<5;k++){x.fillRect(SX+5,y+k*48+16,10,18);x.fillRect(SX+SW-15,y+k*48+16,10,18)}}
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
