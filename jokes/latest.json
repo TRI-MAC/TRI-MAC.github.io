@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-13",
-  "joke": "To get past the automated phone menu, I kept asking for a human. Eventually the voice sighed and said: sorry, it's my first day.",
+  "date": "2026-12-14",
+  "joke": "Every month our book club picks a book none of us has read. So far we've managed to keep it that way.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean and safe with a relatable setup and a genuine turn (the \"robot\" was a nervous human all along) that anyone outside AI would get, and it suits a human-centered AI blog."
+    "reason": "Clean, universally understandable setup with a genuine turn on the familiar nobody-reads-the-book-club-book premise, and nothing unsafe or jargon-dependent."
   },
   "attempts": 1,
-  "generated_at": "2026-12-13T09:34:34Z"
+  "generated_at": "2026-12-14T09:30:17Z"
 }

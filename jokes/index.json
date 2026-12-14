@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-14",
+    "joke": "Every month our book club picks a book none of us has read. So far we've managed to keep it that way.",
+    "model": "GPT-6.3 Astra"
+  },
+  {
     "date": "2026-12-13",
     "joke": "To get past the automated phone menu, I kept asking for a human. Eventually the voice sighed and said: sorry, it's my first day.",
     "model": "Gemini 4 Neon"

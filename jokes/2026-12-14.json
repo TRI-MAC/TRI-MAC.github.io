@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "joke": "Every month our book club picks a book none of us has read. So far we've managed to keep it that way.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, universally understandable setup with a genuine turn on the familiar nobody-reads-the-book-club-book premise, and nothing unsafe or jargon-dependent."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-14T09:30:17Z"
+}
