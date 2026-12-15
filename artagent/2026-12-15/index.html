@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-15</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f6df}
+body{display:grid;place-items:center}
+main{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;overflow:hidden;background:#f5f6df;isolation:isolate}
+@supports(height:100dvh){main{width:min(100vw,56.25dvh)}}
+#background-video{position:absolute;left:8%;top:14%;width:84%;height:72%;object-fit:cover;object-position:center;opacity:1;background:#eb6d32}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#guinea-pig{position:absolute;width:1.72%;height:auto;left:17.55%;top:69.1%;opacity:.62;transform:rotate(-19deg);z-index:1}
+#work{z-index:2}
+#upper,#lower,#tongue{transform-box:view-box;transform-origin:0 0;will-change:transform}
+#upper{animation:upper 24s cubic-bezier(.55,0,.25,1) infinite}
+#lower{animation:lower 24s cubic-bezier(.55,0,.25,1) infinite}
+#tongue{animation:tongue 24s cubic-bezier(.55,0,.25,1) infinite}
+@keyframes upper{
+  0%,100%{transform:translate(0,0)}
+  24%{transform:translate(0,-104px)}
+  39%{transform:translate(0,-104px)}
+  56%,68%{transform:translate(0,34px)}
+  85%{transform:translate(0,-25px)}
+}
+@keyframes lower{
+  0%,100%{transform:translate(0,0)}
+  18%{transform:translate(0,18px)}
+  39%,48%{transform:translate(0,112px)}
+  68%{transform:translate(0,-34px)}
+  85%{transform:translate(0,25px)}
+}
+@keyframes tongue{
+  0%,100%{transform:translate(0,0)}
+  24%{transform:translate(-42px,-43px)}
+  39%{transform:translate(-42px,0)}
+  48%{transform:translate(42px,43px)}
+  68%{transform:translate(0,0)}
+  85%{transform:translate(0,-12px)}
+}
+time{position:absolute;right:4.4%;bottom:2.65%;z-index:3;font:400 clamp(8px,min(1.05vw, .6vh),12px)/1 monospace;letter-spacing:.09em;color:#647358}
+</style>
+</head>
+<body>
+<main aria-label="An abstract moving joint: two vivid, interlocking cut forms draw apart and close around a changing strip of moving imagery.">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<svg id="work" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <path id="aperture" d="M-156 -602
+    L-49 -634 49 -634 156 -602
+    L156 -371 226 -329 226 -198 137 -151
+    L137 -66 232 -16 232 112 145 166
+    L145 271 199 307 199 428 116 481
+    L116 619 34 654 -73 654 -157 614
+    L-157 394 -223 354 -223 217 -130 164
+    L-130 65 -233 13 -233 -121 -149 -167
+    L-149 -258 -202 -292 -202 -425 -156 -453Z"/>
+  <clipPath id="opening">
+    <use href="#aperture"/>
+  </clipPath>
+  <mask id="ground" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <rect width="1080" height="1920" fill="white"/>
+    <g transform="translate(540 960) rotate(21)">
+      <use href="#aperture" fill="black"/>
+    </g>
+  </mask>
+</defs>
+<rect width="1080" height="1920" fill="#f5f6df" mask="url(#ground)"/>
+<g transform="translate(540 960) rotate(21)">
+  <g clip-path="url(#opening)">
+    <path fill="#ffac00" opacity=".17" d="M-245-670H245V670H-245Z"/>
+    <g id="tongue">
+      <path fill="#dafa19" d="M-40-570H30V-290L91-255V-174L30-138V-48L-33-13V83L30 118V239L-31 275V551H-74V250L-13 214V143L-76 108V-38L-13-73V-163L48-199V-230L-40-280Z"/>
+    </g>
+  </g>
+  <g id="upper">
+    <path fill="#ed3918" d="M-179-627
+      L-51-671 62-671 182-627
+      182-391 254-349 254-181 165-134
+      165-83 260-33 260 129 172 183
+      172 202 70 202 70 100 160 49
+      160 16 65-34 65-195 154-242
+      154-287 84-329 84-562
+      44-578 -31-578 -80-562
+      -80-411 -126-382 -126-335
+      -73-301 -73-126 -157-80
+      -157-32 -54 20 -54 101
+      -157 101 -157 82 -261 30
+      -261-138 -177-184 -177-241
+      -230-275 -230-442 -179-473Z"/>
+    <path fill="#ff6333" d="M-179-627 -51-671 62-671 182-627
+      84-562 44-578 -31-578 -80-562Z"/>
+    <path fill="#ae231c" d="M182-627 182-391 254-349 154-287 84-329 84-562Z"/>
+    <path fill="#ff6333" d="M-230-442 -179-473 -80-411 -126-382Z"/>
+  </g>
+  <g id="lower">
+    <path fill="#007f70" d="M-185 633
+      L-185 414 -251 374 -251 200
+      -158 147 -158 101 -261 49
+      -261-30 -163-30 -163-12
+      -60 40 -60 205 -153 258
+      -153 315 -87 355 -87 564
+      -48 584 15 584 45 571
+      45 441 128 388 128 351
+      74 315 74 146 161 92
+      161 57 259 57 259 146
+      172 200 172 258 226 294
+      226 448 143 501 143 638
+      43 681 -82 681Z"/>
+    <path fill="#00b58e" d="M-185 633 -87 564 -48 584 15 584 45 571 143 638 43 681 -82 681Z"/>
+    <path fill="#00564e" d="M-185 633 -185 414 -251 374 -153 315 -87 355 -87 564Z"/>
+    <path fill="#00b58e" d="M74 315 172 258 226 294 128 351Z"/>
+  </g>
+</g>
+</svg>
+<time datetime="2026-12-15">2026-12-15</time>
+</main>
+<script>
+(()=> {
+  const seed=20261215;
+  const phase=(seed%113)/113*24;
+  document.querySelectorAll('#upper,#lower,#tongue').forEach(el=>{
+    el.style.animationDelay=`-${phase.toFixed(3)}s`;
+  });
+  const video=document.getElementById('background-video');
+  video.muted=true;
+  video.defaultMuted=true;
+  video.play().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)video.play().catch(()=>{});
+  });
+})();
+</script>
+</body>
+</html>
