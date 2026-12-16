@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-16",
+  "joke": "My phone has made an album of my best moments this year. It's forty photos of where I parked.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The setup promises cherished memories, and the reveal of forty parking photos delivers a clean, relatable surprise."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-16T09:30:25Z"
+}
