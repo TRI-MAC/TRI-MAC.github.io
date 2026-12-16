@@ -1,5 +1,5 @@
 ---
-through: 4
+through: 5
 ---
 
 ## 1
@@ -17,3 +17,7 @@ Focus: 0.01 0.01 0.99 0.42
 ## 4
 Nami climbs into the strange car; it has no keyhole, but it starts by itself and signals a right turn.
 Focus: 0.00 0.64 1.00 1.00
+
+## 5
+Nami drives the strange car to the stop sign, and mid-turn a technicolor furball in back blinks at her.
+Focus: 0.00 0.68 1.00 1.00
