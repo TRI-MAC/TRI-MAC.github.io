@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "joke": "I checked the flight price three times to make sure I could afford it. Now I can't.",
+  "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, universally relatable setup with a tight turn that needs no technical knowledge and nothing unsafe for a corporate homepage."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-17T09:33:20Z"
+}

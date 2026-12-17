@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-16",
-  "joke": "My phone has made an album of my best moments this year. It's forty photos of where I parked.",
+  "date": "2026-12-17",
+  "joke": "I checked the flight price three times to make sure I could afford it. Now I can't.",
   "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
     "display": "Claude Fable 5.2",
-    "provider": "anthropic"
-  },
-  "scheduled_family": "fable",
-  "critic": {
-    "family": "gpt",
-    "id": "gpt-6.3-astra",
-    "display": "GPT-6.3 Astra",
-    "provider": "openai",
+    "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "The setup promises cherished memories, and the reveal of forty parking photos delivers a clean, relatable surprise."
+    "reason": "Clean, universally relatable setup with a tight turn that needs no technical knowledge and nothing unsafe for a corporate homepage."
   },
   "attempts": 1,
-  "generated_at": "2026-12-16T09:30:25Z"
+  "generated_at": "2026-12-17T09:33:20Z"
 }

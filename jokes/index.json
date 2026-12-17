@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-17",
+    "joke": "I checked the flight price three times to make sure I could afford it. Now I can't.",
+    "model": "Gemini 4 Neon"
+  },
+  {
     "date": "2026-12-16",
     "joke": "My phone has made an album of my best moments this year. It's forty photos of where I parked.",
     "model": "Claude Fable 5.2"
