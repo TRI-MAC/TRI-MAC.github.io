@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>2026-12-17</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9dcc0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:#f1e3c4}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+#date{position:absolute;right:40px;bottom:30px;font:22px serif;color:#3a2a20;opacity:.45;letter-spacing:3px}
+#guinea-pig{position:absolute;left:58px;top:1858px;width:16px;opacity:.5}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sw 9s ease-in-out infinite alternate}
+.sway.b{animation-duration:13s;animation-delay:-4s}
+@keyframes sw{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+</style></head><body>
+<div id="stage">
+<svg id="bg" viewBox="0 0 1080 1920">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f6d9a8"/><stop offset=".45" stop-color="#f3b58e"/><stop offset=".7" stop-color="#e98f86"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<circle cx="760" cy="520" r="170" fill="#fff4d8" stroke="#2a1e1a" stroke-width="6"/>
+<path d="M0 1120 L260 980 L470 1060 L700 930 L1080 1050 L1080 1920 L0 1920Z" fill="#9fc7b4" stroke="#2a1e1a" stroke-width="7"/>
+<path d="M0 1300 Q300 1180 620 1270 T1080 1240 L1080 1920 L0 1920Z" fill="#3f9a72" stroke="#2a1e1a" stroke-width="8"/>
+<path d="M0 1560 Q420 1450 1080 1540 L1080 1920 L0 1920Z" fill="#2f7f5f" stroke="#2a1e1a" stroke-width="8"/>
+<g id="grass"></g>
+</svg>
+<canvas id="fx" width="540" height="960"></canvas>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="date">2026.12.17</div>
+</div>
+<script>
+let s=20261217;const R=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${k})`;st.style.left=(innerWidth-1080*k)/2+'px';st.style.top=(innerHeight-1920*k)/2+'px'}
+addEventListener('resize',fit);fit();
+const g=document.getElementById('grass'),NS='http://www.w3.org/2000/svg';
+for(let i=0;i<26;i++){const x=R()*1080,h=180+R()*300,y=1920,w=14+R()*14;
+const p=document.createElementNS(NS,'path');
+p.setAttribute('d',`M${x-w} ${y} L${x+(R()-.5)*120} ${y-h} L${x+w} ${y}Z`);
+p.setAttribute('fill',i%3?'#1f5e45':'#c93a2c');p.setAttribute('stroke','#2a1e1a');p.setAttribute('stroke-width','5');
+p.setAttribute('class','sway'+(i%2?' b':''));g.appendChild(p)}
+const c=document.getElementById('fx'),x=c.getContext('2d');
+const F=[];for(let i=0;i<42;i++)F.push({x:R()*540,y:560+R()*380,p:R()*6.28,sp:.4+R()*.5,ph:R()*6.28,ox:R()*6.28});
+function f(t){t/=1000;x.clearRect(0,0,540,960);
+for(const a of F){const px=a.x+Math.sin(t*.13*a.sp+a.ox)*30,py=a.y+Math.sin(t*.17*a.sp+a.p)*18;
+let b=Math.sin(t*a.sp+a.ph);b=b>0?Math.pow(b,3):0;
+if(b<.02)continue;
+x.globalAlpha=b*.45;x.fillStyle='#fff27a';x.beginPath();x.arc(px,py,9,0,7);x.fill();
+x.globalAlpha=b;x.fillStyle='#ffe23a';x.strokeStyle='#2a1e1a';x.lineWidth=1.5;x.beginPath();x.arc(px,py,3.5,0,7);x.fill();x.stroke()}
+x.globalAlpha=1;requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script></body></html>
