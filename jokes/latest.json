@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-17",
-  "joke": "I checked the flight price three times to make sure I could afford it. Now I can't.",
+  "date": "2026-12-18",
+  "joke": "Dinner was going perfectly until I turned the page and found the word 'meanwhile'.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean, universally relatable setup with a tight turn that needs no technical knowledge and nothing unsafe for a corporate homepage."
+    "reason": "Clean, safe and universally relatable: the single word 'meanwhile' delivers the turn by letting the reader work out the recipe disaster themselves, with no jargon needed."
   },
   "attempts": 1,
-  "generated_at": "2026-12-17T09:33:20Z"
+  "generated_at": "2026-12-18T09:30:27Z"
 }

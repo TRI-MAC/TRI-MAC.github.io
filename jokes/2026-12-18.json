@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "joke": "Dinner was going perfectly until I turned the page and found the word 'meanwhile'.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, safe and universally relatable: the single word 'meanwhile' delivers the turn by letting the reader work out the recipe disaster themselves, with no jargon needed."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-18T09:30:27Z"
+}

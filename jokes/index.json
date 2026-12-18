@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-18",
+    "joke": "Dinner was going perfectly until I turned the page and found the word 'meanwhile'.",
+    "model": "GPT-6.3 Astra"
+  },
+  {
     "date": "2026-12-17",
     "joke": "I checked the flight price three times to make sure I could afford it. Now I can't.",
     "model": "Gemini 4 Neon"
