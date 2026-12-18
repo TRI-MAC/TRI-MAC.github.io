@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-18</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:grid;place-items:center;background:#292d38}
+main{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.777778vw);overflow:hidden;background:#b84632;isolation:isolate}
+@supports(height:100dvh){main{width:min(100vw,56.25dvh);height:min(100dvh,177.777778vw)}}
+video,svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{object-fit:cover;opacity:.82}
+#ground{z-index:1;pointer-events:none}
+#mechanism{z-index:3;pointer-events:none}
+#guinea-pig{position:absolute;z-index:2;width:1.72%;height:auto;left:12.7%;top:80.7%;opacity:.61;transform:rotate(-12deg)}
+time{position:absolute;z-index:4;right:4.2%;bottom:2.4%;font:500 min(1.24vw,.6975vh)/1 monospace;letter-spacing:.13em;color:#f5e4bc;opacity:.7}
+.shuttle{animation:transfer 24s cubic-bezier(.65,0,.32,1) infinite;animation-delay:var(--delay)}
+.reverse{animation-name:return}
+.jaw{animation:clamp 24s cubic-bezier(.65,0,.32,1) infinite;animation-delay:var(--delay)}
+@keyframes transfer{
+0%,11%,100%{transform:translateX(0)}
+28%,42%{transform:translateX(104px)}
+57%,69%{transform:translateX(33px)}
+83%,90%{transform:translateX(-28px)}
+}
+@keyframes return{
+0%,11%,100%{transform:translateX(0)}
+28%,42%{transform:translateX(-104px)}
+57%,69%{transform:translateX(-33px)}
+83%,90%{transform:translateX(28px)}
+}
+@keyframes clamp{
+0%,10%,100%{transform:translateY(0)}
+23%,40%{transform:translateY(13px)}
+54%,68%{transform:translateY(4px)}
+83%,90%{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){.shuttle,.jaw{animation-play-state:paused}}
+</style>
+</head>
+<body>
+<main aria-label="An articulated diagonal seam of interlocking ivory and dark blue folded plates passes a moving image from one side to the other.">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+<svg id="ground" viewBox="0 0 1080 1920" aria-hidden="true">
+<defs>
+<linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#b73b29"/>
+<stop offset=".52" stop-color="#d95632"/>
+<stop offset="1" stop-color="#aa3529"/>
+</linearGradient>
+<linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+<stop stop-color="#294f9b"/>
+<stop offset="1" stop-color="#3869b2"/>
+</linearGradient>
+<mask id="aperture">
+<rect width="1080" height="1920" fill="white"/>
+<path id="opening" fill="black"/>
+</mask>
+</defs>
+<g mask="url(#aperture)">
+<rect width="1080" height="1920" fill="url(#clay)"/>
+<path d="M1080 0H984L108 1920H1080Z" fill="url(#blue)"/>
+</g>
+<path id="tint" fill="#b55236" opacity=".13"/>
+</svg>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<svg id="mechanism" viewBox="0 0 1080 1920" aria-hidden="true">
+<g id="assembly" transform="translate(540 960) rotate(23)"></g>
+</svg>
+<time datetime="2026-12-18">2026-12-18</time>
+</main>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+let seed=20261218;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function node(tag,attrs,parent){
+ const n=document.createElementNS(NS,tag);
+ for(const k in attrs)n.setAttribute(k,attrs[k]);
+ if(parent)parent.appendChild(n);
+ return n
+}
+function path(parent,d,fill,extra={}){
+ return node('path',{d,fill,...extra},parent)
+}
+const root=document.getElementById('assembly');
+const angle=23*Math.PI/180;
+function screen(x,y){
+ return [540+x*Math.cos(angle)-y*Math.sin(angle),960+x*Math.sin(angle)+y*Math.cos(angle)].map(n=>n.toFixed(2)).join(' ')
+}
+const rows=[];
+let y=-828;
+for(let i=0;i<11;i++){
+ let h=136+Math.round(random()*30);
+ rows.push({y,h,offset:Math.round(random()*35-17),reach:Math.round(random()*48)});
+ y+=h
+}
+const shift=(y-828)/2;
+rows.forEach(r=>r.y-=shift);
+let left=[],right=[];
+for(let i=0;i<rows.length;i++){
+ const r=rows[i],a=r.y,b=a+r.h,w=194+Math.round(52*Math.sin(Math.PI*(i+.5)/rows.length));
+ const l=-w+r.offset,rr=w+r.offset;
+ left.push([l+36,a],[l,a+27],[l,b-24],[l+36,b]);
+ right.push([rr-36,a],[rr,a+27],[rr,b-24],[rr-36,b])
+}
+const aperture='M'+left.concat(right.reverse()).map(p=>screen(...p)).join('L')+'Z';
+document.getElementById('opening').setAttribute('d',aperture);
+document.getElementById('tint').setAttribute('d',aperture);
+const under=node('g',{},root),plates=node('g',{},root),caps=node('g',{},root);
+const ink='#142b48',deep='#10243e',cream='#f5e7b8',yellow='#ffbf2e',orange='#f45e32';
+rows.forEach((r,i)=>{
+ const a=r.y,h=r.h-6;
+ const side=i%2===0?1:-1;
+ const width=194+Math.round(52*Math.sin(Math.PI*(i+.5)/rows.length));
+ const x=-width+side*r.offset;
+ const tip=30+r.reach;
+ const base=node('g',{transform:`translate(0 ${a}) scale(${side} 1)`},under);
+ const g=node('g',{transform:`translate(0 ${a}) scale(${side} 1)`},plates);
+ const top=node('g',{transform:`translate(0 ${a}) scale(${side} 1)`},caps);
+ const delay=-(i*1.43+random()*.55+3.5);
+ const motion=node('g',{class:'shuttle',style:`--delay:${delay}s`},g);
+ const opposite=node('g',{class:'shuttle reverse',style:`--delay:${delay-.85}s`},g);
+ const clamp=node('g',{class:'jaw',style:`--delay:${delay-.5}s`},top);
+ const c=side===1?cream:ink;
+ const edge=side===1?'#cba66d':'#071f38';
+ const face=side===1?ink:cream;
+ const shadow=side===1?'#743126':'#1d396e';
+ const back=width-side*r.offset;
+ const q=h*.5;
+ const cut=27+Math.floor(random()*13);
+ path(base,`M${x-28} 9 H${x+40} L${x+64} 29 V${h-25} L${x+34} ${h+7} H${x-28}Z`,shadow);
+ path(base,`M${back+22} 6 H${back-22} L${back-57} 34 V${h-22} L${back-22} ${h+4} H${back+22}Z`,shadow);
+ path(base,`M${x-15} 3 H${x+35} L${x+53} 22 V${h-21} L${x+35} ${h-2} H${x-15}Z`,deep);
+ path(base,`M${back+16} 1 H${back-24} L${back-47} 25 V${h-24} L${back-24} ${h-1} H${back+16}Z`,deep);
+ const blade=`M${x-5} 12 H${tip-47} L${tip} ${q-12} V${q+14} L${tip-47} ${h-12} H${x-5} L${x+18} ${h-36} V36Z`;
+ path(motion,blade,edge,{transform:'translate(0 10)'});
+ path(motion,blade,c);
+ path(motion,`M${x+18} 36 L${x-5} 12 H${tip-47} L${tip} ${q-12} H${tip-22} L${tip-58} 30 H${x+38}Z`,side===1?'#fff4d4':'#254767');
+ path(motion,`M${tip-47} ${h-12} L${tip} ${q+14} V${q-12} L${tip-22} ${q-12} L${tip-22} ${q+5} L${tip-63} ${h-29}Z`,side===1?'#dbac60':'#0b1c33');
+ const slotStart=x+64,slotEnd=tip-64;
+ path(motion,`M${slotStart} ${q-13} H${slotEnd} L${slotEnd+15} ${q} L${slotEnd} ${q+13} H${slotStart} L${slotStart-13} ${q}Z`,face);
+ path(motion,`M${slotStart+8} ${q-6} H${slotEnd-7} L${slotEnd} ${q} L${slotEnd-7} ${q+6} H${slotStart+8} L${slotStart+1} ${q}Z`,side===1?orange:yellow);
+ const forkStart=back+2,forkEnd=105+r.reach*.5;
+ const fork=`M${forkStart} 13 H${forkEnd+cut} L${forkEnd} 40 V${q-10} H${forkEnd+58} L${forkEnd+70} ${q} L${forkEnd+58} ${q+10} H${forkEnd} V${h-40} L${forkEnd+cut} ${h-13} H${forkStart} L${forkStart-18} ${h-35} V35Z`;
+ path(opposite,fork,deep,{transform:'translate(0 9)'});
+ path(opposite,fork,side===1?ink:cream);
+ path(opposite,`M${forkEnd} 40 L${forkEnd+cut} 13 H${forkStart} L${forkStart-18} 35 H${forkEnd+cut+7} L${forkEnd+13} 48 V${q-10} H${forkEnd}Z`,side===1?'#315475':'#fff4d5');
+ path(opposite,`M${forkEnd} ${h-40} L${forkEnd+cut} ${h-13} H${forkStart} L${forkStart-18} ${h-35} H${forkEnd+cut+7} L${forkEnd+13} ${h-48} V${q+10} H${forkEnd}Z`,side===1?'#091e38':'#d4ac70');
+ path(clamp,`M${x-36} 20 H${x+24} L${x+43} 38 V${h-38} L${x+24} ${h-20} H${x-36} L${x-50} ${h-36} V36Z`,side===1?'#e94b27':'#254b94');
+ path(clamp,`M${x-36} 20 H${x+24} L${x+43} 38 H${x-23}Z`,side===1?'#ff8050':'#4b77bb');
+ path(clamp,`M${x+23} 38 H${x+43} V${h-38} L${x+24} ${h-20}Z`,shadow);
+ path(clamp,`M${x-22} ${q-18} H${x+7} L${x+18} ${q} L${x+7} ${q+18} H${x-22} L${x-32} ${q}Z`,ink);
+ path(clamp,`M${x-13} ${q-10} H${x+3} L${x+10} ${q} L${x+3} ${q+10} H${x-13} L${x-20} ${q}Z`,yellow);
+ path(top,`M${back-26} 21 H${back+20} L${back+37} 40 V${h-40} L${back+20} ${h-21} H${back-26} L${back-36} ${h-34} V34Z`,side===1?'#315da4':'#c9442e');
+ path(top,`M${back-26} 21 H${back+20} L${back+37} 40 H${back-18}Z`,side===1?'#5e87c6':'#f56b41');
+ path(top,`M${back-36} 34 L${back-18} 40 V${h-39} L${back-36} ${h-34}Z`,shadow);
+ path(top,`M${back-9} ${q-19} H${back+9} L${back+18} ${q} L${back+9} ${q+19} H${back-9} L${back-18} ${q}Z`,deep);
+ path(top,`M${back-5} ${q-10} H${back+5} L${back+10} ${q} L${back+5} ${q+10} H${back-5} L${back-10} ${q}Z`,cream);
+});
+})();
+</script>
+</body>
+</html>
