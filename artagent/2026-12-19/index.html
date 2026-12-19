@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>2026-12-19</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#efe4cc}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:#f4ead2}
+#background-video{position:absolute;left:190px;top:420px;width:700px;height:1080px;object-fit:cover;opacity:.85;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%)}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg{position:absolute;left:0;top:0}
+#date{position:absolute;right:40px;bottom:30px;font:22px Georgia,serif;letter-spacing:6px;color:#1d3c5a;opacity:.5}
+#guinea-pig{position:absolute;left:968px;top:1846px;width:16px;opacity:.55}
+.fan{transform-box:fill-box;transform-origin:50% 100%;animation:fan 14s ease-in-out infinite}
+@keyframes fan{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
+</style></head><body>
+<div id="stage">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+<canvas id="c" width="540" height="960"></canvas>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<g fill="none" stroke="#b8862b" stroke-width="10">
+<path d="M190 1500V521L540 420 890 521V1500"/>
+</g>
+<g stroke="#1d3c5a" stroke-width="5" fill="none">
+<path d="M150 1540H930M120 1580H960"/>
+</g>
+<path class="fan" d="M540 1500 L300 1500 A240 240 0 0 1 780 1500Z" fill="#c9442f" opacity=".0"/>
+</svg>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="date">2026·12·19</div>
+</div>
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1080*s)/2+'px';st.style.top=(innerHeight-1920*s)/2+'px'}
+addEventListener('resize',fit);fit();
+// Idea: a city of stepped Deco towers whose sunburst crowns open in sequence like a slow chorus line, one per tower, out of phase.
+let seed=20261219;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const c=document.getElementById('c'),x=c.getContext('2d');
+const cols=['#c9442f','#1f8a70','#2a5fa8','#e0a21b'];
+const towers=[];
+for(let i=0;i<9;i++){const w=44+R()*20;towers.push({x:12+i*58+w/2,w,h:150+R()*120+Math.abs(4-i)*-14+ (i==4?120:0),c:cols[i%4],p:R()*6.28});}
+function tower(t,time){
+ const base=960,top=base-t.h;let w=t.w;
+ x.fillStyle='#f7efdc';x.strokeStyle='#1d3c5a';x.lineWidth=2;
+ for(let s=0;s<3;s++){const y=top+s*0, ww=w-s*12, hh=t.h-s*40;x.fillRect(t.x-ww/2,base-hh,ww,hh);x.strokeRect(t.x-ww/2,base-hh,ww,hh);}
+ x.fillStyle=t.c;for(let k=0;k<4;k++)x.fillRect(t.x-2,base-t.h+20+k*24,4,14);
+ const o=(Math.sin(time*.0004+t.p)+1)/2,cy=base-t.h+80-6;
+ const n=11,r=18+o*30;
+ for(let k=0;k<n;k++){const a=Math.PI+(k+.5)/n*Math.PI*o+(1-o)*Math.PI/2*(1-(k+.5)/n*2)*0+ (1-o)*Math.PI/2;
+  x.fillStyle=k%2?t.c:'#e0a21b';x.beginPath();x.moveTo(t.x,cy);x.arc(t.x,cy,r,a-.07,a+.07);x.fill();}
+ x.fillStyle='#b8862b';x.beginPath();x.arc(t.x,cy,6,0,7);x.fill();
+}
+function draw(time){
+ x.clearRect(0,0,540,960);
+ x.fillStyle='#f4ead2';x.fillRect(0,0,540,210);x.fillRect(0,0,95,960);x.fillRect(445,0,95,960);
+ // sky sunburst
+ for(let k=0;k<24;k++){x.fillStyle=k%2?'#efd9a8':'#f4ead2';x.beginPath();x.moveTo(270,210);x.arc(270,210,700,Math.PI+k/24*Math.PI,Math.PI+(k+1)/24*Math.PI);x.fill();}
+ x.clearRect(95,210,350,540);
+ towers.forEach(t=>{if(t.x<100||t.x>440)tower(t,time)});
+ x.fillStyle='#1d3c5a';x.fillRect(0,750,540,4);
+ x.fillStyle='#f4ead2';x.fillRect(95,754,350,206);
+ towers.forEach(t=>{if(t.x>=100&&t.x<=440)tower(t,time)});
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
