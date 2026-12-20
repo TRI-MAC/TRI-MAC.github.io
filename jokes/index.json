@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-20",
+    "joke": "A chatbot wrote my toast for the office party. I thanked everyone, raised my glass and asked if there was anything else I could help with.",
+    "model": "Claude Fable 5.2"
+  },
+  {
     "date": "2026-12-19",
     "joke": "This year I wrapped every present the moment it arrived, to stay organised. Now I can't wait to see what I got everyone.",
     "model": "Claude Opus 5.5"

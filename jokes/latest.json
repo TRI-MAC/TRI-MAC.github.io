@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-19",
-  "joke": "This year I wrapped every present the moment it arrived, to stay organised. Now I can't wait to see what I got everyone.",
+  "date": "2026-12-20",
+  "joke": "A chatbot wrote my toast for the office party. I thanked everyone, raised my glass and asked if there was anything else I could help with.",
   "model": {
-    "family": "opus",
-    "id": "global.anthropic.claude-opus-5-5",
-    "display": "Claude Opus 5.5",
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
     "provider": "anthropic"
   },
-  "scheduled_family": "opus",
+  "scheduled_family": "fable",
   "critic": {
     "family": "gpt",
     "id": "gpt-6.3-astra",
@@ -15,8 +15,8 @@
     "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "The setup promises perfect organisation, then neatly turns the gift giver into the one waiting for a surprise."
+    "reason": "The familiar chatbot sign-off makes an unexpectedly funny ending to an office toast, and the joke works without any technical knowledge."
   },
   "attempts": 1,
-  "generated_at": "2026-12-19T09:30:25Z"
+  "generated_at": "2026-12-20T09:30:46Z"
 }

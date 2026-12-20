@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-20",
+  "joke": "A chatbot wrote my toast for the office party. I thanked everyone, raised my glass and asked if there was anything else I could help with.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The familiar chatbot sign-off makes an unexpectedly funny ending to an office toast, and the joke works without any technical knowledge."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-20T09:30:46Z"
+}
