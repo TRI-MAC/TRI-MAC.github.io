@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>2026-12-21</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9d8bd}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;background:#efe0c6;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#rock{width:1080px;height:1920px}
+#live{width:1080px;height:1920px}
+#date{position:absolute;right:40px;bottom:34px;font:22px Georgia,serif;color:#7a4a2a;opacity:.45;letter-spacing:3px}
+#guinea-pig{position:absolute;left:52px;top:1846px;width:16px;opacity:.32;transform:rotate(-14deg)}
+</style></head><body>
+<div id="stage">
+<canvas id="rock" width="540" height="960"></canvas>
+<canvas id="live" width="540" height="960"></canvas>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="date">2026·12·21</div>
+</div>
+<script>
+// Idea: the winter-solstice sun moving across a cave wall — the low light slides
+// over the rock, and a squirrel's shadow-silhouette (painted in ochre) waits; where
+// the light passes, the hand stencils that "mark the day" appear one by one.
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1080*s)/2+'px';st.style.top=(innerHeight-1920*s)/2+'px';}
+addEventListener('resize',fit);fit();
+let seed=20261221;function R(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const W=540,H=960;
+// static rock: light limestone + painted squirrel + hand stencils
+const rk=document.getElementById('rock').getContext('2d');
+rk.fillStyle='#efe0c6';rk.fillRect(0,0,W,H);
+const id=rk.getImageData(0,0,W,H),d=id.data;
+for(let i=0;i<d.length;i+=4){const n=(R()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n*.8}
+rk.putImageData(id,0,0);
+// squirrel, large, red ochre
+function squirrel(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;
+c.beginPath();c.ellipse(0,0,60,80,-.3,0,7);c.fill();//body
+c.beginPath();c.arc(30,-95,38,0,7);c.fill();//head
+c.beginPath();c.moveTo(22,-128);c.lineTo(34,-170);c.lineTo(48,-125);c.fill();//ear
+c.beginPath();c.moveTo(-40,60);c.arc(-110,-40,110,1.2,4.9,false);c.arc(-90,-60,52,4.6,1.4,true);c.closePath();c.fill();//tail as thick band
+c.beginPath();c.ellipse(25,75,40,16,0,0,7);c.fill();
+c.restore();}
+squirrel(rk,300,560,1.5,'rgba(176,72,34,.88)');
+rk.fillStyle='#2b1a12';rk.beginPath();rk.arc(352,424,6,0,7);rk.fill();
+// stencils positions
+const hands=[];for(let i=0;i<5;i++)hands.push({x:80+i*95+R()*20,y:180+R()*60+(i%2)*70,a:(R()-.5)*.6});
+function hand(c,x,y,a,col){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;
+c.beginPath();c.ellipse(0,0,22,26,0,0,7);c.fill();
+[[-18,-30,.5],[-7,-44,.1],[5,-46,0],[16,-38,-.2],[28,-6,-1]].forEach(f=>{c.save();c.translate(f[0],f[1]);c.rotate(f[2]);c.beginPath();c.ellipse(0,0,6,17,0,0,7);c.fill();c.restore()});
+c.beginPath();c.rect(-14,15,28,26);c.fill();c.restore();}
+const lv=document.getElementById('live').getContext('2d');
+const T=60000;
+function frame(t){const p=(t%T)/T;lv.clearRect(0,0,W,H);
+// sunbeam slides across: wedge of warm light
+const sx=-150+p*(W+300);
+const g=lv.createLinearGradient(sx-120,0,sx+120,0);
+g.addColorStop(0,'rgba(255,210,90,0)');g.addColorStop(.5,'rgba(255,196,60,.55)');g.addColorStop(1,'rgba(255,210,90,0)');
+lv.fillStyle=g;lv.beginPath();lv.moveTo(sx-140,0);lv.lineTo(sx+60,0);lv.lineTo(sx+200,H);lv.lineTo(sx,H);lv.fill();
+// hands revealed by light, charcoal stencil halo
+hands.forEach(h=>{const lx=sx+(h.y/H)*140-40;const k=Math.max(0,1-Math.abs(h.x-lx)/170);
+if(k>0){hand(lv,h.x,h.y,h.a,`rgba(40,26,18,${k*.75})`);hand(lv,h.x,h.y,h.a*1.02,`rgba(0,0,0,0)`)}});
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(window.self===window.top){addEventListener('load',()=>{try{const A=new AudioContext();const o=A.createOscillator(),g=A.createGain();o.frequency.value=55;g.gain.value=.02;o.connect(g).connect(A.destination);o.start()}catch(e){}})}
+</script></body></html>
