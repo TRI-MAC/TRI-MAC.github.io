@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-20",
-  "joke": "A chatbot wrote my toast for the office party. I thanked everyone, raised my glass and asked if there was anything else I could help with.",
+  "date": "2026-12-21",
+  "joke": "We bought a robot that learns chores by watching you. Every night it moves the clean laundry from the bed to the chair.",
   "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
     "display": "Claude Fable 5.2",
-    "provider": "anthropic"
-  },
-  "scheduled_family": "fable",
-  "critic": {
-    "family": "gpt",
-    "id": "gpt-6.3-astra",
-    "display": "GPT-6.3 Astra",
-    "provider": "openai",
+    "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "The familiar chatbot sign-off makes an unexpectedly funny ending to an office toast, and the joke works without any technical knowledge."
+    "reason": "Clean, safe, jargon-free setup and turn that anyone with a laundry chair will get, and it gently fits the lab's robot-learning theme without embarrassing it."
   },
   "attempts": 1,
-  "generated_at": "2026-12-20T09:30:46Z"
+  "generated_at": "2026-12-21T09:33:44Z"
 }

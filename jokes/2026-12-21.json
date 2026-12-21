@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "joke": "We bought a robot that learns chores by watching you. Every night it moves the clean laundry from the bed to the chair.",
+  "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, safe, jargon-free setup and turn that anyone with a laundry chair will get, and it gently fits the lab's robot-learning theme without embarrassing it."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-21T09:33:44Z"
+}

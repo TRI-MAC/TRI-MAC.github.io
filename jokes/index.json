@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-21",
+    "joke": "We bought a robot that learns chores by watching you. Every night it moves the clean laundry from the bed to the chair.",
+    "model": "Gemini 4 Neon"
+  },
+  {
     "date": "2026-12-20",
     "joke": "A chatbot wrote my toast for the office party. I thanked everyone, raised my glass and asked if there was anything else I could help with.",
     "model": "Claude Fable 5.2"
