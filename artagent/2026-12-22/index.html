@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-22</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f5f6df}
+body{display:grid;place-items:center}
+main{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.777778vw);aspect-ratio:9/16;overflow:hidden;background:#f5f6df;isolation:isolate}
+@supports(height:100dvh){
+main{width:min(100vw,56.25dvh);height:min(100dvh,177.777778vw)}
+}
+svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#background-video{position:absolute;left:12%;top:17%;width:76%;height:66%;object-fit:cover;object-position:center;opacity:1;clip-path:url(#aperture);background:#ff5636}
+#guinea-pig{position:absolute;width:min(17px,2.9%);height:auto;left:76.6%;top:70.9%;opacity:.62;transform:rotate(-17deg)}
+time{position:absolute;bottom:2.25%;right:4.4%;font:400 clamp(8px,1.2vh,14px)/1.2 monospace;letter-spacing:.09em;color:#565e4d;opacity:.63}
+#tongue{animation:transfer 24s cubic-bezier(.65,0,.35,1) infinite;transform-origin:540px 960px}
+#heel{animation:receive 24s cubic-bezier(.65,0,.35,1) infinite;transform-origin:540px 960px}
+@keyframes transfer{
+0%,12%,100%{transform:translate(0px,0px)}
+38%,55%{transform:translate(40px,-62px)}
+80%,88%{transform:translate(-12px,19px)}
+}
+@keyframes receive{
+0%,12%,100%{transform:translate(0px,0px)}
+38%,55%{transform:translate(-23px,36px)}
+80%,88%{transform:translate(9px,-14px)}
+}
+@media(prefers-reduced-motion:reduce){
+#tongue,#heel{animation:none}
+}
+</style>
+</head>
+<body>
+<main aria-label="An open joint of vermilion and ultramarine, exchanging a moving interior across a pale yellow field.">
+<svg viewBox="0 0 1080 1920" aria-hidden="true">
+<defs>
+<clipPath id="aperture" clipPathUnits="objectBoundingBox">
+<path id="window" d="M .116 .271 L .511 .036 Q .558 .009 .612 .037 L .904 .197 Q .956 .225 .931 .275 L .715 .521 L .927 .665 Q .955 .691 .923 .732 L .527 .964 Q .480 .990 .424 .961 L .093 .785 Q .043 .756 .068 .708 L .314 .463 L .099 .333 Q .068 .306 .116 .271 Z"/>
+</clipPath>
+</defs>
+<path fill="#ff5230" d="M209 656 545 341Q578 312 617 333L905 521Q945 549 920 589L742 923 925 1163Q954 1202 919 1237L562 1556Q527 1585 488 1562L181 1360Q147 1337 165 1299L364 935 189 726Q160 691 209 656Z"/>
+</svg>
+
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+
+<img id="guinea-pig" src="guineapig.png" alt="">
+
+<svg viewBox="0 0 1080 1920" aria-hidden="true">
+<g id="heel">
+<path fill="#153ee8" fill-rule="evenodd" d="M516 1517 827 1243Q851 1221 837 1190L677 958 754 833 947 1130Q988 1192 936 1241L568 1587Q516 1633 455 1595L175 1412Q125 1379 146 1326L294 1050 369 1100 225 1351 477 1518Q497 1530 516 1517Z"/>
+<path fill="#10266d" d="M677 958 720 981 872 1193Q889 1225 865 1250L827 1243Q851 1221 837 1190Z"/>
+<path fill="#76efaa" d="M294 1050 362 1002 438 1054 369 1100Z"/>
+</g>
+<g id="tongue">
+<path fill="#ff4c28" d="M147 711Q107 653 160 604L514 273Q565 225 630 264L926 451Q978 485 956 538L818 806 741 756 875 504 604 336Q582 323 560 343L232 650Q211 670 226 693L401 930 320 1051Z"/>
+<path fill="#ffae19" d="M232 650 560 343Q582 323 604 336L875 504 816 548 592 408 270 707 226 693Q211 670 232 650Z"/>
+<path fill="#b52a26" d="M741 756 818 806 754 850 677 799Z"/>
+</g>
+<path id="seam" fill="#f5f6df" d="M141 951 331 794 469 875 609 812 743 891 933 762 951 790 744 952 607 876 468 938 328 859 158 980Z"/>
+<path id="lip" fill="#153ee8" d="M331 794 469 875 609 812 743 891 933 762 897 825 744 930 608 853 469 916 330 835 177 967 141 951Z"/>
+</svg>
+<time datetime="2026-12-22">2026-12-22</time>
+</main>
+<script>
+(()=>{
+const video=document.getElementById('background-video');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const seam=document.getElementById('seam');
+const lip=document.getElementById('lip');
+const aperture=document.getElementById('window');
+let seed=20261222;
+function random(){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ return seed/4294967296;
+}
+const bias=8+random()*12;
+const cycle=24000;
+const smooth=x=>x*x*(3-2*x);
+function step(t,a,b){return smooth(Math.max(0,Math.min(1,(t-a)/(b-a))))}
+function render(ms){
+ const t=(ms%cycle)/cycle;
+ const open=step(t,.12,.38)-step(t,.55,.80);
+ const returnMotion=step(t,.55,.80)-step(t,.88,1);
+ const shift=open*63-returnMotion*bias;
+ const gap=28+open*75+returnMotion*15;
+ const x=shift*.64;
+ const points=[
+ [141,951],[331+x,794-shift],[469+x,875-shift],
+ [609-x,812+shift],[743-x,891+shift],[933,762]
+ ];
+ const upper=points.map(p=>p.slice());
+ const lower=points.map(([a,b],i)=>[a+(i===0?17:i===5?18:0),b+gap+(i===0||i===5?0:30)]);
+ const line=p=>p.map(v=>v.map(n=>n.toFixed(2)).join(' ')).join('L');
+ seam.setAttribute('d','M'+line(upper)+'L'+line(lower.slice().reverse())+'Z');
+ const inner=points.map(([a,b],i)=>[a+(i===0?36:i===5?-36:0),b+(i===0?16:i===5?63:41)]);
+ lip.setAttribute('d','M'+line(upper)+'L'+line(inner.reverse())+'Z');
+ const k=shift/1267.2;
+ aperture.setAttribute('d',`M .116 .271 L .511 .036 Q .558 .009 .612 .037 L .904 .197 Q .956 .225 .931 .275 L ${.715-k} ${.521+k} L .927 .665 Q .955 .691 .923 .732 L .527 .964 Q .480 .990 .424 .961 L .093 .785 Q .043 .756 .068 .708 L ${.314+k} ${.463-k} L .099 .333 Q .068 .306 .116 .271 Z`);
+}
+let frame;
+function animate(now){
+ render(now);
+ frame=requestAnimationFrame(animate);
+}
+function start(){
+ cancelAnimationFrame(frame);
+ if(reduced.matches){render(0);video.pause()}
+ else{
+  video.play().catch(()=>{});
+  frame=requestAnimationFrame(animate);
+ }
+}
+reduced.addEventListener('change',start);
+start();
+})();
+</script>
+</body>
+</html>
