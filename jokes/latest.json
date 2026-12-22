@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-21",
-  "joke": "We bought a robot that learns chores by watching you. Every night it moves the clean laundry from the bed to the chair.",
+  "date": "2026-12-22",
+  "joke": "Thanks to the little tracker on my keys, I know exactly how fast the train I just got off is going.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean, safe, jargon-free setup and turn that anyone with a laundry chair will get, and it gently fits the lab's robot-learning theme without embarrassing it."
+    "reason": "Clean, safe, universally understandable misdirection where the reader works out that the keys are still on the train, with no named product or jargon needed."
   },
   "attempts": 1,
-  "generated_at": "2026-12-21T09:33:44Z"
+  "generated_at": "2026-12-22T09:30:25Z"
 }
