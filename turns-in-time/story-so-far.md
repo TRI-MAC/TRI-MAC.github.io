@@ -1,5 +1,5 @@
 ---
-through: 5
+through: 6
 ---
 
 ## 1
@@ -21,3 +21,7 @@ Focus: 0.00 0.64 1.00 1.00
 ## 5
 Nami drives the strange car to the stop sign, and mid-turn a technicolor furball in back blinks at her.
 Focus: 0.00 0.68 1.00 1.00
+
+## 6
+Nami finishes the turn, the world tears apart, and she parks by a dirt track where her street should be.
+Focus: 0.00 0.67 1.00 1.00
