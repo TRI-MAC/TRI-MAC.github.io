@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-22",
-  "joke": "Thanks to the little tracker on my keys, I know exactly how fast the train I just got off is going.",
+  "date": "2026-12-23",
+  "joke": "The library has written to me five times about its overdue book on letting go. One of us really needs to read it.",
   "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-6",
+    "display": "Claude Opus 5.6",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
     "family": "gpt",
     "id": "gpt-6.3-astra",
     "display": "GPT-6.3 Astra",
-    "provider": "openai"
-  },
-  "scheduled_family": "gpt",
-  "critic": {
-    "family": "fable",
-    "id": "global.anthropic.claude-fable-5-2",
-    "display": "Claude Fable 5.2",
-    "provider": "anthropic",
+    "provider": "openai",
     "approved": true,
-    "score": 4,
-    "reason": "Clean, safe, universally understandable misdirection where the reader works out that the keys are still on the train, with no named product or jargon needed."
+    "score": 5,
+    "reason": "The punchline neatly turns the accusation back on the library while leaving both parties guilty of holding on."
   },
   "attempts": 1,
-  "generated_at": "2026-12-22T09:30:25Z"
+  "generated_at": "2026-12-23T09:30:17Z"
 }

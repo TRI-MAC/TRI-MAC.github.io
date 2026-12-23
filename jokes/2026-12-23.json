@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-23",
+  "joke": "The library has written to me five times about its overdue book on letting go. One of us really needs to read it.",
+  "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-6",
+    "display": "Claude Opus 5.6",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 5,
+    "reason": "The punchline neatly turns the accusation back on the library while leaving both parties guilty of holding on."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-23T09:30:17Z"
+}
