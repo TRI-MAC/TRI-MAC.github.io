@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-24",
+  "joke": "Five minutes before the shops shut, I grabbed the first thing I saw. I hope my sister likes her wet floor sign.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The familiar last-minute shopping setup pays off with an unexpected, delightfully literal interpretation of 'the first thing I saw.'"
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-24T09:30:37Z"
+}

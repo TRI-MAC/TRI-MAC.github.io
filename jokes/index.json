@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-24",
+    "joke": "Five minutes before the shops shut, I grabbed the first thing I saw. I hope my sister likes her wet floor sign.",
+    "model": "Claude Fable 5.2"
+  },
+  {
     "date": "2026-12-23",
     "joke": "The library has written to me five times about its overdue book on letting go. One of us really needs to read it.",
     "model": "Claude Opus 5.6"
