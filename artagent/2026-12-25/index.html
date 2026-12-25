@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-25</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:grid;place-items:center;background:#f7f6d9}
+main{
+ position:relative;width:min(100vw,56.25vh);height:min(100vh,177.7777778vw);
+ overflow:hidden;isolation:isolate;
+ background:linear-gradient(154deg,#fbf9df 0%,#f7f6d9 53%,#f1f4d4 100%);
+}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#back{z-index:1}
+#art-image{
+ position:absolute;z-index:2;left:17.4%;top:22.7%;width:68%;height:52.5%;
+ object-fit:cover;object-position:center;
+ clip-path:polygon(0 9%,77% 0,100% 8%,100% 85%,76% 96%,29% 100%,0 91%);
+ filter:saturate(1.16) contrast(1.04);
+}
+#guinea-pig{
+ position:absolute;z-index:3;left:77.1%;top:66.85%;
+ width:min(17px,1.65%);height:auto;opacity:.61;
+ transform:rotate(-8deg)
+}
+#front{z-index:4}
+time{
+ position:absolute;z-index:5;bottom:2.4%;right:4.5%;
+ font:500 min(1.36vw,.765vh)/1.2 monospace;
+ letter-spacing:.12em;color:#405541;opacity:.63;
+}
+.moving{will-change:transform}
+#upper{animation:upper 24s cubic-bezier(.65,0,.35,1) infinite}
+#lower{animation:lower 24s cubic-bezier(.65,0,.35,1) infinite}
+#heel{animation:heel 24s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes upper{
+ 0%,100%{transform:translate(0,0)}
+ 35%,48%{transform:translate(25px,-37px)}
+ 76%{transform:translate(-13px,17px)}
+}
+@keyframes lower{
+ 0%,100%{transform:translate(0,0)}
+ 35%,48%{transform:translate(-19px,28px)}
+ 76%{transform:translate(17px,-25px)}
+}
+@keyframes heel{
+ 0%,100%{transform:translate(0,0)}
+ 35%,48%{transform:translate(12px,-18px)}
+ 76%{transform:translate(-9px,13px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .moving{animation:none!important}
+}
+</style>
+</head>
+<body>
+<main aria-label="A suspended image held between two folded, interlocking colour plates. Their opposing movements exchange the space of a single deep notch.">
+<svg id="back" viewBox="0 0 1080 1920" aria-hidden="true">
+ <defs>
+  <linearGradient id="green" x1="0" y1="0" x2=".85" y2="1">
+   <stop stop-color="#00b77b"/>
+   <stop offset="1" stop-color="#00a66b"/>
+  </linearGradient>
+  <linearGradient id="orange" x1=".2" y1="0" x2=".8" y2="1">
+   <stop stop-color="#ff5523"/>
+   <stop offset="1" stop-color="#ff391b"/>
+  </linearGradient>
+ </defs>
+ <g id="upper" class="moving">
+  <path fill="#1541b7" d="M113 520 319 233 861 342 961 498 839 684 691 654 737 585 309 501 228 620Z"/>
+  <path fill="url(#green)" d="M113 520 319 233 861 342 736 525 307 441 228 560Z"/>
+  <path fill="#c2ed35" d="M319 233 391 247 267 428 307 441 228 560 113 520Z"/>
+  <path fill="#007b58" d="M736 525 861 342 961 498 839 684Z"/>
+ </g>
+ <g id="lower" class="moving">
+  <path fill="#123db7" d="M142 1246 271 1057 415 1085 370 1151 793 1238 875 1117 980 1153 773 1457 731 1517 253 1418Z"/>
+  <path fill="url(#orange)" d="M142 1246 271 1057 415 1085 370 1151 793 1238 875 1117 980 1153 773 1457 272 1354Z"/>
+  <path fill="#ef2a24" d="M142 1246 272 1354 773 1457 731 1517 253 1418Z"/>
+  <path fill="#ffad16" d="M793 1238 875 1117 980 1153 773 1457 702 1443 837 1247Z"/>
+ </g>
+ <path fill="#15358e" opacity=".17" d="M194 493 762 422 929 515 929 1307 746 1426 387 1465 194 1375Z"/>
+</svg>
+<img id="art-image" src="art.webp" alt="The central printed surface threaded through the folded colour plates.">
+<img id="guinea-pig" src="guineapig.png" alt="">
+<svg id="front" viewBox="0 0 1080 1920" aria-hidden="true">
+ <defs>
+  <linearGradient id="lip" x1="0" y1="0" x2="1" y2=".2">
+   <stop stop-color="#ff4823"/>
+   <stop offset="1" stop-color="#ff6226"/>
+  </linearGradient>
+  <linearGradient id="jaw" x1=".1" y1=".2" x2=".9" y2=".8">
+   <stop stop-color="#00bd7d"/>
+   <stop offset="1" stop-color="#00a675"/>
+  </linearGradient>
+ </defs>
+ <g id="a">
+  <path id="aShadow" fill="#182967" opacity=".18"/>
+  <path id="aFold" fill="#173ab5"/>
+  <path id="aFace" fill="url(#lip)"/>
+  <path id="aTip" fill="#ffb51b"/>
+ </g>
+ <g id="b">
+  <path id="bShadow" fill="#192b65" opacity=".17"/>
+  <path id="bFold" fill="#1439b8"/>
+  <path id="bFace" fill="url(#jaw)"/>
+  <path id="bTip" fill="#c5ed32"/>
+ </g>
+ <g id="heel" class="moving">
+  <path fill="#1437ac" d="M721 1413 773 1337 898 1362 782 1533 509 1478 554 1411 747 1451 764 1424Z"/>
+  <path fill="#ff4d24" d="M721 1413 773 1337 898 1362 809 1494 535 1438 554 1411 747 1451 764 1424Z"/>
+  <path fill="#ffb11c" d="M773 1337 898 1362 809 1494 747 1451 764 1424 721 1413Z"/>
+ </g>
+</svg>
+<time datetime="2026-12-25">2026-12-25</time>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const paths={};
+ for(const side of ['a','b'])for(const part of ['Shadow','Fold','Face','Tip'])
+   paths[side+part]=$(side+part);
+ const seed=20261225;
+ const phase=(seed%37)/37;
+ const point=(x,y)=>[x,y];
+ const add=(p,x,y)=>[p[0]+x,p[1]+y];
+ function polygon(id,points){
+   paths[id].setAttribute('d','M'+points.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z');
+ }
+ function draw(t){
+   const theta=t*Math.PI*2/24000;
+   const s=Math.sin(theta+phase*.45);
+   const c=Math.cos(theta+phase*.45);
+   const transfer=0.5+0.5*Math.tanh(1.65*s)/Math.tanh(1.65);
+   const hinge=13*c;
+   const reach=162*transfer;
+   const reach2=162-reach;
+   const A=point(89+hinge,648-1.47*hinge);
+   const B=point(218+hinge,460-1.47*hinge);
+   const C=point(409+hinge,499-1.47*hinge);
+   const D=point(351+hinge,584-1.47*hinge);
+   const E=point(427+reach,600+reach*.204);
+   const F=add(E,-68,100);
+   const G=point(281+hinge,670-1.47*hinge);
+   const H=point(232+hinge,742-1.47*hinge);
+   const I=point(130+hinge,721-1.47*hinge);
+   const a=[A,B,C,D,E,F,G,H,I];
+   polygon('aShadow',a.map(p=>add(p,8,25)));
+   polygon('aFold',[A,B,C,D,E,add(E,0,22),add(F,0,22),add(G,0,22),add(H,0,22),add(I,0,22)]);
+   polygon('aFace',a);
+   polygon('aTip',[add(E,-66,-13.5),E,F,add(F,-66,-13.5)]);
+   const J=point(994-hinge,1191+1.47*hinge);
+   const K=point(866-hinge,1379+1.47*hinge);
+   const L=point(684-hinge,1342+1.47*hinge);
+   const M=point(741-hinge,1258+1.47*hinge);
+   const N=point(655-reach2,1240-reach2*.204);
+   const O=add(N,68,-100);
+   const P=point(806-hinge,1172+1.47*hinge);
+   const Q=point(854-hinge,1101+1.47*hinge);
+   const R=point(956-hinge,1122+1.47*hinge);
+   const b=[J,K,L,M,N,O,P,Q,R];
+   polygon('bShadow',b.map(p=>add(p,7,24)));
+   polygon('bFold',[J,add(K,0,22),add(L,0,22),add(M,0,22),add(N,0,22),N,O,P,Q,R]);
+   polygon('bFace',b);
+   polygon('bTip',[add(N,66,13.5),N,O,add(O,66,13.5)]);
+ }
+ draw(0);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const start=performance.now();
+   function frame(now){draw((now-start)%24000);requestAnimationFrame(frame)}
+   requestAnimationFrame(frame);
+ }
+})();
+</script>
+</body>
+</html>
