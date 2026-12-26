@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-26",
+  "joke": "When everyone at dinner started yawning, I took the hint and left. They've just texted to ask where I keep the coffee.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, universally accessible setup with a genuine turn (he left his own dinner party) and nothing unsafe or jargon-dependent."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-26T09:30:36Z"
+}

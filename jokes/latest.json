@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
-  "joke": "I fed a year of my neighbour's texts into an AI to find a thoughtful gift. Its top suggestion was returning their ladder.",
+  "date": "2026-12-26",
+  "joke": "When everyone at dinner started yawning, I took the hint and left. They've just texted to ask where I keep the coffee.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean setup and a real turn that lands on the narrator, with no jargon or unsafe content, and anyone who has ever borrowed something from a neighbour would get it."
+    "reason": "Clean, universally accessible setup with a genuine turn (he left his own dinner party) and nothing unsafe or jargon-dependent."
   },
-  "attempts": 2,
-  "generated_at": "2026-12-25T09:39:23Z"
+  "attempts": 1,
+  "generated_at": "2026-12-26T09:30:36Z"
 }

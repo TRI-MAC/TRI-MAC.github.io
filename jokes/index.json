@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-26",
+    "joke": "When everyone at dinner started yawning, I took the hint and left. They've just texted to ask where I keep the coffee.",
+    "model": "GPT-6.3 Astra"
+  },
+  {
     "date": "2026-12-25",
     "joke": "I fed a year of my neighbour's texts into an AI to find a thoughtful gift. Its top suggestion was returning their ladder.",
     "model": "Gemini 4 Neon"
