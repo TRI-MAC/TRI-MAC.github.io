@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="UTF-8">
+<title>2026-12-26</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #23589B;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    overflow: hidden;
+    background: #2E73C2;
+    box-shadow: 0 0 0 2px #141218;
+  }
+
+  .stage-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+    pointer-events: none;
+  }
+
+  #backdrop-canvas {
+    z-index: 1;
+  }
+
+  #scene-svg {
+    z-index: 2;
+  }
+
+  #tracks-canvas {
+    position: absolute;
+    left: 0;
+    top: 980px;
+    width: 1080px;
+    height: 940px;
+    display: block;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  #fox-svg {
+    z-index: 4;
+  }
+
+  #snow-canvas {
+    z-index: 5;
+  }
+
+  #foreground-edge-svg {
+    z-index: 6;
+  }
+
+  #guinea-pig {
+    position: absolute;
+    left: 34px;
+    bottom: 62px;
+    width: 19px;
+    height: auto;
+    opacity: 0.56;
+    z-index: 5;
+    pointer-events: none;
+    transform: rotate(-6deg);
+  }
+
+  #date-stamp {
+    position: absolute;
+    right: 34px;
+    bottom: 26px;
+    z-index: 8;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #FFF7E4;
+    opacity: 0.36;
+    pointer-events: none;
+  }
+
+  @keyframes sunPulse {
+    0%, 100% { transform: scale(1); opacity: 0.96; }
+    50% { transform: scale(1.035); opacity: 1; }
+  }
+
+  #sun-corona-wrap {
+    position: absolute;
+    left: 520px;
+    top: 150px;
+    width: 480px;
+    height: 480px;
+    z-index: 1;
+    pointer-events: none;
+    animation: sunPulse 11s ease-in-out infinite;
+    transform-origin: center center;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Layer 1: Static Pop Art Sky & Ben-Day Halftone Field (drawn once at 1080x1920) -->
+  <canvas id="backdrop-canvas" class="stage-layer" width="1080" height="1920"></canvas>
+
+  <!-- Subtle pulsing Pop Art sun disk + feathered halftone ring (contained strictly within viewport) -->
+  <svg id="sun-corona-wrap" viewBox="0 0 480 480" width="480" height="480" aria-hidden="true">
+    <defs>
+      <pattern id="sun-halftone" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <circle cx="7" cy="7" r="3.4" fill="#FF3B1A" />
+      </pattern>
+      <radialGradient id="sun-fade-mask-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="56%" stop-color="#ffffff" stop-opacity="0.92" />
+        <stop offset="78%" stop-color="#ffffff" stop-opacity="0.38" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <mask id="sun-corona-mask">
+        <rect x="0" y="0" width="480" height="480" fill="url(#sun-fade-mask-grad)" />
+      </mask>
+    </defs>
+    <!-- Feathered halftone halo (fades well inside the 480x480 box, zero edge clipping) -->
+    <circle cx="240" cy="240" r="228" fill="url(#sun-halftone)" mask="url(#sun-corona-mask)" opacity="0.62" />
+    <!-- Silkscreen registration offset plate -->
+    <circle cx="247" cy="246" r="118" fill="#E8256A" opacity="0.72" />
+    <!-- Main Pop Art Chrome Yellow Sun -->
+    <circle cx="240" cy="240" r="118" fill="#FFD400" stroke="#141218" stroke-width="8" />
+    <!-- Comic specular crescent inside sun -->
+    <path d="M 164 198 A 88 88 0 0 1 278 158 A 96 96 0 0 0 176 218 Z" fill="#FFF7E4" />
+  </svg>
+
+  <!-- Layer 2: Structured Mid-Key Pop Art Snowdrifts & Distant Spruces -->
+  <svg id="scene-svg" class="stage-layer" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+    <defs>
+      <pattern id="dots-cobalt" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <circle cx="7" cy="7" r="3.2" fill="#18438A" />
+      </pattern>
+      <pattern id="dots-cream" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+        <circle cx="6.5" cy="6.5" r="2.7" fill="#FFF7E4" />
+      </pattern>
+      <pattern id="dots-magenta" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+        <circle cx="8" cy="8" r="2.6" fill="#E8256A" />
+      </pattern>
+      <pattern id="dots-ink" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+        <circle cx="6" cy="6" r="2.5" fill="#141218" />
+      </pattern>
+      <linearGradient id="drift-fade-cream" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <mask id="plateau-halftone-mask">
+        <rect x="0" y="1020" width="1080" height="440" fill="url(#drift-fade-cream)" />
+      </mask>
+      <linearGradient id="far-hill-shadow-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="35%" stop-color="#ffffff" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+      </linearGradient>
+      <mask id="far-hill-dot-mask">
+        <rect x="0" y="700" width="1080" height="360" fill="url(#far-hill-shadow-grad)" />
+      </mask>
+    </defs>
+
+    <!-- Distant snow mountain / ridge plane -->
+    <g id="far-ridge-group">
+      <path d="M -20 845 Q 190 735 420 790 T 860 760 Q 985 740 1100 780 L 1100 1180 L -20 1180 Z"
+            fill="#326FC2" stroke="#141218" stroke-width="8" stroke-linejoin="round" />
+      <!-- Sunlit warm yellow-cream ridge highlight ribbon -->
+      <path d="M -20 845 Q 190 735 420 790 T 860 760 Q 985 740 1100 780 L 1100 806 Q 985 768 860 786 T 420 818 Q 190 764 -20 872 Z"
+            fill="#FFE680" stroke="#141218" stroke-width="5" />
+      <!-- Ben-Day shadow dots on far ridge -->
+      <path d="M -20 872 Q 190 764 420 818 T 860 786 Q 985 768 1100 806 L 1100 1060 L -20 1060 Z"
+            fill="url(#dots-cobalt)" mask="url(#far-hill-dot-mask)" opacity="0.72" />
+    </g>
+
+    <!-- Distant Graphic Pop Art Snow-Laden Spruce Silhouettes (sway subtly in wind) -->
+    <g id="spruces-group">
+      <!-- Spruce 1 (left cluster, taller) -->
+      <g id="spruce-1-wrap" transform="translate(178, 828)">
+        <g id="spruce-1">
+          <rect x="-11" y="-22" width="22" height="44" fill="#141218" />
+          <polygon points="0,-196 -68,-88 68,-88" fill="#1A6B78" stroke="#141218" stroke-width="7" stroke-linejoin="round" />
+          <polygon points="0,-148 -84,-34 84,-34" fill="#1A6B78" stroke="#141218" stroke-width="7" stroke-linejoin="round" />
+          <polygon points="0,-102 -96,12 96,12" fill="#1A6B78" stroke="#141218" stroke-width="7" stroke-linejoin="round" />
+          <!-- Bold snow caps on boughs -->
+          <polygon points="0,-196 -34,-142 0,-152 38,-136" fill="#FFF7E4" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+          <polygon points="-28,-112 -62,-62 -18,-74 28,-58 58,-68 24,-108 0,-122" fill="#FFF7E4" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+          <polygon points="-40,-56 -74,-12 -24,-24 30,-10 72,-18 36,-54 0,-68" fill="#FFF7E4" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      <!-- Spruce 2 (left cluster, smaller companion) -->
+      <g id="spruce-2-wrap" transform="translate(278, 842)">
+        <g id="spruce-2">
+          <rect x="-8" y="-16" width="16" height="32" fill="#141218" />
+          <polygon points="0,-136 -48,-58 48,-58" fill="#1E7B88" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+          <polygon points="0,-96 -62,-12 62,-12" fill="#1E7B88" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+          <polygon points="0,-136 -25,-94 2,-102 27,-90" fill="#FFF7E4" stroke="#141218" stroke-width="4.5" stroke-linejoin="round" />
+          <polygon points="-22,-66 -46,-30 -8,-40 24,-28 48,-36 20,-64 0,-74" fill="#FFF7E4" stroke="#141218" stroke-width="4.5" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      <!-- Spruce 3 (distant lone spruce right side) -->
+      <g id="spruce-3-wrap" transform="translate(918, 816)">
+        <g id="spruce-3">
+          <rect x="-9" y="-18" width="18" height="34" fill="#141218" />
+          <polygon points="0,-156 -54,-66 54,-66" fill="#1A6B78" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+          <polygon points="0,-110 -70,-16 70,-16" fill="#1A6B78" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+          <polygon points="0,-156 -28,-108 0,-116 32,-104" fill="#FFF7E4" stroke="#141218" stroke-width="4.5" stroke-linejoin="round" />
+          <polygon points="-26,-76 -54,-34 -12,-46 28,-32 56,-40 24,-74 0,-86" fill="#FFF7E4" stroke="#141218" stroke-width="4.5" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Midground sweeping snowdrift plane -->
+    <g id="mid-drift-group">
+      <path d="M -20 930 Q 270 865 550 945 T 1100 900 L 1100 1320 L -20 1320 Z"
+            fill="#3B8FD1" stroke="#141218" stroke-width="8.5" stroke-linejoin="round" />
+      <!-- Crisp sunlit snow rim -->
+      <path d="M -20 930 Q 270 865 550 945 T 1100 900 L 1100 924 Q 820 968 550 972 Q 270 894 -20 956 Z"
+            fill="#FFF7E4" stroke="#141218" stroke-width="5.5" />
+      <!-- Offset Pop Art halftone shadow band across mid drift -->
+      <path d="M -20 970 Q 270 912 550 990 T 1100 948 L 1100 1160 L -20 1160 Z"
+            fill="url(#dots-magenta)" opacity="0.28" />
+    </g>
+
+    <!-- Main Foreground Snowfield Plateau (where the fox pads and leaves tracks) -->
+    <g id="hero-snowfield-group">
+      <!-- Silkscreen slight offset plate behind contour -->
+      <path id="snow-offset-plate"
+            d="M -20 1118 Q 310 1068 620 1094 T 1100 1054 L 1100 1940 L -20 1940 Z"
+            fill="#FFD400" opacity="0.65" />
+      <!-- Main mid-key cerulean snowfield -->
+      <path d="M -20 1110 Q 310 1060 620 1086 T 1100 1046 L 1100 1940 L -20 1940 Z"
+            fill="#4AA1D1" stroke="#141218" stroke-width="9" stroke-linejoin="round" />
+      <!-- Luminous cream Ben-Day halftone sheen on upper sunlit snow plateau -->
+      <path d="M -20 1110 Q 310 1060 620 1086 T 1100 1046 L 1100 1480 L -20 1480 Z"
+            fill="url(#dots-cream)" mask="url(#plateau-halftone-mask)" opacity="0.66" />
+      <!-- Crisp sunlit snow ridge strip -->
+      <path d="M -20 1110 Q 310 1060 620 1086 T 1100 1046 L 1100 1070 Q 860 1108 620 1110 Q 310 1086 -20 1136 Z"
+            fill="#FFF7E4" stroke="#141218" stroke-width="5.5" />
+    </g>
+
+    <!-- Lower Foreground Framing Snowbank (creates rich 4-plane depth) -->
+    <g id="lower-bank-group">
+      <path d="M -20 1650 Q 290 1585 610 1648 T 1100 1600 L 1100 1940 L -20 1940 Z"
+            fill="#2765B5" stroke="#141218" stroke-width="9" stroke-linejoin="round" />
+      <path d="M -20 1650 Q 290 1585 610 1648 T 1100 1600 L 1100 1624 Q 850 1670 610 1672 Q 290 1612 -20 1676 Z"
+            fill="#7CC5E8" stroke="#141218" stroke-width="5" />
+      <path d="M -20 1690 Q 290 1630 610 1692 T 1100 1646 L 1100 1940 L -20 1940 Z"
+            fill="url(#dots-ink)" opacity="0.28" />
+    </g>
+  </svg>
+
+  <!-- Layer 3: Animated Tracks & Ground Snow-Drift Texture (540x470 backing store scaled to 1080x940) -->
+  <canvas id="tracks-canvas" width="540" height="470"></canvas>
+
+  <!-- Layer 4: Hero Articulated Pop Art Fox + Comic Breath Clouds -->
+  <svg id="fox-svg" class="stage-layer" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+    <defs>
+      <pattern id="fox-halftone-red" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <circle cx="5" cy="5" r="2.4" fill="#8C1018" />
+      </pattern>
+      <pattern id="fox-halftone-shadow" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+        <circle cx="5.5" cy="5.5" r="2.7" fill="#141218" />
+      </pattern>
+      <pattern id="breath-halftone" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="5" cy="5" r="2.2" fill="#2E86C9" />
+      </pattern>
+    </defs>
+
+    <!-- Dynamic cast shadow directly beneath the fox on the snowfield -->
+    <g id="fox-shadow-group" transform="translate(568, 1384)">
+      <ellipse id="fox-shadow-base" cx="-16" cy="4" rx="224" ry="28" fill="#1A4B94" opacity="0.62" />
+      <ellipse id="fox-shadow-dots" cx="-16" cy="4" rx="212" ry="23" fill="url(#fox-halftone-shadow)" opacity="0.56" />
+    </g>
+
+    <!-- Hero Stylised Pop Art Fox -->
+    <g id="fox-root" transform="translate(568, 1200)">
+      <!-- Far-side legs (behind torso) -->
+      <g id="fox-legs-far">
+        <!-- Back-far leg -->
+        <path id="leg-bf-upper" d="" fill="#D62C14" stroke="#141218" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-bf-lower" d="" fill="#141218" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-bf-paw" d="" fill="#141218" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+        <!-- Front-far leg -->
+        <path id="leg-ff-upper" d="" fill="#D62C14" stroke="#141218" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-ff-lower" d="" fill="#141218" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-ff-paw" d="" fill="#141218" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Plush Bushy White-Tipped Fox Tail (pivots from rump at -110, -8) -->
+      <g id="fox-tail-wrap" transform="translate(-110, -8)">
+        <g id="fox-tail">
+          <!-- Silkscreen slight magenta offset plate on tail -->
+          <path d="M 6 6 C -48 -42 -136 -56 -206 -22 C -234 -8 -244 10 -230 26 C -196 58 -110 66 -38 36 C -14 26 2 18 10 14 Z"
+                fill="#E8256A" opacity="0.55" transform="translate(-5, 6)" />
+          <!-- Main Vermilion Tail Body -->
+          <path d="M 8 2 C -46 -46 -138 -60 -208 -24 C -236 -10 -246 8 -232 24 C -198 56 -112 64 -38 34 C -14 24 2 16 12 12 Z"
+                fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" />
+          <!-- Sunlit Yellow Top Ridge on Tail -->
+          <path d="M -8 -8 C -56 -40 -128 -48 -178 -28 C -130 -32 -66 -24 -14 0 Z"
+                fill="#FFD400" />
+          <!-- Ben-Day Halftone Underside Shadow on Tail -->
+          <path d="M -8 18 C -64 46 -146 52 -204 28 C -160 52 -92 56 -32 32 Z"
+                fill="url(#fox-halftone-red)" />
+          <!-- Iconic Bold Cream-White Bushy Tail Tip (with crisp graphic fur zigzags) -->
+          <path d="M -154 -38 C -174 -36 -194 -31 -208 -24 C -236 -10 -246 8 -232 24 C -218 39 -196 48 -172 50 L -158 34 L -174 22 L -152 8 L -170 -6 L -148 -18 Z"
+                fill="#FFF7E4" stroke="#141218" stroke-width="7" stroke-linejoin="round" />
+          <!-- Comic ink fur accent lines inside tail -->
+          <path d="M -84 -16 Q -114 -18 -140 -8" fill="none" stroke="#141218" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M -70 20 Q -104 26 -134 20" fill="none" stroke="#141218" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Main Fox Body / Torso (subtle breathing scale) -->
+      <g id="fox-body">
+        <!-- Lithe Torso Silhouette -->
+        <path d="M -120 -8 C -114 -38 -62 -48 6 -44 C 52 -41 88 -48 118 -30 C 134 -18 136 16 116 38 C 88 64 26 52 -32 46 C -76 42 -118 46 -124 14 Z"
+              fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" />
+        <!-- Sunlit Chrome Yellow Spine Highlight -->
+        <path d="M -104 -18 C -76 -38 -24 -42 36 -38 C 68 -36 94 -38 112 -26 C 84 -24 44 -24 -8 -26 C -54 -28 -86 -24 -104 -18 Z"
+              fill="#FFD400" />
+        <!-- Ben-Day Halftone Belly Shadow Band -->
+        <path d="M -112 18 C -72 34 -18 32 42 40 C 76 44 102 38 116 26 C 98 52 38 52 -28 45 C -76 40 -110 42 -112 18 Z"
+              fill="url(#fox-halftone-red)" />
+        <!-- Fluffy Cream-White Chest Bib / Throat Ruff -->
+        <path d="M 88 -12 C 110 -12 128 -2 132 14 C 134 26 122 44 102 52 L 94 38 L 80 48 L 76 32 L 62 38 C 66 20 74 0 88 -12 Z"
+              fill="#FFF7E4" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+        <!-- Clean graphic shoulder rib accent -->
+        <path d="M 38 -18 Q 52 2 44 26" fill="none" stroke="#141218" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Near-side legs (in front of torso) -->
+      <g id="fox-legs-near">
+        <!-- Back-near leg (with sculptural muscular vermilion haunch) -->
+        <path id="leg-bn-upper" d="" fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-bn-dots" d="" fill="url(#fox-halftone-red)" opacity="0.65" />
+        <path id="leg-bn-lower" d="" fill="#141218" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-bn-paw" d="" fill="#141218" stroke="#141218" stroke-width="5.5" stroke-linejoin="round" />
+        <path id="leg-bn-hi" d="" fill="none" stroke="#FFF7E4" stroke-width="3.2" stroke-linecap="round" />
+
+        <!-- Front-near leg -->
+        <path id="leg-fn-upper" d="" fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-fn-lower" d="" fill="#141218" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="leg-fn-paw" d="" fill="#141218" stroke="#141218" stroke-width="5.5" stroke-linejoin="round" />
+        <path id="leg-fn-hi" d="" fill="none" stroke="#FFF7E4" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Neck & Alert Vulpine Head (pivots from neck base at 104, -26) -->
+      <g id="fox-head-wrap" transform="translate(104, -26)">
+        <g id="fox-head">
+          <!-- Neck bridge -->
+          <path d="M -22 14 C -14 -24 2 -52 28 -66 L 56 -36 C 42 -6 32 18 14 34 Z"
+                fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" />
+          <!-- White throat continuation -->
+          <path d="M 10 26 C 24 8 36 -14 48 -32 L 58 -24 C 48 -4 36 18 20 34 Z"
+                fill="#FFF7E4" stroke="#141218" stroke-width="5.5" stroke-linejoin="round" />
+
+          <!-- Far Ear (tall pointed fox ear, black upper tip) -->
+          <g id="fox-ear-far-wrap" transform="translate(40, -76)">
+            <g id="fox-ear-far">
+              <path d="M -14 8 L 8 -68 L 28 2 Z" fill="#141218" stroke="#141218" stroke-width="7" stroke-linejoin="round" />
+              <path d="M -8 6 L 7 -44 L 22 4 Z" fill="#D62C14" />
+            </g>
+          </g>
+
+          <!-- Main Fox Skull & Sharp Tapered Muzzle -->
+          <path d="M 2 -58 C 18 -84 52 -90 76 -72 L 136 -46 C 142 -43 142 -36 135 -33 L 84 -18 C 60 -10 30 -8 10 -24 C -4 -35 -6 -48 2 -58 Z"
+                fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" />
+
+          <!-- Sunlit Yellow Crown & Bridge of Snout -->
+          <path d="M 24 -76 C 46 -82 68 -74 88 -62 L 126 -46 L 80 -54 C 60 -62 42 -68 24 -76 Z"
+                fill="#FFD400" />
+
+          <!-- Characteristic Cream-White Fox Cheek Ruff & Lower Jaw -->
+          <path d="M 12 -26 C 28 -38 56 -38 86 -36 L 134 -38 C 132 -32 124 -27 110 -24 L 80 -16 C 58 -10 34 -6 16 -12 L 24 -20 L 8 -18 Z"
+                fill="#FFF7E4" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+
+          <!-- Near Ear (tall iconic pointed fox ear with black tip & white inner tuft) -->
+          <g id="fox-ear-near-wrap" transform="translate(18, -70)">
+            <g id="fox-ear-near">
+              <!-- Outer ear -->
+              <path d="M -18 14 L -10 -76 L 26 -2 Z" fill="#FF3B1A" stroke="#141218" stroke-width="7.5" stroke-linejoin="round" />
+              <!-- Bold black fox ear tip -->
+              <path d="M -15 -34 L -10 -76 L 10 -34 Z" fill="#141218" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+              <!-- Cream-white inner ear tuft -->
+              <path d="M -6 8 L -5 -30 L 14 2 Z" fill="#FFF7E4" stroke="#141218" stroke-width="4.5" stroke-linejoin="round" />
+            </g>
+          </g>
+
+          <!-- Sharp Alert Vulpine Eye (amber-gold with crisp comic liner & specular dot) -->
+          <path d="M 52 -54 Q 68 -62 80 -50 Q 67 -42 52 -54 Z"
+                fill="#FFD400" stroke="#141218" stroke-width="5" stroke-linejoin="round" />
+          <ellipse cx="67" cy="-52" rx="4.2" ry="6.2" fill="#141218" />
+          <circle cx="70" cy="-54.5" r="2.2" fill="#FFF7E4" />
+
+          <!-- Bold Black Fox Nose Tip + Specular Crescent -->
+          <path d="M 126 -49 L 142 -43 C 144 -39 140 -34 134 -34 L 124 -38 Z"
+                fill="#141218" stroke="#141218" stroke-width="4" stroke-linejoin="round" />
+          <circle cx="135" cy="-42.5" r="2.3" fill="#FFF7E4" />
+
+          <!-- Subtle comic cheek accent stroke -->
+          <path d="M 28 -30 Q 44 -26 56 -28" fill="none" stroke="#141218" stroke-width="3.8" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Pop Art Scalloped Comic Breath Clouds (updated smoothly in JS) -->
+    <g id="breath-layer"></g>
+  </svg>
+
+  <!-- Layer 5: Drifting Pop Art Snowflakes & Graphic Wind Ribbons (540x960 scaled to 1080x1920) -->
+  <canvas id="snow-canvas" width="540" height="960"></canvas>
+
+  <!-- Subtle Easter Egg: tiny guinea pig tucked into the lower-left snowbank shadow -->
+  <img id="guinea-pig" src="guineapig.png" alt="">
+
+  <!-- Foreground snow lip that gently partially obscures the lower edge of the hidden guinea pig -->
+  <svg id="foreground-edge-svg" class="stage-layer" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+    <path d="M -10 1862 Q 46 1844 102 1868 Q 140 1884 176 1930 L -10 1930 Z"
+          fill="#1D4F94" stroke="#141218" stroke-width="6.5" stroke-linejoin="round" />
+    <path d="M -10 1862 Q 46 1844 102 1868" fill="none" stroke="#65B5DE" stroke-width="3.5" stroke-linecap="round" />
+  </svg>
+
+  <!-- Unobtrusive Date Stamp (the only text on the page) -->
+  <div id="date-stamp">2026-12-26</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================================
+     1. RESPONSIVE 1080x1920 STAGE SCALING (top-left origin, independent center)
+     ========================================================================= */
+  const STAGE_W = 1080;
+  const STAGE_H = 1920;
+  const stageEl = document.getElementById('stage');
+
+  function layoutStage() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
+    const scaledW = STAGE_W * scale;
+    const scaledH = STAGE_H * scale;
+    const left = (vw - scaledW) * 0.5;
+    const top = (vh - scaledH) * 0.5;
+    stageEl.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+  }
+  layoutStage();
+  window.addEventListener('resize', layoutStage);
+
+  /* =========================================================================
+     2. DETERMINISTIC PRNG SEEDED BY TODAY'S DATE (2026-12-26)
+     ========================================================================= */
+  const DATE_SEED = 20261226;
+  function createRNG(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = createRNG(DATE_SEED);
+
+  /* =========================================================================
+     3. DRAW STATIC POP ART SKY & BEN-DAY HALFTONE BACKDROP ONCE (1080x1920)
+     ========================================================================= */
+  (function drawStaticBackdrop() {
+    const canvas = document.getElementById('backdrop-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Mid-key saturated Pop Art winter sky: deep cobalt top -> cerulean -> warm ochre-gold horizon
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 1080);
+    skyGrad.addColorStop(0.00, '#235EAE');
+    skyGrad.addColorStop(0.42, '#2F79C7');
+    skyGrad.addColorStop(0.74, '#D99918');
+    skyGrad.addColorStop(1.00, '#E8AE1F');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+
+    // Bold Pop Art horizontal sky colour-band stripe accents (silkscreen bands)
+    ctx.fillStyle = '#E6A619';
+    ctx.fillRect(0, 620, STAGE_W, 280);
+
+    // Crisp Ben-Day halftone transition screen (cobalt dots fading downward into ochre)
+    const spacing = 22;
+    const angle = 24 * Math.PI / 180;
+    const cosA = Math.cos(angle);
+    const sinA = Math.sin(angle);
+
+    ctx.save();
+    ctx.fillStyle = '#2564B5';
+    for (let gy = -200; gy < 1100; gy += spacing) {
+      for (let gx = -200; gx < 1400; gx += spacing) {
+        const x = gx * cosA - gy * sinA;
+        const y = gx * sinA + gy * cosA;
+        if (x < -15 || x > STAGE_W + 15 || y < 240 || y > 770) continue;
+        const norm = 1 - Math.max(0, Math.min(1, (y - 310) / 430));
+        const r = norm * 7.8;
+        if (r > 0.7) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Upper-sky subtle cyan-cream halftone dot screen for authentic comic print grain
+    ctx.fillStyle = 'rgba(122, 198, 240, 0.34)';
+    for (let gy = -200; gy < 620; gy += 20) {
+      for (let gx = -200; gx < 1400; gx += 20) {
+        const x = gx * cosA - gy * sinA;
+        const y = gx * sinA + gy * cosA;
+        if (x < -12 || x > STAGE_W + 12 || y < 0 || y > 430) continue;
+        const norm = 1 - y / 430;
+        const r = norm * 4.4;
+        if (r > 0.6) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Warm crimson-magenta Ben-Day band right above the winter horizon
+    ctx.fillStyle = 'rgba(232, 37, 106, 0.36)';
+    for (let gy = 200; gy < 1100; gy += 18) {
+      for (let gx = -200; gx < 1400; gx += 18) {
+        const x = gx * cosA - gy * sinA;
+        const y = gx * sinA + gy * cosA;
+        if (x < -10 || x > STAGE_W + 10 || y < 560 || y > 820) continue;
+        const bell = Math.sin(Math.max(0, Math.min(1, (y - 560) / 260)) * Math.PI);
+        const r = bell * 4.2;
+        if (r > 0.7) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  })();
+
+  /* =========================================================================
+     4. TERRAIN CONTOUR & FOX KINEMATICS (ZERO FOOT-SLIDE!)
+     ========================================================================= */
+  // Gentle heroic diagonal snowfield contour across 1080px width
+  function groundY(x) {
+    return 1368 - (x - 568) * 0.056 + Math.sin((x - 568) * 0.0036) * 20;
+  }
+
+  function groundSlopeAngle(x) {
+    const dy = (groundY(x + 6) - groundY(x - 6)) / 12;
+    return Math.atan(dy);
+  }
+
+  // Canvas references (540x470 tracks canvas mapped to 1080x940 starting at y=980; 540x960 snow canvas)
+  const tracksCanvas = document.getElementById('tracks-canvas');
+  const tracksCtx = tracksCanvas.getContext('2d');
+  const TRACKS_TOP = 980;
+  const TRACKS_SCALE = 0.5; // 540 / 1080
+
+  const snowCanvas = document.getElementById('snow-canvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  const SNOW_SCALE = 0.5; // 540 / 1080
+
+  // SVG elements for articulated fox & wind-responsive scene elements
+  const foxRootEl = document.getElementById('fox-root');
+  const foxBodyEl = document.getElementById('fox-body');
+  const foxTailEl = document.getElementById('fox-tail');
+  const foxHeadEl = document.getElementById('fox-head');
+  const foxEarNearEl = document.getElementById('fox-ear-near');
+  const foxEarFarEl = document.getElementById('fox-ear-far');
+  const foxShadowGroupEl = document.getElementById('fox-shadow-group');
+  const breathLayerEl = document.getElementById('breath-layer');
+  const snowOffsetPlateEl = document.getElementById('snow-offset-plate');
+
+  const spruce1El = document.getElementById('spruce-1');
+  const spruce2El = document.getElementById('spruce-2');
+  const spruce3El = document.getElementById('spruce-3');
+
+  // Leg SVG path references
+  const legEls = {
+    bf: {
+      upper: document.getElementById('leg-bf-upper'),
+      lower: document.getElementById('leg-bf-lower'),
+      paw: document.getElementById('leg-bf-paw')
+    },
+    ff: {
+      upper: document.getElementById('leg-ff-upper'),
+      lower: document.getElementById('leg-ff-lower'),
+      paw: document.getElementById('leg-ff-paw')
+    },
+    bn: {
+      upper: document.getElementById('leg-bn-upper'),
+      dots: document.getElementById('leg-bn-dots'),
+      lower: document.getElementById('leg-bn-lower'),
+      paw: document.getElementById('leg-bn-paw'),
+      hi: document.getElementById('leg-bn-hi')
+    },
+    fn: {
+      upper: document.getElementById('leg-fn-upper'),
+      lower: document.getElementById('leg-fn-lower'),
+      paw: document.getElementById('leg-fn-paw'),
+      hi: document.getElementById('leg-fn-hi')
+    }
+  };
+
+  /* =========================================================================
+     5. PAW PRINTS, SNOW-KICK PUFFS, AND DRIFTING SNOWFIELD TEXTURE
+     ========================================================================= */
+  const pawPrints = [];
+  const snowKicks = [];
+
+  // Ground snow-surface shadow patches scrolling seamlessly in lockstep with paw prints
+  const snowPatches = [];
+  for (let i = 0; i < 14; i++) {
+    snowPatches.push({
+      x: rng() * 1240 - 80,
+      yOffset: 18 + rng() * 220, // below the trail
+      rx: 42 + rng() * 68,
+      ry: 10 + rng() * 16,
+      tone: rng() > 0.45 ? 'light' : 'mid'
+    });
+  }
+
+  function addPawPrint(worldX, worldY, isFront, isNear, initialAge) {
+    pawPrints.push({
+      x: worldX,
+      y: worldY,
+      isFront: isFront,
+      isNear: isNear,
+      age: initialAge || 0,
+      tilt: groundSlopeAngle(worldX) + (isNear ? 0.04 : -0.04)
+    });
+  }
+
+  function addSnowKick(worldX, worldY) {
+    for (let i = 0; i < 4; i++) {
+      snowKicks.push({
+        x: worldX + (rng() - 0.5) * 14,
+        y: worldY - 2,
+        vx: -28 - rng() * 44,
+        vy: -42 - rng() * 46,
+        r: 4 + rng() * 4.5,
+        age: 0,
+        maxAge: 0.48 + rng() * 0.25
+      });
+    }
+  }
+
+  // Pre-populate a neat fox trail stretching behind the fox on Frame 1!
+  (function seedInitialTrail() {
+    const foxX = 568;
+    const stepSpacing = 56;
+    for (let i = 1; i <= 11; i++) {
+      const px = foxX - 75 - i * stepSpacing + (rng() - 0.5) * 8;
+      if (px < -20) break;
+      const isNear = (i % 2 === 0);
+      const py = groundY(px) + (isNear ? 12 : -5);
+      addPawPrint(px, py, i % 2 === 1, isNear, i * 0.72);
+    }
+  })();
+
+  /* =========================================================================
+     6. POP ART COMIC BREATH PUFFS (SVG)
+     ========================================================================= */
+  const breathPuffs = [];
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function spawnBreathPuff(originX, originY, isBigPauseBreath) {
+    const g = document.createElementNS(SVG_NS, 'g');
+    // Scalloped Lichtenstein comic cloud path centered around (0, 0)
+    const cloudD = 'M -28 8 C -42 8 -46 -12 -30 -18 C -28 -36 -4 -42 10 -28 C 28 -36 48 -20 40 -2 C 52 10 38 28 20 22 C 8 34 -16 30 -20 18 C -24 14 -26 11 -28 8 Z';
+
+    // Slight cyan silkscreen offset behind cloud
+    const offsetPath = document.createElementNS(SVG_NS, 'path');
+    offsetPath.setAttribute('d', cloudD);
+    offsetPath.setAttribute('fill', '#66C7F0');
+    offsetPath.setAttribute('transform', 'translate(5, 5)');
+    offsetPath.setAttribute('opacity', '0.75');
+
+    // Main cream-white comic cloud
+    const mainPath = document.createElementNS(SVG_NS, 'path');
+    mainPath.setAttribute('d', cloudD);
+    mainPath.setAttribute('fill', '#FFF7E4');
+    mainPath.setAttribute('stroke', '#141218');
+    mainPath.setAttribute('stroke-width', '5.5');
+    mainPath.setAttribute('stroke-linejoin', 'round');
+
+    // Ben-Day halftone shadow crescent inside lower puff
+    const shadePath = document.createElementNS(SVG_NS, 'path');
+    shadePath.setAttribute('d', 'M -24 6 C -16 20 6 24 22 14 C 32 16 38 8 36 -2 C 26 10 4 12 -24 6 Z');
+    shadePath.setAttribute('fill', 'url(#breath-halftone)');
+    shadePath.setAttribute('opacity', '0.75');
+
+    g.appendChild(offsetPath);
+    g.appendChild(mainPath);
+    g.appendChild(shadePath);
+    breathLayerEl.appendChild(g);
+
+    breathPuffs.push({
+      el: g,
+      x: originX,
+      y: originY,
+      vx: isBigPauseBreath ? 28 : 20,
+      vy: isBigPauseBreath ? -24 : -18,
+      age: 0,
+      maxAge: isBigPauseBreath ? 3.2 : 2.1,
+      maxScale: isBigPauseBreath ? 1.38 : 0.84,
+      rot: (rng() - 0.5) * 14
+    });
+  }
+
+  /* =========================================================================
+     7. POP ART DRIFTING SNOWFLAKES & GRAPHIC WIND RIBBONS
+     ========================================================================= */
+  const flakes = [];
+  const FLAKE_COUNT = 44;
+
+  for (let i = 0; i < FLAKE_COUNT; i++) {
+    // 3 parallax depth tiers: 0 = far, 1 = mid, 2 = foreground bold graphic
+    const tier = i < 18 ? 0 : (i < 35 ? 1 : 2);
+    const kind = tier === 0 ? 0 : (i % 3); // 0 = bold dot/ring, 1 = 6-point Pop crystal, 2 = faceted hexagon burst
+    flakes.push({
+      x: rng() * STAGE_W,
+      y: rng() * STAGE_H,
+      tier: tier,
+      kind: kind,
+      size: tier === 0 ? (6 + rng() * 5) : (tier === 1 ? (12 + rng() * 9) : (22 + rng() * 14)),
+      speedY: tier === 0 ? (26 + rng() * 16) : (tier === 1 ? (46 + rng() * 24) : (72 + rng() * 32)),
+      phase: rng() * Math.PI * 2,
+      spin: (rng() - 0.5) * (tier === 2 ? 0.55 : 0.85),
+      angle: rng() * Math.PI * 2,
+      color: (tier === 2 && i % 5 === 0) ? '#FFD400' : '#FFF7E4',
+      offsetColor: i % 2 === 0 ? '#E8256A' : '#2E86C9'
+    });
+  }
+
+  // Graphic tapered wind ribbons (sleek filled comic bands, never thin squiggles)
+  const windBands = [];
+  for (let i = 0; i < 4; i++) {
+    windBands.push({
+      x: rng() * STAGE_W,
+      y: 260 + i * 310 + (rng() - 0.5) * 80,
+      len: 170 + rng() * 130,
+      speed: 140 + rng() * 70,
+      phase: rng() * Math.PI * 2
+    });
+  }
+
+  /* =========================================================================
+     8. PROCEDURAL WEB AUDIO (ONLY OUTSIDE IFRAMES)
+     ========================================================================= */
+  let audioFootstepTrigger = null;
+  let audioUpdateWind = null;
+
+  if (window.self === window.top) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const actx = new AudioCtx();
+
+        // Soft filtered winter wind noise
+        const bufferSize = actx.sampleRate * 3;
+        const noiseBuffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+        const out = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = rng() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          out[i] = (b0 + b1 + b2) * 0.5;
+        }
+        const windSrc = actx.createBufferSource();
+        windSrc.buffer = noiseBuffer;
+        windSrc.loop = true;
+
+        const windFilter = actx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.value = 320;
+        windFilter.Q.value = 2.4;
+
+        const windGain = actx.createGain();
+        windGain.gain.value = 0.018;
+
+        windSrc.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(actx.destination);
+        windSrc.start();
+
+        // Crystalline winter snow-chime sequence seeded by date
+        const scaleHz = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+        let chimeIdx = 0;
+        setInterval(function () {
+          if (actx.state !== 'running') return;
+          const now = actx.currentTime;
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = 'sine';
+          const freq = scaleHz[(chimeIdx * 5 + 2) % scaleHz.length];
+          chimeIdx++;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.014, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start(now);
+          osc.stop(now + 2.5);
+        }, 4200);
+
+        audioUpdateWind = function (w) {
+          if (actx.state !== 'running') return;
+          const now = actx.currentTime;
+          windFilter.frequency.setTargetAtTime(240 + w * 260, now, 0.25);
+          windGain.gain.setTargetAtTime(0.012 + w * 0.022, now, 0.25);
+        };
+
+        audioFootstepTrigger = function () {
+          if (actx.state !== 'running') return;
+          const now = actx.currentTime;
+          const osc = actx.createOscillator();
+          const g = actx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.07);
+          g.gain.setValueAtTime(0.016, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc.connect(g);
+          g.connect(actx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        };
+      }
+    } catch (e) {
+      // Silently ignore if audio is restricted
+    }
+  }
+
+  /* =========================================================================
+     9. TWO-BONE ANALYTIC IK FOR AUTHENTIC FOX LEG MOTION
+     ========================================================================= */
+  function solve2BoneBackward(sx, sy, fx, fy, L1, L2) {
+    let dx = fx - sx;
+    let dy = fy - sy;
+    let d = Math.hypot(dx, dy);
+    const maxD = L1 + L2 - 2;
+    const minD = Math.abs(L1 - L2) + 4;
+    if (d > maxD) {
+      dx = dx * (maxD / d);
+      dy = dy * (maxD / d);
+      d = maxD;
+    } else if (d < minD) {
+      d = minD;
+    }
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+    const mx = sx + (a * dx) / d;
+    const my = sy + (a * dy) / d;
+    // Two intersection candidates
+    const rx = -(dy * h) / d;
+    const ry = (dx * h) / d;
+    const c1x = mx + rx, c1y = my + ry;
+    const c2x = mx - rx, c2y = my - ry;
+    // Pick the joint pointing backward (-x) for both fox elbow and rear hock
+    return c1x < c2x ? { x: c1x, y: c1y } : { x: c2x, y: c2y };
+  }
+
+  function buildFrontLegPaths(sx, sy, fx, fy, isNear) {
+    const j = solve2BoneBackward(sx, sy, fx, fy, 78, 84);
+    const wTop = isNear ? 20 : 17;
+    const wMid = isNear ? 11.5 : 10;
+    const wBot = isNear ? 8.5 : 7.5;
+
+    // Upper orange forearm/shoulder sleeve
+    const upper = `M ${sx - wTop} ${sy - 8} Q ${sx + wTop} ${sy - 4} ${sx + wTop * 0.85} ${sy + 14} L ${j.x + wMid} ${j.y + 4} L ${j.x - wMid} ${j.y - 2} Z`;
+    // Slender black fox stocking down to ankle
+    const lower = `M ${j.x - wMid * 0.9} ${j.y - 4} L ${j.x + wMid * 0.9} ${j.y + 2} L ${fx + wBot * 0.85} ${fy - 4} L ${fx - wBot * 0.9} ${fy - 2} Z`;
+    // Neat forward-pointing fox paw
+    const paw = `M ${fx - 10} ${fy - 5} Q ${fx + 4} ${fy - 11} ${fx + 22} ${fy - 2} Q ${fx + 24} ${fy + 6} ${fx + 10} ${fy + 7} L ${fx - 9} ${fy + 6} Q ${fx - 14} ${fy + 1} ${fx - 10} ${fy - 5} Z`;
+    const hi = `M ${j.x + 2} ${j.y + 12} L ${fx + 2} ${fy - 14}`;
+    return { upper, lower, paw, hi };
+  }
+
+  function buildHindLegPaths(hx, hy, fx, fy, isNear) {
+    const j = solve2BoneBackward(hx, hy, fx, fy, 82, 84);
+    const wMid = isNear ? 12 : 10.5;
+    const wBot = isNear ? 8.5 : 7.5;
+
+    // Sculpted muscular vulpine thigh curving slightly forward (stifle) then back to hock
+    const kneeX = hx + 28;
+    const kneeY = hy + 44;
+    const upper = `M ${hx - 24} ${hy - 12} C ${hx + 18} ${hy - 18} ${kneeX + 12} ${kneeY - 12} ${kneeX} ${kneeY + 6} Q ${j.x + 22} ${j.y - 4} ${j.x + wMid} ${j.y + 6} L ${j.x - wMid} ${j.y - 2} Q ${hx - 34} ${hy + 32} ${hx - 24} ${hy - 12} Z`;
+    const dots = `M ${hx - 20} ${hy + 4} Q ${hx - 24} ${hy + 34} ${j.x - 6} ${j.y + 2} L ${j.x + 6} ${j.y + 4} Q ${hx - 4} ${hy + 22} ${hx - 20} ${hy + 4} Z`;
+    // Slender black fox stocking from hock down to paw
+    const lower = `M ${j.x - wMid * 0.9} ${j.y - 3} L ${j.x + wMid * 0.9} ${j.y + 4} L ${fx + wBot * 0.85} ${fy - 4} L ${fx - wBot * 0.95} ${fy - 2} Z`;
+    const paw = `M ${fx - 10} ${fy - 5} Q ${fx + 4} ${fy - 11} ${fx + 22} ${fy - 2} Q ${fx + 24} ${fy + 6} ${fx + 10} ${fy + 7} L ${fx - 9} ${fy + 6} Q ${fx - 14} ${fy + 1} ${fx - 10} ${fy - 5} Z`;
+    const hi = `M ${j.x + 1} ${j.y + 12} L ${fx + 1} ${fy - 14}`;
+    return { upper, dots, lower, paw, hi };
+  }
+
+  /* =========================================================================
+     10. GAIT, BREATH & WIND CHOREOGRAPHY STATE
+     ========================================================================= */
+  const STRIDE = 104;          // pixels per stride in fox-local x
+  const STANCE_FRAC = 0.58;    // fraction of cycle paw stays firmly locked on snow
+  const LIFT_H = 34;           // paw lift height in snow
+  const BASE_CYCLE_DUR = 2.05; // slow, methodical winter padding cadence (seconds per full cycle)
+  const BASE_GROUND_V = STRIDE / (STANCE_FRAC * BASE_CYCLE_DUR); // exact foot-lock speed!
+
+  // Four-beat deliberate vulpine walk phase offsets
+  const legSpecs = [
+    { key: 'bn', isFront: false, isNear: true,  px: -84, py: 14, baseX: -94, phaseOff: 0.00, prevPhase: 0.9 },
+    { key: 'fn', isFront: true,  isNear: true,  px:  80, py: 18, baseX:  76, phaseOff: 0.27, prevPhase: 0.2 },
+    { key: 'bf', isFront: false, isNear: false, px: -68, py: 10, baseX: -76, phaseOff: 0.50, prevPhase: 0.45 },
+    { key: 'ff', isFront: true,  isNear: false, px:  94, py: 14, baseX:  92, phaseOff: 0.77, prevPhase: 0.72 }
+  ];
+
+  let elapsed = 0;
+  let gaitCycle = 0.12;        // starts mid-step so frame 1 has dynamic stride
+  let lastWalkBreathT = -1.5;
+  let pauseBreathFired = false;
+
+  // Periodic alert winter pause every 15 seconds (pauses for 3.6 seconds to breathe & feel wind)
+  const PAUSE_PERIOD = 15.0;
+  function getWalkFactor(t) {
+    const m = t % PAUSE_PERIOD;
+    if (m < 10.2) return 1.0;
+    if (m < 11.1) {
+      // Smooth ease down to pause
+      const u = (m - 10.2) / 0.9;
+      return 0.5 * (1 + Math.cos(u * Math.PI));
+    }
+    if (m < 14.1) return 0.0;
+    // Smooth ease back into padding stride
+    const u = (m - 14.1) / 0.9;
+    return 0.5 * (1 - Math.cos(u * Math.PI));
+  }
+
+  /* =========================================================================
+     11. DRAWING FUNCTIONS FOR TRACKS CANVAS & SNOW CANVAS
+     ========================================================================= */
+  function drawTracksLayer(windVal) {
+    const ctx = tracksCtx;
+    ctx.clearRect(0, 0, 540, 470);
+    ctx.save();
+    ctx.scale(TRACKS_SCALE, TRACKS_SCALE);
+
+    // Subtle scrolling snowfield contour patches (visual proof of forward travel through snow)
+    for (let i = 0; i < snowPatches.length; i++) {
+      const p = snowPatches[i];
+      const py = groundY(p.x) + p.yOffset - TRACKS_TOP;
+      if (py < 40 || py > 650) continue;
+      ctx.save();
+      ctx.translate(p.x, py);
+      ctx.rotate(-0.055);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = p.tone === 'light' ? 'rgba(255, 247, 228, 0.24)' : 'rgba(28, 86, 166, 0.22)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Pop Art Fox Paw Prints (narrow elongated vulpine oval: 1 heel pad + 4 tight toe pads)
+    for (let i = 0; i < pawPrints.length; i++) {
+      const pr = pawPrints[i];
+      const localY = pr.y - TRACKS_TOP;
+      // Wind gradually fills & softens older tracks near the left edge
+      const edgeFade = Math.max(0, Math.min(1, (pr.x + 10) / 145));
+      const ageFade = Math.max(0, Math.min(1, 1 - Math.max(0, pr.age - 9.5) / 5.5));
+      const alpha = edgeFade * ageFade;
+      if (alpha <= 0.02) continue;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(pr.x, localY);
+      ctx.rotate(pr.tilt);
+      const sc = pr.isNear ? 1.05 : 0.90;
+      ctx.scale(sc, sc);
+
+      // Sunlit raised snow lip on lower-right rim
+      ctx.fillStyle = '#FFF7E4';
+      ctx.beginPath();
+      ctx.ellipse(3, 3.5, 23, 11.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Main deep-cobalt recessed snow depression with Pop Art ink contour
+      ctx.fillStyle = '#1E549E';
+      ctx.strokeStyle = '#141218';
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 21, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Vulpine pad marks inside print: triangular heel pad + 4 oval toes pointing right (+x)
+      ctx.fillStyle = '#141218';
+      // Heel pad
+      ctx.beginPath();
+      ctx.ellipse(-8.5, 0.5, 5.2, 3.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Outer toes
+      ctx.beginPath();
+      ctx.ellipse(2, -5.2, 4.2, 2.3, -0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(2, 5.4, 4.2, 2.3, 0.18, 0, Math.PI * 2);
+      ctx.fill();
+      // Leading center toes (foxes have two forward-set central toes)
+      ctx.beginPath();
+      ctx.ellipse(10.5, -2.5, 4.6, 2.3, -0.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(10.5, 2.7, 4.6, 2.3, 0.05, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Crisp comic snow-kick flecks popping off paws on impact
+    for (let i = 0; i < snowKicks.length; i++) {
+      const k = snowKicks[i];
+      const u = k.age / k.maxAge;
+      const alpha = Math.max(0, 1 - u);
+      const r = k.r * (1 - u * 0.45);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#FFF7E4';
+      ctx.strokeStyle = '#141218';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(k.x, k.y - TRACKS_TOP, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawPopSnowflake(ctx, f) {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.angle);
+
+    if (f.kind === 0) {
+      // Bold Pop Art halftone dot crystal with silkscreen offset shadow
+      ctx.fillStyle = f.offsetColor;
+      ctx.beginPath();
+      ctx.arc(2.5, 2.5, f.size * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = f.color;
+      ctx.strokeStyle = '#141218';
+      ctx.lineWidth = f.tier === 0 ? 3 : 4.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, f.size * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (f.kind === 1) {
+      // Bold 6-point Pop Art graphic crystal
+      const R = f.size;
+      const armW = R * 0.24;
+
+      // Silkscreen offset plate
+      ctx.save();
+      ctx.translate(3.5, 3.5);
+      ctx.fillStyle = f.offsetColor;
+      for (let a = 0; a < 3; a++) {
+        ctx.save();
+        ctx.rotate((a * Math.PI) / 3);
+        ctx.fillRect(-R, -armW * 0.5, R * 2, armW);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Main outlined crystal bars
+      ctx.fillStyle = f.color;
+      ctx.strokeStyle = '#141218';
+      ctx.lineWidth = f.tier === 2 ? 5.5 : 4;
+      ctx.lineJoin = 'round';
+
+      // Draw crisp 12-vertex star polygon (solid filled shape, never thin strokes!)
+      ctx.beginPath();
+      const spikes = 6;
+      for (let s = 0; s < spikes * 2; s++) {
+        const ang = (s * Math.PI) / spikes;
+        const rad = s % 2 === 0 ? R : R * 0.42;
+        const px = Math.cos(ang) * rad;
+        const py = Math.sin(ang) * rad;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Center Pop Art dot
+      ctx.fillStyle = f.tier === 2 ? '#FF3B1A' : '#2E86C9';
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 0.19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      // Faceted hexagonal Pop Art snow emblem
+      const R = f.size * 0.92;
+      ctx.save();
+      ctx.translate(3.5, 3.5);
+      ctx.fillStyle = f.offsetColor;
+      ctx.beginPath();
+      for (let s = 0; s < 6; s++) {
+        const ang = (s * Math.PI) / 3;
+        const px = Math.cos(ang) * R;
+        const py = Math.sin(ang) * R;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = f.color;
+      ctx.strokeStyle = '#141218';
+      ctx.lineWidth = f.tier === 2 ? 5.5 : 4;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (let s = 0; s < 6; s++) {
+        const ang = (s * Math.PI) / 3;
+        const px = Math.cos(ang) * R;
+        const py = Math.sin(ang) * R;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner contrasting hexagon dot
+      ctx.fillStyle = '#FFD400';
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawSnowAndWindLayer(windVal, t) {
+    const ctx = snowCtx;
+    ctx.clearRect(0, 0, 540, 960);
+    ctx.save();
+    ctx.scale(SNOW_SCALE, SNOW_SCALE);
+
+    // Subtle graphic tapered Pop Art wind bands during gusts (fading smoothly before edges)
+    const gustStrength = Math.max(0, (windVal - 0.42) / 0.58);
+    if (gustStrength > 0.02) {
+      for (let i = 0; i < windBands.length; i++) {
+        const b = windBands[i];
+        const edgeFade = Math.sin(Math.max(0, Math.min(1, b.x / STAGE_W)) * Math.PI);
+        const alpha = gustStrength * edgeFade * 0.42;
+        if (alpha <= 0.01) continue;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(b.x, b.y + Math.sin(t * 1.1 + b.phase) * 14);
+        ctx.rotate(-0.08);
+        // Tapered graphic crescent band (bold filled shape)
+        ctx.fillStyle = '#FFF7E4';
+        ctx.strokeStyle = '#141218';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(-b.len * 0.5, 0);
+        ctx.quadraticCurveTo(0, -10, b.len * 0.5, 0);
+        ctx.quadraticCurveTo(0, 4, -b.len * 0.5, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Draw drifting Pop Art snowflakes in depth order
+    for (let i = 0; i < flakes.length; i++) {
+      drawPopSnowflake(ctx, flakes[i]);
+    }
+
+    ctx.restore();
+  }
+
+  /* =========================================================================
+     12. MAIN ANIMATION LOOP (CLAMPED DT, SMOOTH 60FPS, SEAMLESS FOREVER)
+     ========================================================================= */
+  let lastTS = 0;
+
+  function step(ts) {
+    if (!lastTS) lastTS = ts;
+    const dt = Math.min((ts - lastTS) / 1000, 0.033);
+    lastTS = ts;
+    elapsed += dt;
+
+    // Coherent winter wind wave (smooth multi-harmonic gusting, range ~0.18 .. 1.0)
+    const windVal = 0.56
+      + 0.28 * Math.sin(elapsed * 0.33)
+      + 0.16 * Math.sin(elapsed * 0.14 + 1.5);
+
+    if (audioUpdateWind) audioUpdateWind(windVal);
+
+    // Walk / Pause cadence
+    const walkFactor = getWalkFactor(elapsed);
+    const groundV = BASE_GROUND_V * walkFactor;
+    gaitCycle = (gaitCycle + (dt * walkFactor) / BASE_CYCLE_DUR) % 1;
+
+    // Subtle horizontal drift of the fox within its hero window as it paces and pauses
+    const foxX = 568 + Math.sin(elapsed * 0.19) * 24;
+    const baseGroundY = groundY(foxX);
+    const slopeDeg = groundSlopeAngle(foxX) * (180 / Math.PI);
+
+    // Rhythmic gait bob + gentle continuous breathing
+    const strideBob = Math.sin(gaitCycle * Math.PI * 4) * 5.5 * walkFactor;
+    const breathWave = Math.sin(elapsed * 1.48);
+    const foxRootY = baseGroundY - 165 + strideBob;
+
+    foxRootEl.setAttribute(
+      'transform',
+      `translate(${foxX.toFixed(1)}, ${foxRootY.toFixed(1)}) rotate(${slopeDeg.toFixed(2)})`
+    );
+
+    // Subtle ribcage breath expansion
+    const breathScaleY = 1 + breathWave * 0.026;
+    const breathScaleX = 1 + breathWave * 0.012;
+    foxBodyEl.setAttribute('transform', `scale(${breathScaleX.toFixed(4)}, ${breathScaleY.toFixed(4)})`);
+
+    // Cast shadow grounded directly on snowfield beneath fox
+    const shadowScaleX = 1 - Math.abs(strideBob) * 0.008;
+    foxShadowGroupEl.setAttribute(
+      'transform',
+      `translate(${foxX.toFixed(1)}, ${(baseGroundY + 12).toFixed(1)}) rotate(${slopeDeg.toFixed(2)}) scale(${shadowScaleX.toFixed(3)}, 1)`
+    );
+
+    // Bushy tail sways gracefully with gait & lifts slightly with winter wind gusts
+    const tailRot = Math.sin(elapsed * 1.55) * 4.2 + windVal * 7.5 - 3.5 + Math.sin(gaitCycle * Math.PI * 2) * 3.5 * walkFactor;
+    foxTailEl.setAttribute('transform', `rotate(${tailRot.toFixed(2)})`);
+
+    // Alert head posture: steady gaze forward while padding, lifts slightly & sniffs wind during pauses
+    const pauseLift = (1 - walkFactor) * (-9.5 + Math.sin(elapsed * 1.3) * 2.5);
+    const headRot = pauseLift + Math.sin(gaitCycle * Math.PI * 2 + 0.6) * 2.6 * walkFactor + breathWave * 1.1;
+    foxHeadEl.setAttribute('transform', `rotate(${headRot.toFixed(2)})`);
+
+    // Ears swivel subtly to listen to the wind
+    const earNearRot = -windVal * 7.5 + Math.sin(elapsed * 2.1) * 2.5 + (1 - walkFactor) * 4.5;
+    const earFarRot = -windVal * 5.5 + Math.cos(elapsed * 1.7) * 2.8;
+    foxEarNearEl.setAttribute('transform', `rotate(${earNearRot.toFixed(2)})`);
+    foxEarFarEl.setAttribute('transform', `rotate(${earFarRot.toFixed(2)})`);
+
+    // Distant spruce silhouettes sway gently with wind
+    const s1Rot = (windVal - 0.45) * 3.4 + Math.sin(elapsed * 1.1) * 0.6;
+    const s2Rot = (windVal - 0.45) * 2.8 + Math.sin(elapsed * 1.3 + 0.7) * 0.5;
+    const s3Rot = (windVal - 0.45) * 3.1 + Math.sin(elapsed * 1.0 + 1.4) * 0.6;
+    spruce1El.setAttribute('transform', `rotate(${s1Rot.toFixed(2)})`);
+    spruce2El.setAttribute('transform', `rotate(${s2Rot.toFixed(2)})`);
+    spruce3El.setAttribute('transform', `rotate(${s3Rot.toFixed(2)})`);
+
+    // Subtle silkscreen registration plate breathing with wind
+    const regShift = (windVal - 0.5) * 4.5;
+    snowOffsetPlateEl.setAttribute('transform', `translate(${regShift.toFixed(2)}, ${(regShift * 0.5).toFixed(2)})`);
+
+    // Update all 4 articulated fox legs with exact foot-lock kinematics!
+    const localGroundY = 165 - strideBob;
+    for (let i = 0; i < legSpecs.length; i++) {
+      const leg = legSpecs[i];
+      const p = (gaitCycle + leg.phaseOff) % 1;
+
+      let fx, fy;
+      if (p < STANCE_FRAC) {
+        // Stance phase: foot firmly planted on snow, moving backward at exact ground speed
+        const u = p / STANCE_FRAC;
+        fx = leg.baseX + (0.5 - u) * STRIDE;
+        fy = localGroundY + (leg.isNear ? 3 : -4);
+      } else {
+        // Swing phase: paw lifts cleanly above snow and reaches forward
+        const u = (p - STANCE_FRAC) / (1 - STANCE_FRAC);
+        const smoothU = 0.5 - 0.5 * Math.cos(u * Math.PI);
+        fx = leg.baseX + (-0.5 + smoothU) * STRIDE;
+        fy = localGroundY + (leg.isNear ? 3 : -4) - Math.sin(u * Math.PI) * LIFT_H * Math.max(0.2, walkFactor);
+      }
+
+      // Detect exact paw touchdown (phase wraps past 0) -> stamp Pop Art paw print!
+      if (walkFactor > 0.25 && leg.prevPhase > 0.75 && p < 0.25) {
+        const plantX = foxX + fx;
+        const plantY = groundY(plantX) + (leg.isNear ? 12 : -5);
+        addPawPrint(plantX, plantY, leg.isFront, leg.isNear, 0);
+        addSnowKick(plantX, plantY);
+        if (audioFootstepTrigger && leg.isNear) audioFootstepTrigger();
+      }
+      leg.prevPhase = p;
+
+      const els = legEls[leg.key];
+      const paths = leg.isFront
+        ? buildFrontLegPaths(leg.px, leg.py, fx, fy, leg.isNear)
+        : buildHindLegPaths(leg.px, leg.py, fx, fy, leg.isNear);
+
+      els.upper.setAttribute('d', paths.upper);
+      els.lower.setAttribute('d', paths.lower);
+      els.paw.setAttribute('d', paths.paw);
+      if (els.dots) els.dots.setAttribute('d', paths.dots);
+      if (els.hi) els.hi.setAttribute('d', paths.hi);
+    }
+
+    // Spawn Pop Art comic breath puffs from the fox's black nose!
+    // Approximate nose world coordinate accounting for head rotation
+    const noseAngleRad = (slopeDeg + headRot) * (Math.PI / 180);
+    const noseLocalX = 104 + Math.cos(noseAngleRad) * 142 - Math.sin(noseAngleRad) * (-40);
+    const noseLocalY = -26 + Math.sin(noseAngleRad) * 142 + Math.cos(noseAngleRad) * (-40);
+    const noseWorldX = foxX + noseLocalX + 12;
+    const noseWorldY = foxRootY + noseLocalY - 4;
+
+    const pauseCyclePos = elapsed % PAUSE_PERIOD;
+    if (pauseCyclePos > 11.4 && pauseCyclePos < 13.6) {
+      if (!pauseBreathFired) {
+        pauseBreathFired = true;
+        spawnBreathPuff(noseWorldX, noseWorldY, true);
+      }
+    } else {
+      pauseBreathFired = false;
+      if (elapsed - lastWalkBreathT > 4.2 && walkFactor > 0.7) {
+        lastWalkBreathT = elapsed;
+        spawnBreathPuff(noseWorldX, noseWorldY, false);
+      }
+    }
+
+    // Update existing comic breath puffs
+    for (let i = breathPuffs.length - 1; i >= 0; i--) {
+      const b = breathPuffs[i];
+      b.age += dt;
+      if (b.age >= b.maxAge) {
+        b.el.remove();
+        breathPuffs.splice(i, 1);
+        continue;
+      }
+      const u = b.age / b.maxAge;
+      // Wind sweeps breath puff gently across and upward
+      b.x += (b.vx - windVal * 52) * dt;
+      b.y += (b.vy * (1 - u * 0.45)) * dt;
+      const scale = Math.sin(Math.min(1, u * 2.2) * Math.PI * 0.5) * b.maxScale * (1 + u * 0.25);
+      const opacity = u < 0.16 ? (u / 0.16) : Math.max(0, 1 - (u - 0.16) / 0.84);
+      b.el.setAttribute(
+        'transform',
+        `translate(${b.x.toFixed(1)}, ${b.y.toFixed(1)}) rotate(${(b.rot + u * 10).toFixed(1)}) scale(${scale.toFixed(3)})`
+      );
+      b.el.setAttribute('opacity', opacity.toFixed(3));
+    }
+
+    // Scroll paw prints, snow patches, and snow-kick puffs at exact groundV
+    const dxGround = groundV * dt;
+    for (let i = snowPatches.length - 1; i >= 0; i--) {
+      const p = snowPatches[i];
+      p.x -= dxGround;
+      if (p.x < -120) {
+        p.x = STAGE_W + 100 + rng() * 60;
+      }
+    }
+
+    for (let i = pawPrints.length - 1; i >= 0; i--) {
+      const pr = pawPrints[i];
+      pr.x -= dxGround;
+      pr.y = groundY(pr.x) + (pr.isNear ? 12 : -5);
+      pr.age += dt * (0.45 + windVal * 0.75);
+      if (pr.x < -60 || pr.age > 16) {
+        pawPrints.splice(i, 1);
+      }
+    }
+
+    for (let i = snowKicks.length - 1; i >= 0; i--) {
+      const k = snowKicks[i];
+      k.age += dt;
+      k.x += (k.vx - groundV * 0.6) * dt;
+      k.y += k.vy * dt;
+      k.vy += 210 * dt;
+      if (k.age >= k.maxAge) {
+        snowKicks.splice(i, 1);
+      }
+    }
+
+    // Update drifting Pop Art snowflakes & graphic wind ribbons
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      const tierWindMult = f.tier === 0 ? 0.55 : (f.tier === 1 ? 0.95 : 1.45);
+      const vx = -(22 + windVal * 105) * tierWindMult + Math.sin(elapsed * 1.1 + f.phase) * 18;
+      f.x += vx * dt;
+      f.y += f.speedY * dt;
+      f.angle += f.spin * dt;
+
+      if (f.y > STAGE_H + 45) {
+        f.y = -45;
+        f.x = rng() * (STAGE_W + 200);
+      }
+      if (f.x < -50) {
+        f.x = STAGE_W + 45;
+      } else if (f.x > STAGE_W + 60) {
+        f.x = -40;
+      }
+    }
+
+    for (let i = 0; i < windBands.length; i++) {
+      const b = windBands[i];
+      b.x -= b.speed * (0.5 + windVal) * dt;
+      if (b.x < -b.len) {
+        b.x = STAGE_W + b.len;
+      }
+    }
+
+    // Render animated canvases (540x470 + 540x960 -> super fast 60fps!)
+    drawTracksLayer(windVal);
+    drawSnowAndWindLayer(windVal, elapsed);
+
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
