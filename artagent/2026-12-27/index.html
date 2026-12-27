@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-27</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:grid;place-items:center;background:#f5f3df}
+main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;overflow:hidden;isolation:isolate;background:#f5f3df}
+svg,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paper{z-index:0}
+#rear{z-index:1}
+#art-image{position:absolute;z-index:2;left:22%;top:23%;width:56%;height:54%;object-fit:contain;filter:saturate(1.13) contrast(1.035);transform:rotate(-4deg)}
+#guinea-pig{position:absolute;z-index:3;width:17px;height:auto;left:79.2%;top:75.2%;opacity:.61}
+#front{z-index:4}
+time{position:absolute;z-index:5;left:5.1%;bottom:2.7%;font:500 clamp(8px,1.15vh,15px)/1.2 monospace;letter-spacing:.13em;color:#294b43;opacity:.65}
+.fold{will-change:transform}
+@media(prefers-reduced-motion:reduce){.fold{will-change:auto}}
+</style>
+</head>
+<body>
+<main aria-label="A procession of pleated coral and green implements passes a central image from one folded jaw to the next.">
+<canvas id="paper" width="1080" height="1920" aria-hidden="true"></canvas>
+<svg id="rear" viewBox="0 0 1080 1920" aria-hidden="true">
+<defs>
+<pattern id="score" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+<path d="M0 0V9" stroke="#144d41" stroke-width="2" opacity=".26"/>
+</pattern>
+<pattern id="bite" width="12" height="12" patternUnits="userSpaceOnUse">
+<path d="M0 0H5V12H0Z" fill="#fff6c9" opacity=".65"/>
+</pattern>
+</defs>
+<g id="back-folds"></g>
+</svg>
+<img id="art-image" src="art.webp" alt="Central artwork held between the moving folds">
+<img id="guinea-pig" src="guineapig.png" alt="">
+<svg id="front" viewBox="0 0 1080 1920" aria-hidden="true">
+<g id="front-folds"></g>
+</svg>
+<time datetime="2026-12-27">2026·12·27</time>
+</main>
+<script>
+(()=>{
+  let seed=20261227;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const c=document.getElementById('paper'),ctx=c.getContext('2d');
+  ctx.fillStyle='#f5f3df';ctx.fillRect(0,0,1080,1920);
+  function plane(points,color){
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  }
+  // The sheet is creased along the same oblique axis as the moving jaws.
+  plane([[0,339],[1080,126],[1080,456],[0,651]],'#f8f6e8');
+  plane([[0,651],[1080,456],[1080,505],[0,703]],'#e7ecd3');
+  plane([[0,1448],[1080,1239],[1080,1542],[0,1735]],'#fff4ce');
+  plane([[0,1735],[1080,1542],[1080,1560],[0,1755]],'#ede8c7');
+  const data=ctx.getImageData(0,0,1080,1920);
+  for(let i=0;i<data.data.length;i+=4){
+    const n=(rand()+rand()-1)*6;
+    data.data[i]+=n;data.data[i+1]+=n;data.data[i+2]+=n;
+  }
+  ctx.putImageData(data,0,0);
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    const node=document.createElementNS(NS,tag);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+    parent.appendChild(node);return node;
+  }
+  const back=document.getElementById('back-folds'),front=document.getElementById('front-folds');
+  const palettes=[
+    ['#ff4c2d','#cc3227','#ff8762','#ffb329','#702e32'],
+    ['#00a979','#00795e','#47d69a','#d5ed31','#133f39'],
+    ['#ff4c2d','#d83821','#ff7951','#ffce36','#763431'],
+    ['#00a979','#008268','#58d99c','#d8ed39','#16483a']
+  ];
+  const units=[];
+  function poly(parent,pts,fill){
+    return el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill},parent);
+  }
+  function shape(parent,d,fill){return el('path',{d,fill},parent)}
+  // Each implement has a fixed heel, a collapsing concertina and two unequal teeth.
+  function implement(i,layer){
+    const p=palettes[i%4],g=el('g',{class:'fold'},layer);
+    const heel=el('g',{},g);
+    const width=74+rand()*15;
+    const w=width;
+    const h=28+rand()*13;
+    poly(heel,[[-w,-69],[-w+24,-91],[w-12,-75],[w,-33],[w-9,4],[-w,3]],p[1]);
+    poly(heel,[[-w,-69],[w-24,-52],[w,-33],[-w+15,-43]],p[2]);
+    poly(heel,[[-w+15,-43],[w,-33],[w-9,4],[-w,3]],p[0]);
+    poly(heel,[[-w,-69],[-w+15,-43],[-w,3],[-w-9,-37]],p[4]);
+    poly(heel,[[-w+24,-91],[w-12,-75],[w-24,-52],[-w,-69]],p[3]);
+    poly(heel,[[-w+36,-83],[w-24,-70],[w-29,-62],[-w+25,-75]],'url(#score)');
+    const pleat=el('g',{},g);
+    const count=4;
+    for(let j=0;j<count;j++){
+      const y=j*35,shift=(j%2?5:-3);
+      const a=w-j*4;
+      poly(pleat,[[-a+shift,y],[a-9,y+1],[a+5,y+16],[-a-12,y+19]],p[2]);
+      poly(pleat,[[-a-12,y+19],[a+5,y+16],[a-13,y+36],[-a+4,y+36]],p[1]);
+      poly(pleat,[[-a-12,y+19],[-a+shift,y],[-a+4,y+36]],p[4]);
+      poly(pleat,[[-a+4,y+16],[a-4,y+13],[a+5,y+16],[-a-12,y+19]],p[3]);
+      if(j===1||j===3)poly(pleat,[[-a+16,y+21],[a-5,y+18],[a-12,y+32],[-a+22,y+34]],'url(#score)');
+    }
+    const jaw=el('g',{},g);
+    const reach=74+rand()*31;
+    const a=w-16;
+    shape(jaw,`M${-a} 0 L${a} 0 L${a+8} 29 L${a-4} ${reach-9} L${a-34} ${reach+4} L${a-40} 39 L-9 36 L-18 ${reach+28} L${-a+7} ${reach+41} L${-a-10} 38 Z`,p[0]);
+    poly(jaw,[[-a,0],[a,0],[a+8,29],[-a-10,38]],p[2]);
+    poly(jaw,[[-a-10,38],[-a+7,reach+41],[-a+21,reach+25],[-a+6,35]],p[1]);
+    poly(jaw,[[-a+7,reach+41],[-18,reach+28],[-12,reach+13],[-a+21,reach+25]],p[3]);
+    poly(jaw,[[a-40,39],[a-34,reach+4],[a-4,reach-9],[a-9,reach-20],[a-25,reach-14],[a-29,37]],p[1]);
+    poly(jaw,[[-a+12,48],[-26,43],[-29,reach+9],[-a+24,reach+19]],'url(#bite)');
+    poly(jaw,[[-9,36],[a-40,39],[a-35,52],[-11,49]],p[4]);
+    return {g,pleat,jaw,i,layer,h};
+  }
+  const N=12;
+  for(let i=0;i<N;i++){
+    const layer=i%3===0||i===5||i===8?front:back;
+    units.push(implement(i,layer));
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU=Math.PI*2;
+  function draw(ms){
+    const u=(ms%96000)/96000;
+    for(const o of units){
+      const i=o.i;
+      const a=TAU*(i/N+u)+.115;
+      const s=Math.sin(a),co=Math.cos(a);
+      // A closed, flattened path with a skewed handoff at either end.
+      const x=540+397*co-49*s;
+      const y=960+729*s+39*co;
+      const nx=co/397,ny=s/729;
+      const angle=Math.atan2(ny,nx)*180/Math.PI+90;
+      const pulse=.5+.5*Math.cos(TAU*(u*4-i/6)+.55);
+      const transfer=pulse*pulse*(3-2*pulse);
+      const length=46+100*transfer;
+      const scale=.83+.105*Math.cos(2*a)+.04*Math.sin(i*4);
+      const cant=6*Math.sin(TAU*u*4-i*1.047);
+      o.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(angle+cant).toFixed(3)}) scale(${scale.toFixed(4)})`);
+      o.pleat.setAttribute('transform',`scale(1 ${(length/140).toFixed(4)})`);
+      o.jaw.setAttribute('transform',`translate(0 ${length.toFixed(2)}) rotate(${(-cant*.65).toFixed(2)})`);
+    }
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  draw(0);
+})();
+</script>
+</body>
+</html>
