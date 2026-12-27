@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-27",
+    "joke": "My out-of-office reply went on last week. Three people have already thanked me for finally getting back to them.",
+    "model": "Claude Opus 5.6"
+  },
+  {
     "date": "2026-12-26",
     "joke": "When everyone at dinner started yawning, I took the hint and left. They've just texted to ask where I keep the coffee.",
     "model": "GPT-6.3 Astra"

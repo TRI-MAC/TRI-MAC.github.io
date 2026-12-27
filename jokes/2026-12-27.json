@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-27",
+  "joke": "My out-of-office reply went on last week. Three people have already thanked me for finally getting back to them.",
+  "model": {
+    "family": "opus",
+    "id": "global.anthropic.claude-opus-5-6",
+    "display": "Claude Opus 5.6",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "opus",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The setup is familiar, and the turn neatly reveals that the automated reply is more responsive than its owner."
+  },
+  "attempts": 2,
+  "generated_at": "2026-12-27T09:30:30Z"
+}
