@@ -36,7 +36,7 @@ Art: Bottom, full width, the largest panel, about 35% of the page. Outside, a mo
 Tess: Who *parks* like this?
 Nami: Tess! What year is it?
 Tess: Tuesday.
-Tess: I mean...wait is that your horse?
+Tess: I mean... wait is that your horse?
 SFX: HRRMPH
 
 ## Motion
