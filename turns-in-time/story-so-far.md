@@ -1,5 +1,5 @@
 ---
-through: 6
+through: 7
 ---
 
 ## 1
@@ -25,3 +25,7 @@ Focus: 0.00 0.68 1.00 1.00
 ## 6
 Nami finishes the turn, the world tears apart, and she parks by a dirt track where her street should be.
 Focus: 0.00 0.67 1.00 1.00
+
+## 7
+Nami lands in 1911, and the car signals left at a footpath where Alder Street should be.
+Focus: 0.00 0.66 1.00 1.00
