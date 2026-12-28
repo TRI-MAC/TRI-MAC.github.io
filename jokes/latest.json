@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-27",
-  "joke": "My out-of-office reply went on last week. Three people have already thanked me for finally getting back to them.",
+  "date": "2026-12-28",
+  "joke": "Every present I opened this year came with a gift receipt. It's nice to feel so well understood.",
   "model": {
-    "family": "opus",
-    "id": "global.anthropic.claude-opus-5-6",
-    "display": "Claude Opus 5.6",
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
     "provider": "anthropic"
   },
-  "scheduled_family": "opus",
+  "scheduled_family": "fable",
   "critic": {
     "family": "gpt",
     "id": "gpt-6.3-astra",
@@ -15,8 +15,8 @@
     "provider": "openai",
     "approved": true,
     "score": 4,
-    "reason": "The setup is familiar, and the turn neatly reveals that the automated reply is more responsive than its owner."
+    "reason": "The punchline neatly turns a sign of uncertainty about the recipient's tastes into proof that everyone knows them perfectly."
   },
-  "attempts": 2,
-  "generated_at": "2026-12-27T09:30:30Z"
+  "attempts": 1,
+  "generated_at": "2026-12-28T09:30:35Z"
 }

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-28",
+    "joke": "Every present I opened this year came with a gift receipt. It's nice to feel so well understood.",
+    "model": "Claude Fable 5.2"
+  },
+  {
     "date": "2026-12-27",
     "joke": "My out-of-office reply went on last week. Three people have already thanked me for finally getting back to them.",
     "model": "Claude Opus 5.6"

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-28",
+  "joke": "Every present I opened this year came with a gift receipt. It's nice to feel so well understood.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The punchline neatly turns a sign of uncertainty about the recipient's tastes into proof that everyone knows them perfectly."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-28T09:30:35Z"
+}
