@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2026-12-29</title>
+<style>
+html,body{margin:0;height:100%;background:#efe9da;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:#f6f1e4}
+#background-video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:1}
+#flaps{position:absolute;left:0;top:0;width:100%;height:100%}
+#stamp{position:absolute;right:26px;bottom:22px;font:500 17px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:#1d2433;background:#f6f1e4;padding:5px 8px;animation:br 12s ease-in-out infinite}
+@keyframes br{0%,100%{opacity:.5}50%{opacity:.8}}
+#guinea-pig{position:absolute;left:93px;top:1814px;width:16px;height:auto;opacity:.55}
+</style>
+</head>
+<body>
+<div id="stage">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+<canvas id="flaps" width="540" height="960"></canvas>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<div id="stamp">2026-12-29</div>
+</div>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+function fit(){var w=innerWidth,h=innerHeight,s=Math.min(w/1080,h/1920);
+stage.style.transform='scale('+s+')';
+stage.style.left=((w-1080*s)/2)+'px';stage.style.top=((h-1920*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+
+// date seed
+var seed=20261229;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+var ph1=rnd()*6.283,ph2=rnd()*6.283,k=0.55+rnd()*0.25;
+
+var cv=document.getElementById('flaps'),g=cv.getContext('2d');
+var COLS=12,ROWS=21,cw=540/COLS,ch=960/ROWS;
+var paper=[246,241,228];
+// hinge side 0 top,1 right,2 bottom,3 left — each side owns one hue
+var hues=[[232,62,38],[18,160,110],[32,92,214],[245,150,20]];
+var jit=[];for(var i=0;i<COLS*ROWS;i++)jit.push(rnd()*0.5);
+function ss(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
+
+function draw(ms){
+ var t=ms/1000,T=48;
+ g.clearRect(0,0,540,960);
+ var cx=COLS/2+Math.sin(t*6.283/96+ph1)*COLS*0.45,
+     cy=ROWS/2+Math.cos(t*6.283/192+ph2)*ROWS*0.4;
+ for(var j=0;j<ROWS;j++)for(var i=0;i<COLS;i++){
+  var side=(i+j*3)&3,hc=hues[side];
+  var d=Math.hypot(i+.5-cx,(j+.5-cy)*0.8);
+  var o=ss(0.22,0.8,0.5+0.5*Math.sin(t*6.283/T-d*k+jit[j*COLS+i]));
+  var c=Math.cos(o*1.47);
+  var x=i*cw+0.75,y=j*ch+0.75,w=cw-1.5,h=ch-1.5;
+  var fx=x,fy=y,fw=w,fh=h;
+  if(side===0)fh=h*c;else if(side===2){fh=h*c;fy=y+h-fh;}
+  else if(side===3)fw=w*c;else{fw=w*c;fx=x+w-fw;}
+  var m=Math.pow(o,0.6);
+  g.fillStyle='rgb('+((paper[0]+(hc[0]-paper[0])*m)|0)+','+((paper[1]+(hc[1]-paper[1])*m)|0)+','+((paper[2]+(hc[2]-paper[2])*m)|0)+')';
+  g.fillRect(fx,fy,fw,fh);
+  // hinge bar in pure hue
+  g.fillStyle='rgb('+hc[0]+','+hc[1]+','+hc[2]+')';
+  if(side===0)g.fillRect(x,y,w,3);else if(side===2)g.fillRect(x,y+h-3,w,3);
+  else if(side===3)g.fillRect(x,y,3,h);else g.fillRect(x+w-3,y,3,h);
+  // free edge ink mark
+  if(o>0.03){g.fillStyle='rgba(24,30,48,'+(0.75*Math.min(1,o*3))+')';
+   if(side===0)g.fillRect(fx,fy+fh-1.2,fw,1.2);else if(side===2)g.fillRect(fx,fy,fw,1.2);
+   else if(side===3)g.fillRect(fx+fw-1.2,fy,1.2,fh);else g.fillRect(fx,fy,1.2,fh);}
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+if(window.self===window.top){try{
+ var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),out=ac.createGain();
+ out.gain.value=0.025;out.connect(ac.destination);
+ [110,165,247.5].forEach(function(f,n){var o=ac.createOscillator(),gn=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+  o.type='sine';o.frequency.value=f;gn.gain.value=0.4;l.frequency.value=1/(24+n*12);lg.gain.value=0.3;
+  l.connect(lg);lg.connect(gn.gain);o.connect(gn);gn.connect(out);o.start();l.start();});
+}catch(e){}}
+})();
+</script>
+</body>
+</html>
