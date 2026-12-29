@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-29",
+  "joke": "The latest AI scored 100% on a famously hard exam. It even got all four mistakes in the answer key right.",
+  "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean setup and a real turn that anyone can follow (the AI matched even the answer key's errors, so it memorized rather than solved), with no named targets and only gentle, self-aware ribbing of AI benchmarks."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-29T09:33:13Z"
+}

@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-28",
-  "joke": "Every present I opened this year came with a gift receipt. It's nice to feel so well understood.",
+  "date": "2026-12-29",
+  "joke": "The latest AI scored 100% on a famously hard exam. It even got all four mistakes in the answer key right.",
   "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
     "display": "Claude Fable 5.2",
-    "provider": "anthropic"
-  },
-  "scheduled_family": "fable",
-  "critic": {
-    "family": "gpt",
-    "id": "gpt-6.3-astra",
-    "display": "GPT-6.3 Astra",
-    "provider": "openai",
+    "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "The punchline neatly turns a sign of uncertainty about the recipient's tastes into proof that everyone knows them perfectly."
+    "reason": "Clean setup and a real turn that anyone can follow (the AI matched even the answer key's errors, so it memorized rather than solved), with no named targets and only gentle, self-aware ribbing of AI benchmarks."
   },
   "attempts": 1,
-  "generated_at": "2026-12-28T09:30:35Z"
+  "generated_at": "2026-12-29T09:33:13Z"
 }

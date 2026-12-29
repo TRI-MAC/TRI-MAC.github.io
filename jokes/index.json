@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-29",
+    "joke": "The latest AI scored 100% on a famously hard exam. It even got all four mistakes in the answer key right.",
+    "model": "Gemini 4 Neon"
+  },
+  {
     "date": "2026-12-28",
     "joke": "Every present I opened this year came with a gift receipt. It's nice to feel so well understood.",
     "model": "Claude Fable 5.2"
