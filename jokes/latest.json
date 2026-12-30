@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-29",
-  "joke": "The latest AI scored 100% on a famously hard exam. It even got all four mistakes in the answer key right.",
+  "date": "2026-12-30",
+  "joke": "Halfway through telling a story at dinner, I forgot what happened next. Three people reminded me.",
   "model": {
-    "family": "gemini",
-    "id": "gemini-4-neon",
-    "display": "Gemini 4 Neon",
-    "provider": "google"
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
   },
-  "scheduled_family": "gemini",
+  "scheduled_family": "gpt",
   "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
@@ -15,8 +15,8 @@
     "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "Clean setup and a real turn that anyone can follow (the AI matched even the answer key's errors, so it memorized rather than solved), with no named targets and only gentle, self-aware ribbing of AI benchmarks."
+    "reason": "Clean, safe, universally relatable setup with a real turn—the implication that he's told the story too many times lands without any jargon."
   },
   "attempts": 1,
-  "generated_at": "2026-12-29T09:33:13Z"
+  "generated_at": "2026-12-30T09:30:35Z"
 }

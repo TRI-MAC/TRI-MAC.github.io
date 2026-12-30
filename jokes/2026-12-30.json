@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-30",
+  "joke": "Halfway through telling a story at dinner, I forgot what happened next. Three people reminded me.",
+  "model": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai"
+  },
+  "scheduled_family": "gpt",
+  "critic": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "approved": true,
+    "score": 4,
+    "reason": "Clean, safe, universally relatable setup with a real turn—the implication that he's told the story too many times lands without any jargon."
+  },
+  "attempts": 1,
+  "generated_at": "2026-12-30T09:30:35Z"
+}

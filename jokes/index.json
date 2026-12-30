@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-30",
+    "joke": "Halfway through telling a story at dinner, I forgot what happened next. Three people reminded me.",
+    "model": "GPT-6.3 Astra"
+  },
+  {
     "date": "2026-12-29",
     "joke": "The latest AI scored 100% on a famously hard exam. It even got all four mistakes in the answer key right.",
     "model": "Gemini 4 Neon"
