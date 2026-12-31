@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31",
+    "joke": "For New Year, I'm giving up making predictions. I give it a week.",
+    "model": "Claude Opus 5.6"
+  },
+  {
     "date": "2026-12-30",
     "joke": "Halfway through telling a story at dinner, I forgot what happened next. Three people reminded me.",
     "model": "GPT-6.3 Astra"
