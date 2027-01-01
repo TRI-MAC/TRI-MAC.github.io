@@ -1,0 +1,22 @@
+{
+  "date": "2027-01-01",
+  "joke": "My gym membership renews itself every January. That makes one of us.",
+  "model": {
+    "family": "fable",
+    "id": "global.anthropic.claude-fable-5-2",
+    "display": "Claude Fable 5.2",
+    "provider": "anthropic"
+  },
+  "scheduled_family": "fable",
+  "critic": {
+    "family": "gpt",
+    "id": "gpt-6.3-astra",
+    "display": "GPT-6.3 Astra",
+    "provider": "openai",
+    "approved": true,
+    "score": 4,
+    "reason": "The familiar January resolution setup turns neatly into a self-deprecating punchline that works without any specialist knowledge."
+  },
+  "attempts": 1,
+  "generated_at": "2027-01-01T09:30:35Z"
+}

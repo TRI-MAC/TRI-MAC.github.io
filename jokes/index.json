@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "joke": "My gym membership renews itself every January. That makes one of us.",
+    "model": "Claude Fable 5.2"
+  },
+  {
     "date": "2026-12-31",
     "joke": "For New Year, I'm giving up making predictions. I give it a week.",
     "model": "Claude Opus 5.6"
