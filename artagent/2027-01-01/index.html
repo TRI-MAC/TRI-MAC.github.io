@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2027-01-01</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3566a8}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:top left;overflow:hidden;background:#3566a8}
+#background-video{position:absolute;left:170px;top:300px;width:740px;height:1316px;object-fit:cover;transform:rotate(-7deg);opacity:1;background:#254a86}
+#rocks,#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.wall{animation:breathe 40s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:1}to{opacity:.93}}
+#guinea-pig{position:absolute;left:316px;top:1738px;width:16px;opacity:.5}
+#date{position:absolute;right:34px;bottom:28px;font:16px/1 Helvetica,Arial,sans-serif;letter-spacing:3px;color:#e9e2c8;opacity:.45}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="background-video" src="background.mp4" autoplay loop muted playsinline></video>
+  <svg id="rocks" viewBox="0 0 1080 1920" aria-hidden="true">
+    <polygon class="wall" points="-40,480 230,690 170,1240 340,1760 -40,1960" fill="#161d45"/>
+    <polygon class="wall" points="1120,200 860,420 930,980 790,1330 900,1960 1120,1960" fill="#161d45"/>
+  </svg>
+  <canvas id="c" width="540" height="960"></canvas>
+  <img id="guinea-pig" src="guineapig.png" alt="">
+  <div id="date">2027-01-01</div>
+</div>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+function fit(){
+  var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1080,h/1920);
+  stage.style.transform='translate('+((w-1080*s)/2)+'px,'+((h-1920*s)/2)+'px) scale('+s+')';
+}
+fit();window.addEventListener('resize',fit);
+
+// date seed
+var seed=20270101;
+function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+
+var cv=document.getElementById('c'),g=cv.getContext('2d');
+
+// shafts of light: top span, base lean, length
+var shafts=[
+  {x0:300,w0:95,w1:170,lean:-150,len:830,ph:0,a:.5},
+  {x0:420,w0:26,w1:44,lean:-95,len:610,ph:2.1,a:.62}
+];
+function shaftQuad(s,t){
+  var l=s.lean+22*Math.sin(t*0.09+s.ph);
+  return [s.x0,-10, s.x0+s.w0,-10, s.x0+s.w0+l+(s.w1-s.w0)/2,s.len, s.x0+l-(s.w1-s.w0)/2,s.len];
+}
+function inShaft(q,len,x,y){
+  if(y<-10||y>len)return false;
+  var k=(y+10)/(len+10);
+  var xl=q[0]+(q[6]-q[0])*k, xr=q[2]+(q[4]-q[2])*k;
+  return x>xl&&x<xr;
+}
+
+// bubbles
+var bubbles=[];
+for(var i=0;i<6;i++){
+  bubbles.push({x:130+rnd()*290,y:rnd()*1000,r:6+rnd()*rnd()*20,v:7+rnd()*9,lit:0,ph:rnd()*6});
+}
+
+// bioluminescent organisms on the walls (ordered bottom->top chain per wall)
+var orgs=[[50,880],[90,760],[35,610],[60,470],[40,330],
+          [500,850],[450,700],[470,560],[505,400],[490,230]].map(function(p,i){
+  return {x:p[0]+(rnd()-.5)*14,y:p[1]+(rnd()-.5)*20,e:0,rot:(rnd()-.5)*.9,s:7+rnd()*5,wall:i<5?0:1,i:i};
+});
+
+var last=0;
+function frame(ms){
+  var t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;
+  g.clearRect(0,0,540,960);
+
+  var quads=shafts.map(function(s){return shaftQuad(s,t);});
+  // shafts: flat pale planes
+  for(var i=0;i<shafts.length;i++){
+    var q=quads[i];
+    g.fillStyle='rgba(244,234,196,'+shafts[i].a+')';
+    g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.lineTo(q[4],q[5]);g.lineTo(q[6],q[7]);g.closePath();g.fill();
+  }
+
+  // bubbles rise; light when crossing a shaft
+  for(i=0;i<bubbles.length;i++){
+    var b=bubbles[i];
+    b.y-=b.v*dt;
+    if(b.y<-40){b.y=1000;}
+    var bx=b.x+5*Math.sin(t*.3+b.ph);
+    var hit=false;
+    for(var j=0;j<shafts.length;j++) if(inShaft(quads[j],shafts[j].len,bx,b.y)) hit=true;
+    b.lit+=((hit?1:0)-b.lit)*Math.min(1,dt*1.2);
+    b.cx=bx;
+    g.beginPath();g.arc(bx,b.y,b.r,0,6.2832);
+    g.fillStyle='rgba(250,244,220,'+(0.12+0.88*b.lit)+')';g.fill();
+    g.lineWidth=2;g.strokeStyle='#eaf2f4';g.stroke();
+  }
+
+  // organisms: woken by passing bubbles (more if bubble is lit), pass glow up the wall
+  for(i=0;i<orgs.length;i++){
+    var o=orgs[i],target=0.12;
+    for(j=0;j<bubbles.length;j++){
+      b=bubbles[j];
+      var d=Math.hypot(b.cx-o.x,b.y-o.y);
+      var p=Math.max(0,1-d/150)*(0.6+0.4*b.lit);
+      if(p>target)target=p;
+    }
+    var prev=(i%5)>0?orgs[i-1].e*0.7:0;
+    if(prev>target)target=prev;
+    o.e+=(target-o.e)*Math.min(1,dt*(target>o.e?0.9:0.35));
+  }
+  for(i=0;i<orgs.length;i++){
+    o=orgs[i];
+    var sz=o.s*(1+o.e*1.1);
+    g.save();g.translate(o.x,o.y);g.rotate(o.rot+o.e*.5);
+    var r=Math.round(52+o.e*140),gr=Math.round(150+o.e*105),bl=Math.round(130-o.e*40);
+    g.fillStyle='rgb('+r+','+gr+','+bl+')';
+    g.fillRect(-sz/2,-sz/2,sz,sz);
+    g.restore();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
