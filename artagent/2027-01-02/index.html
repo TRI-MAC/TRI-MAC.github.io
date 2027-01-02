@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="14400; url=../">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta charset="utf-8">
+<title>2027-01-02</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:grid;place-items:center;background:#d5f5ed}
+main{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.777778vw);overflow:hidden;isolation:isolate;background:#b8f2ef;container-type:inline-size}
+video,canvas,svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#background-video{object-fit:cover;opacity:.83}
+#light{position:absolute;inset:0;background:radial-gradient(ellipse at 67% 23%,#fffde4 0%,#fffbd9aa 31%,transparent 72%);opacity:0;animation:weather 24s ease-in-out infinite;pointer-events:none}
+@keyframes weather{
+0%,19%,47%,75%,100%{opacity:0}
+31%{opacity:.45}
+38%{opacity:.19}
+87%{opacity:.33}
+}
+#electric{opacity:0;animation:electric 24s ease-in-out infinite}
+@keyframes electric{
+0%,22%,43%,78%,100%{opacity:0}
+31%{opacity:.91}
+36%{opacity:.46}
+87%{opacity:.65}
+}
+#guinea-pig{position:absolute;width:min(1.65cqw,18px);height:auto;left:89.6%;top:83.2%;opacity:.59;transform:rotate(-8deg);pointer-events:none}
+time{position:absolute;bottom:1.8%;left:4.1%;font:500 1.65cqw/1.2 'Courier New',monospace;letter-spacing:.12em;color:#173f84;opacity:.67}
+@media(prefers-reduced-motion:reduce){#light,#electric{animation-duration:48s}}
+</style>
+</head>
+<body>
+<main aria-label="A bright cosmic rainstorm. Slanting drops strike turquoise and vermilion orbital puddles, opening rings of colour beneath slowly luminous lightning.">
+<video id="background-video" src="background.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+<div id="light"></div>
+<svg viewBox="0 0 1080 1920" aria-hidden="true">
+<defs>
+<linearGradient id="charge" x1="0" y1="0" x2=".2" y2="1">
+<stop stop-color="#fffde2" stop-opacity="0"/>
+<stop offset=".19" stop-color="#fffde2"/>
+<stop offset=".8" stop-color="#fff9a1"/>
+<stop offset="1" stop-color="#fffde2"/>
+</linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2=".8" y2="1">
+<stop stop-color="#78f3e4"/>
+<stop offset=".59" stop-color="#47e3e3"/>
+<stop offset="1" stop-color="#75f5e6"/>
+</linearGradient>
+</defs>
+<g id="electric">
+<path fill="#ff6845" opacity=".76" d="M764 115 579 475 682 450 466 855 773 369 664 397 826 115Z"/>
+<path fill="url(#charge)" d="M752 98 557 463 661 439 466 855 752 359 644 387 814 98Z"/>
+</g>
+<g transform="rotate(-8 732 1062)">
+<ellipse cx="732" cy="1071" rx="205" ry="48" fill="#2351b7"/>
+<ellipse cx="732" cy="1060" rx="205" ry="48" fill="#ff603c"/>
+<ellipse cx="732" cy="1056" rx="177" ry="35" fill="#fff3ae"/>
+<ellipse cx="732" cy="1055" rx="147" ry="25" fill="#ff8651"/>
+</g>
+<g transform="rotate(-8 460 1430)">
+<ellipse cx="460" cy="1448" rx="421" ry="112" fill="#2146ad"/>
+<ellipse cx="460" cy="1430" rx="421" ry="112" fill="#fff6c3"/>
+<ellipse cx="460" cy="1428" rx="400" ry="100" fill="#ff5935"/>
+<ellipse cx="460" cy="1424" rx="378" ry="89" fill="url(#water)"/>
+<path fill="#1b57c5" d="M91 1425C108 1374 270 1335 460 1335S812 1374 829 1425C794 1384 644 1353 460 1353S126 1384 91 1425Z"/>
+</g>
+</svg>
+<img id="guinea-pig" src="guineapig.png" alt="">
+<svg viewBox="0 0 1080 1920" aria-hidden="true">
+<g transform="rotate(-8 827 1630)">
+<ellipse cx="827" cy="1640" rx="161" ry="39" fill="#2146ad"/>
+<ellipse cx="827" cy="1630" rx="161" ry="39" fill="#ff633d"/>
+<ellipse cx="827" cy="1628" rx="139" ry="29" fill="#fff5bc"/>
+<ellipse cx="827" cy="1627" rx="121" ry="22" fill="#44dadd"/>
+</g>
+</svg>
+<canvas id="rain" width="540" height="960" aria-hidden="true"></canvas>
+<time datetime="2027-01-02">2027-01-02</time>
+</main>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('rain'),c=canvas.getContext('2d');
+let seed=20270102;
+function random(){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ return seed/4294967296;
+}
+const angle=-8*Math.PI/180,co=Math.cos(angle),si=Math.sin(angle);
+const pools=[
+ {x:460,y:1424,a:370,b:81},
+ {x:732,y:1055,a:144,b:24},
+ {x:827,y:1627,a:118,b:21}
+];
+const palette=['#154eb9','#154eb9','#ff5934','#fff9d5','#126ba9'];
+const period=30,events=[];
+for(let i=0;i<78;i++){
+ const p=pools[[0,0,1,0,2,0,1,0][i%8]];
+ const u=(random()-.5)*1.24*p.a;
+ const v=(random()-.5)*.68*p.b;
+ const x=p.x+u*co-v*si,y=p.y+u*si+v*co;
+ const life=1.27+random()*.65;
+ events.push({p,u,v,x,y,hit:(i+random()*.55)*period/78,life,
+ slope:.185+random()*.055,len:75+random()*132,
+ w:3.7+random()*4.3,color:palette[Math.floor(random()*palette.length)],
+ peak:p.a*(.38+random()*.33),duration:1.5+random()*.85});
+}
+for(let i=0;i<48;i++){
+ events.push({x:random()*1220-260,y:2090,hit:random()*period,
+ life:1.9+random()*.65,slope:.2+random()*.035,
+ len:67+random()*117,w:2.7+random()*3.2,
+ color:palette[Math.floor(random()*palette.length)]});
+}
+function ellipse(x,y,a,b){
+ c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);
+}
+function ring(x,y,a,b,w,color,alpha){
+ c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=w;
+ ellipse(x,y,a,b);c.stroke();
+}
+function ripple(e,t){
+ const q=t/e.duration;
+ if(q>=1)return;
+ const p=e.p;
+ c.save();c.translate(p.x,p.y);c.rotate(angle);
+ ellipse(0,0,p.a,p.b);c.clip();
+ const fade=Math.pow(1-q,1.15);
+ const r=e.peak*(1-Math.pow(1-q,2.1));
+ const aspect=p.b/p.a;
+ ring(e.u,e.v,r+3,(r+3)*aspect,6.5,'#1959bd',fade*.95);
+ ring(e.u,e.v,r,r*aspect,3.8,'#fffad5',fade);
+ if(q>.18){
+  const rr=r*(q-.18)/q;
+  ring(e.u,e.v,rr,rr*aspect,4,'#ff5b36',fade*.89);
+ }
+ if(q<.29){
+  const h=Math.sin(q/.29*Math.PI);
+  c.globalAlpha=.94*h;c.fillStyle='#fffbd5';
+  c.beginPath();
+  c.moveTo(e.u-27*h,e.v+2);
+  c.lineTo(e.u-19*h,e.v-21*h);
+  c.lineTo(e.u-7*h,e.v-8*h);
+  c.lineTo(e.u,e.v-42*h);
+  c.lineTo(e.u+8*h,e.v-9*h);
+  c.lineTo(e.u+28*h,e.v-24*h);
+  c.lineTo(e.u+20*h,e.v+2);
+  c.closePath();c.fill();
+ }
+ c.restore();
+}
+function drop(e,t){
+ const progress=1+t/e.life;
+ const y=-230+(e.y+230)*progress;
+ const x=e.x+(e.y-y)*e.slope;
+ const len=Math.min(e.len,Math.max(0,e.y-y+e.len));
+ const w=e.w;
+ c.globalAlpha=.88;c.fillStyle=e.color;
+ c.beginPath();
+ c.moveTo(x+len*e.slope+w*.14,y-len);
+ c.lineTo(x+w*.62,y-6);
+ c.lineTo(x,y+2);
+ c.lineTo(x-w*.59,y-5);
+ c.closePath();c.fill();
+}
+function frame(now){
+ const time=(now*.001)%period;
+ c.setTransform(.5,0,0,.5,0,0);
+ c.clearRect(0,0,1080,1920);
+ for(const e of events){
+  let t=(time-e.hit+period)%period;
+  if(e.p&&t<e.duration)ripple(e,t);
+  t-=period;
+  if(t>=-e.life)drop(e,t);
+ }
+ c.globalAlpha=1;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
