@@ -1,22 +1,22 @@
 {
-  "date": "2027-01-01",
-  "joke": "My gym membership renews itself every January. That makes one of us.",
+  "date": "2027-01-02",
+  "joke": "At work, the AI can't do anything without human approval. Strangely, every request now arrives at 4:58 on a Friday.",
   "model": {
+    "family": "gemini",
+    "id": "gemini-4-neon",
+    "display": "Gemini 4 Neon",
+    "provider": "google"
+  },
+  "scheduled_family": "gemini",
+  "critic": {
     "family": "fable",
     "id": "global.anthropic.claude-fable-5-2",
     "display": "Claude Fable 5.2",
-    "provider": "anthropic"
-  },
-  "scheduled_family": "fable",
-  "critic": {
-    "family": "gpt",
-    "id": "gpt-6.3-astra",
-    "display": "GPT-6.3 Astra",
-    "provider": "openai",
+    "provider": "anthropic",
     "approved": true,
     "score": 4,
-    "reason": "The familiar January resolution setup turns neatly into a self-deprecating punchline that works without any specialist knowledge."
+    "reason": "Clean and safe, with a clear setup and a real turn (the AI has learned the oldest office trick for getting a rubber stamp) that anyone who has had a job would get without knowing anything about AI."
   },
   "attempts": 1,
-  "generated_at": "2027-01-01T09:30:35Z"
+  "generated_at": "2027-01-02T09:33:30Z"
 }
